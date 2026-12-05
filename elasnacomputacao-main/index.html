@@ -5,421 +5,703 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDelas</title>
+
     <link rel="shortcut icon" href="img/2585351.png" type="image/x-icon">
-    <title>Elas na Computação</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
-        /* CONFIGURAÇÕES GERAIS */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --roxo: #704795;
+            --roxo-escuro: #4c286d;
+            --roxo-medio: #9270b0;
+            --roxo-claro: #eee7f4;
+            --fundo: #faf8fc;
+            --branco: #ffffff;
+            --texto: #302a35;
+            --texto-secundario: #706978;
+            --sombra: 0 8px 25px rgba(58, 34, 77, 0.09);
+            --borda: 16px;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f3f8;
-            color: #222;
+            font-family: "Nunito Sans", sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            line-height: 1.7;
         }
 
         /* CABEÇALHO */
+
         header {
-            background-color: #6b438f;
-            color: white;
-            padding: 20px 8%;
+            min-height: 150px;
+            padding: 20px 7%;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            gap: 17px;
+            color: white;
+            background: linear-gradient(115deg, #67408a, #79539a);
+            border-bottom: 4px solid #d9c6e8;
         }
 
         .logo {
-            font-size: 22px;
-            font-weight: bold;
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 26px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 20px;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 7px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
         }
 
         nav a:hover {
-            text-decoration: underline;
+            border-bottom-color: white;
         }
 
-        /* BOTÕES DE ACESSIBILIDADE */
         .botao-idioma,
         .botao-contraste {
-            margin-left: 10px;
-            padding: 8px 12px;
-            border: 1px solid white;
-            border-radius: 5px;
+            padding: 10px 19px;
+            border: 1px solid rgba(255,255,255,0.85);
+            border-radius: 10px;
             background: transparent;
             color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
             cursor: pointer;
-            font-weight: bold;
+            transition: 0.2s;
         }
 
         .botao-idioma:hover,
         .botao-contraste:hover {
-            background-color: white;
-            color: #6b438f;
+            background: white;
+            color: var(--roxo-escuro);
         }
 
         /* INÍCIO */
+
         .inicio {
-            padding: 80px 8%;
+            min-height: calc(100vh - 150px);
+            min-height: calc(100svh - 150px);
+            padding: 65px 9%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background-color: #e9ddf2;
+            gap: 65px;
+            background: linear-gradient(120deg, #f0e9f6, #e7dced);
         }
 
         .inicio-texto {
-            width: 55%;
+            flex: 1;
+            max-width: 620px;
         }
 
         .inicio h1 {
-            font-size: 45px;
-            margin-bottom: 20px;
-        }
-
-        .inicio h1 span {
-            color: #6b438f;
+            margin-bottom: 24px;
+            color: var(--roxo);
+            font-size: clamp(40px, 4.3vw, 58px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            font-weight: 900;
         }
 
         .inicio p {
-            font-size: 18px;
-            line-height: 1.5;
-            margin-bottom: 25px;
+            max-width: 540px;
+            margin-bottom: 32px;
+            color: #625a68;
+            font-size: 19px;
+            line-height: 1.85;
         }
 
-        .botao {
-            background-color: #6b438f;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
+        .imagem-inicio {
+            flex: 1;
+            max-width: 570px;
         }
 
         .imagem-inicio img {
+            display: block;
             width: 100%;
-            height: 70%;
+            height: 370px;
             object-fit: cover;
-            border-radius: 10px;
+            border: 7px solid white;
+            border-radius: 21px;
+            box-shadow: 0 18px 40px rgba(54,32,70,0.15);
         }
 
-        /* SEÇÕES */
-        section {
-            padding: 60px 8%;
+        .botao {
+            display: inline-block;
+            padding: 14px 26px;
+            border: none;
+            border-radius: 11px;
+            background: var(--roxo);
+            color: white;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(80,45,107,0.18);
+            transition: 0.2s;
         }
 
-        section h2 {
-            color: #6b438f;
-            margin-bottom: 10px;
+        .botao:hover {
+            background: var(--roxo-escuro);
+            transform: translateY(-2px);
         }
 
-        section > p {
-            margin-bottom: 30px;
+        /* SEÇÕES GERAIS */
+
+        .secao {
+            padding: 85px 9%;
         }
 
-        /* FILTROS */
+        .titulo-secao {
+            margin-bottom: 12px;
+            color: var(--roxo-escuro);
+            font-size: clamp(30px, 3vw, 38px);
+            line-height: 1.25;
+            font-weight: 900;
+            letter-spacing: -0.6px;
+        }
+
+        .descricao-secao {
+            max-width: 750px;
+            margin-bottom: 42px;
+            color: var(--texto-secundario);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* PIONEIRAS */
+
+        #mulheres {
+            background: #faf8fc;
+        }
+
         .filtros {
-            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
         }
 
         .filtros button {
-            padding: 8px 15px;
-            margin-right: 5px;
-            background-color: white;
-            border: 1px solid #6b438f;
-            border-radius: 5px;
+            padding: 10px 21px;
+            border: 1px solid #d6c6e2;
+            border-radius: 30px;
+            background: white;
+            color: var(--roxo-escuro);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .filtros button:hover {
-            background-color: #6b438f;
+            background: var(--roxo);
             color: white;
+            border-color: var(--roxo);
         }
 
-        /* CARDS */
         .cards {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
         }
 
         .card {
-            background-color: white;
-            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 2px 8px #00000020;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee8f2;
+            border-radius: var(--borda);
+            background: white;
+            box-shadow: var(--sombra);
+            transition: 0.25s;
         }
 
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(58,34,77,0.14);
+        }
+
+        /* ESPAÇO DAS FOTOGRAFIAS */
+
         .card-imagem {
-            height: 150px;
-            background-color: #8b65aa;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            font-weight: bold;
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            background: #e9dff0;
+        }
+
+        .card-imagem img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.35s;
+        }
+
+        .card:hover .card-imagem img {
+            transform: scale(1.04);
         }
 
         .card-conteudo {
-            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+        }
+
+        .card small {
+            color: #927da2;
+            font-size: 13px;
+            font-weight: 800;
         }
 
         .card h3 {
-            margin: 10px 0;
-            color: #42126e;
+            margin: 8px 0 12px;
+            color: var(--roxo-escuro);
+            font-size: 21px;
+            line-height: 1.3;
+            font-weight: 900;
         }
 
         .card p {
-            color: #555;
-            line-height: 1.4;
+            flex: 1;
+            color: #625a68;
+            font-size: 15px;
+            line-height: 1.75;
         }
 
         .card button {
-            margin-top: 15px;
-            background: none;
+            align-self: flex-start;
+            margin-top: 20px;
+            padding: 9px 0;
             border: none;
-            color: #6b438f;
+            background: none;
+            color: var(--roxo);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 900;
             cursor: pointer;
         }
 
+        .card button:hover {
+            text-decoration: underline;
+        }
+
         /* CATEGORIAS */
+
         .categorias {
-            background-color: #e9ddf2;
+            background: #f0eaf5;
+            border-top: 1px solid #e9dfef;
+            border-bottom: 1px solid #e9dfef;
         }
 
         .categorias-container {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
         }
 
         .categoria {
-            background-color: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 10px 10px #32044d5e;
+            min-height: 205px;
+            padding: 29px;
+            border: 1px solid rgba(112,71,149,0.08);
+            border-radius: var(--borda);
+            background: white;
+            box-shadow: var(--sombra);
+            transition: 0.2s;
+        }
+
+        .categoria:hover {
+            transform: translateY(-4px);
+        }
+
+        .categoria-icone {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: var(--roxo-claro);
+            color: var(--roxo);
+            font-size: 24px;
         }
 
         .categoria h3 {
             margin-bottom: 10px;
-            color: #42126e;
+            color: var(--roxo-escuro);
+            font-size: 19px;
+            font-weight: 900;
         }
 
         .categoria p {
-            color: #666666;
-            line-height: 1.4;
+            color: var(--texto-secundario);
+            font-size: 15px;
+            line-height: 1.75;
         }
 
-        /* LINHA DO TEMPO */
+        /* TIMELINE */
+
+        #timeline {
+            background: #faf8fc;
+        }
+
         .timeline {
-            display: flex;
-            gap: 20px;
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 48px;
         }
 
         .evento {
-            background-color: white;
-            padding: 20px;
-            border-left: 4px solid #552580;
-            flex: 1;
+            position: relative;
+            padding: 26px;
+            border: 1px solid #eee8f2;
+            border-top: 4px solid var(--roxo);
+            border-radius: 5px var(--borda) var(--borda) var(--borda);
+            background: white;
+            box-shadow: var(--sombra);
         }
 
         .evento strong {
-            color: #6b438f;
+            display: inline-block;
+            margin-bottom: 13px;
+            color: var(--roxo);
+            font-size: 25px;
+            font-weight: 900;
         }
 
         .evento h3 {
-            margin: 10px 0;
+            margin-bottom: 10px;
+            color: var(--roxo-escuro);
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .evento p {
+            color: var(--texto-secundario);
+            font-size: 15px;
+            line-height: 1.75;
         }
 
         /* QUIZ */
+
         .quiz {
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 80px 9%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            background-color: #6b438f;
+            background: linear-gradient(115deg, #67408a, #79539a);
             color: white;
+        }
+
+        .quiz-conteudo {
+            max-width: 750px;
         }
 
         .quiz h2 {
+            margin-bottom: 17px;
             color: white;
+            font-size: clamp(40px, 4vw, 50px);
+            font-weight: 900;
         }
 
         .quiz p {
-            margin: 20px 0;
+            margin-bottom: 35px;
+            color: #f3edf7;
+            font-size: 18px;
+            line-height: 1.85;
+        }
+
+        .quiz .botao {
+            min-width: 190px;
+            padding: 15px 28px;
+            background: white;
+            color: var(--roxo-escuro);
+            box-shadow: none;
+        }
+
+        .quiz .botao:hover {
+            background: var(--roxo-claro);
         }
 
         /* RODAPÉ */
+
         footer {
-            background-color: #222;
-            color: white;
+            min-height: 175px;
+            padding: 35px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            background: #302638;
+            color: #f8f5fa;
             text-align: center;
-            padding: 20px;
         }
 
-        /* FOCO PARA NAVEGAÇÃO POR TECLADO */
+        footer h2 {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        footer p {
+            color: #ded5e5;
+            font-size: 14px;
+        }
+
+        /* ACESSIBILIDADE */
+
         button:focus-visible,
         a:focus-visible {
-            outline: 3px solid #ffbf00;
+            outline: 3px solid #e3b94e;
             outline-offset: 4px;
         }
 
-        /* MODO DE ALTO CONTRASTE */
+        /* ALTO CONTRASTE */
+
         body.alto-contraste {
-            background-color: #000000;
-            color: #ffffff;
+            background: black;
+            color: white;
         }
 
         body.alto-contraste header,
         body.alto-contraste footer {
-            background-color: #000000;
-            color: #ffffff;
-            border-bottom: 2px solid #ffff00;
+            background: black;
+            color: white;
+            border-color: yellow;
         }
 
         body.alto-contraste .inicio,
-        body.alto-contraste .categorias {
-            background-color: #000000;
-            color: #ffffff;
+        body.alto-contraste .categorias,
+        body.alto-contraste .secao {
+            background: black;
+            color: white;
         }
 
-        body.alto-contraste section {
-            background-color: #000000;
-            color: #ffffff;
-        }
-
-        body.alto-contraste section h2,
-        body.alto-contraste .inicio h1 span,
+        body.alto-contraste .inicio h1,
+        body.alto-contraste .titulo-secao,
         body.alto-contraste .card h3,
         body.alto-contraste .categoria h3,
+        body.alto-contraste .evento h3,
         body.alto-contraste .evento strong {
-            color: #ffff00;
+            color: yellow;
         }
 
         body.alto-contraste .inicio p,
+        body.alto-contraste .descricao-secao,
         body.alto-contraste .card p,
         body.alto-contraste .categoria p,
-        body.alto-contraste .evento p,
-        body.alto-contraste .card small {
-            color: #ffffff;
+        body.alto-contraste .evento p {
+            color: white;
         }
 
         body.alto-contraste .card,
         body.alto-contraste .categoria,
         body.alto-contraste .evento {
-            background-color: #000000;
-            color: #ffffff;
-            border: 2px solid #ffff00;
+            background: black;
+            border: 2px solid yellow;
             box-shadow: none;
         }
 
         body.alto-contraste .card-imagem {
-            background-color: #000000;
-            color: #ffff00;
-            border-bottom: 2px solid #ffff00;
-        }
-
-        body.alto-contraste .evento {
-            border-left: 4px solid #ffff00;
+            background: black;
         }
 
         body.alto-contraste .quiz {
-            background-color: #000000;
-            color: #ffffff;
-            border-top: 2px solid #ffff00;
-            border-bottom: 2px solid #ffff00;
+            background: black;
+            border-top: 2px solid yellow;
+            border-bottom: 2px solid yellow;
         }
 
-        body.alto-contraste .quiz h2 {
-            color: #ffff00;
+        body.alto-contraste .quiz h2,
+        body.alto-contraste .quiz p {
+            color: white;
         }
 
         body.alto-contraste .botao,
         body.alto-contraste .filtros button,
         body.alto-contraste .botao-idioma,
-        body.alto-contraste .botao-contraste {
-            background-color: #ffff00;
-            color: #000000;
-            border: 2px solid #ffffff;
-            font-weight: bold;
+        body.alto-contraste .botao-contraste,
+        body.alto-contraste .quiz .botao {
+            background: yellow;
+            color: black;
+            border: 2px solid white;
         }
 
         body.alto-contraste .card button {
-            color: #ffff00;
-            text-decoration: underline;
+            color: yellow;
         }
 
-        body.alto-contraste nav a {
-            color: #ffffff;
-        }
+        /* TABLETS */
 
-        body.alto-contraste img {
-            border: 2px solid #ffff00;
-        }
-
-        body.alto-contraste a:focus-visible,
-        body.alto-contraste button:focus-visible {
-            outline: 3px solid #ffffff;
-            outline-offset: 4px;
-        }
-
-        /* RESPONSIVIDADE */
-        @media (max-width: 800px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px;
-            }
-
-            nav a,
-            .botao-idioma,
-            .botao-contraste {
-                margin-left: 0;
+        @media (max-width: 1050px) {
+            .cards,
+            .categorias-container,
+            .timeline {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .inicio {
-                flex-direction: column;
-                text-align: center;
-                gap: 30px;
+                padding-left: 6%;
+                padding-right: 6%;
+                gap: 35px;
             }
 
-            .inicio-texto {
-                width: 100%;
-            }
-
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .categorias-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .timeline {
-                flex-direction: column;
+            .secao {
+                padding-left: 6%;
+                padding-right: 6%;
             }
         }
 
-        @media (max-width: 500px) {
-            .cards,
-            .categorias-container {
-                grid-template-columns: 1fr;
+        /* CELULARES */
+
+        @media (max-width: 800px) {
+            header {
+                min-height: auto;
+                padding: 22px 5%;
+            }
+
+            .inicio {
+                min-height: calc(100svh - 145px);
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 35px;
+                padding: 55px 6%;
+            }
+
+            .inicio-texto,
+            .imagem-inicio {
+                width: 100%;
+                max-width: 600px;
+            }
+
+            .inicio p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .imagem-inicio img {
+                height: 280px;
+            }
+
+            .timeline {
+                gap: 17px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .logo {
+                font-size: 27px;
+            }
+
+            nav {
+                gap: 8px 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .botao-idioma,
+            .botao-contraste {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .inicio {
+                padding: 48px 6%;
             }
 
             .inicio h1 {
-                font-size: 35px;
+                font-size: 36px;
+            }
+
+            .inicio p {
+                font-size: 16px;
+            }
+
+            .imagem-inicio img {
+                height: 225px;
+            }
+
+            .secao {
+                padding: 58px 6%;
+            }
+
+            .titulo-secao {
+                font-size: 29px;
+            }
+
+            .descricao-secao {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .cards,
+            .categorias-container,
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .card-imagem {
+                height: 250px;
+            }
+
+            .categoria {
+                min-height: auto;
+            }
+
+            .quiz {
+                min-height: 100svh;
+                padding: 60px 7%;
+            }
+
+            .quiz p {
+                font-size: 16px;
             }
         }
     </style>
@@ -428,11 +710,9 @@
 <body>
 
     <!-- CABEÇALHO -->
-    <header>
 
-        <div class="logo">
-            Elas na Computação
-        </div>
+    <header>
+        <div class="logo">TechDelas</div>
 
         <nav>
             <a href="#inicio" data-i18n="navInicio">Início</a>
@@ -440,46 +720,40 @@
             <a href="#timeline">Timeline</a>
             <a href="#quiz">Quiz</a>
 
-            <!-- BOTÃO PARA ALTERAR O IDIOMA -->
             <button
                 id="idioma-btn"
                 class="botao-idioma"
-                type="button"
-                onclick="alternarIdioma()">
+                onclick="alternarIdioma()"
+                type="button">
                 English
             </button>
 
-            <!-- BOTÃO PARA ATIVAR O ALTO CONTRASTE -->
             <button
                 id="contraste-btn"
                 class="botao-contraste"
-                type="button"
                 onclick="alternarContraste()"
+                type="button"
                 aria-pressed="false">
                 Alto contraste
             </button>
         </nav>
-
     </header>
 
-    <!-- INÍCIO -->
+
+    <!-- TELA INICIAL -->
+
     <section class="inicio" id="inicio">
 
         <div class="inicio-texto">
 
             <h1>
-                <span data-i18n="inicioTitulo">
-                    Mulheres que mudaram a
-                </span>
-                <span data-i18n="inicioDestaque">
-                    Computação
-                </span>
+                <span data-i18n="inicioTitulo">Mulheres que mudaram a</span>
+                <span data-i18n="inicioDestaque">Computação</span>
             </h1>
 
             <p data-i18n="inicioDescricao">
-                Conheça mulheres importantes para a história
-                da computação e descubra suas contribuições
-                para a tecnologia.
+                Conheça mulheres importantes para a história da computação
+                e descubra suas contribuições para a tecnologia.
             </p>
 
             <a href="#mulheres" class="botao" data-i18n="inicioBotao">
@@ -491,47 +765,40 @@
         <div class="imagem-inicio">
             <img
                 src="img/Sem-nome-800-x-600-px-1024x768.png"
-                alt="Mulher na computação"
-                data-i18n-alt="imagemAlt">
+                alt="Mulheres na ciência e tecnologia">
         </div>
 
     </section>
 
-    <!-- MULHERES NA COMPUTAÇÃO -->
-    <section id="mulheres">
 
-        <h2 data-i18n="mulheresTitulo">
+    <!-- PIONEIRAS DA COMPUTAÇÃO -->
+
+    <section class="secao" id="mulheres">
+
+        <h2 class="titulo-secao" data-i18n="mulheresTitulo">
             Pioneiras da Computação
         </h2>
 
-        <p data-i18n="mulheresDescricao">
-            Conheça algumas mulheres que fizeram parte
-            da história da computação.
+        <p class="descricao-secao" data-i18n="mulheresDescricao">
+            Conheça algumas mulheres que fizeram parte da história da computação.
         </p>
 
         <div class="filtros">
-
-            <button onclick="filtrar('todos')" data-i18n="filtroTodas">
-                Todas
-            </button>
-
-            <button onclick="filtrar('1800')">
-                1800
-            </button>
-
-            <button onclick="filtrar('1900')">
-                1900
-            </button>
-
+            <button onclick="filtrar('todos')" data-i18n="filtroTodas">Todas</button>
+            <button onclick="filtrar('1800')">1800</button>
+            <button onclick="filtrar('1900')">1900</button>
         </div>
 
         <div class="cards">
 
             <!-- ADA LOVELACE -->
+
             <div class="card" data-periodo="1800">
 
                 <div class="card-imagem">
-                    AL
+                    <img
+                        src="img/GettyImages-1186084941.webp"
+                        alt="Fotografia ou retrato de Ada Lovelace">
                 </div>
 
                 <div class="card-conteudo">
@@ -541,22 +808,25 @@
                     <h3>Ada Lovelace</h3>
 
                     <p data-i18n="adaDescricao">
-                        Uma das primeiras pessoas a criar
-                        um algoritmo para uma máquina.
+                        Uma das primeiras pessoas a criar um algoritmo para uma máquina.
                     </p>
 
                     <button onclick="info('Ada Lovelace')" data-i18n="saibaMais">
-                        Saiba mais
+                        Saiba mais →
                     </button>
 
                 </div>
             </div>
 
+
             <!-- GRACE HOPPER -->
+
             <div class="card" data-periodo="1900">
 
                 <div class="card-imagem">
-                    GH
+                    <img
+                        src="img/grace-hopper-hopper-militarypportrait.webp"
+                        alt="Fotografia de Grace Hopper">
                 </div>
 
                 <div class="card-conteudo">
@@ -566,22 +836,25 @@
                     <h3>Grace Hopper</h3>
 
                     <p data-i18n="graceDescricao">
-                        Cientista da computação que contribuiu
-                        para o desenvolvimento de linguagens.
+                        Cientista da computação que contribuiu para o desenvolvimento de linguagens.
                     </p>
 
                     <button onclick="info('Grace Hopper')" data-i18n="saibaMais">
-                        Saiba mais
+                        Saiba mais →
                     </button>
 
                 </div>
             </div>
 
+
             <!-- KATHERINE JOHNSON -->
+
             <div class="card" data-periodo="1900">
 
                 <div class="card-imagem">
-                    KJ
+                    <img
+                        src="img/katherine-johnson-02-73e4741bc59c4697a7e9e9ecf27a84c5.jpg"
+                        alt="Fotografia de Katherine Johnson">
                 </div>
 
                 <div class="card-conteudo">
@@ -591,22 +864,25 @@
                     <h3>Katherine Johnson</h3>
 
                     <p data-i18n="katherineDescricao">
-                        Matemática que participou de cálculos
-                        importantes para missões espaciais.
+                        Matemática que participou de cálculos importantes para missões espaciais.
                     </p>
 
                     <button onclick="info('Katherine Johnson')" data-i18n="saibaMais">
-                        Saiba mais
+                        Saiba mais →
                     </button>
 
                 </div>
             </div>
 
+
             <!-- MARGARET HAMILTON -->
+
             <div class="card" data-periodo="1900">
 
                 <div class="card-imagem">
-                    MH
+                    <img
+                        src="img/OIP.webp"
+                        alt="Fotografia de Margaret Hamilton">
                 </div>
 
                 <div class="card-conteudo">
@@ -616,12 +892,11 @@
                     <h3>Margaret Hamilton</h3>
 
                     <p data-i18n="margaretDescricao">
-                        Desenvolveu softwares utilizados
-                        nas missões Apollo.
+                        Desenvolveu softwares utilizados nas missões Apollo.
                     </p>
 
                     <button onclick="info('Margaret Hamilton')" data-i18n="saibaMais">
-                        Saiba mais
+                        Saiba mais →
                     </button>
 
                 </div>
@@ -631,178 +906,151 @@
 
     </section>
 
-    <!-- CATEGORIAS -->
-    <section class="categorias">
 
-        <h2 data-i18n="categoriasTitulo">
+    <!-- CATEGORIAS -->
+
+    <section class="secao categorias">
+
+        <h2 class="titulo-secao" data-i18n="categoriasTitulo">
             Mulheres na tecnologia
         </h2>
 
-        <p data-i18n="categoriasDescricao">
-            Conheça diferentes áreas onde mulheres
-            participam da tecnologia.
+        <p class="descricao-secao" data-i18n="categoriasDescricao">
+            Conheça diferentes áreas onde mulheres participam da tecnologia.
         </p>
 
         <div class="categorias-container">
 
             <div class="categoria">
-
-                <h3>🇧🇷 🟩🟨</h3>
-
+                <div class="categoria-icone">🇧🇷</div>
+                <h3 data-i18n="brasileirasTitulo">Brasileiras</h3>
                 <p data-i18n="brasileirasDescricao">
-                    Mulheres brasileiras que se destacam
-                    na área da tecnologia.
+                    Mulheres brasileiras que se destacam na área da tecnologia.
                 </p>
-
             </div>
 
             <div class="categoria">
-
-                <h3>🇬🇱 🟥⬜</h3>
-
-                <p data-i18n="groenlandiaDescricao">
-                    Mulheres da Groenlândia relacionadas
-                    à tecnologia e ciência.
+                <div class="categoria-icone">🌎</div>
+                <h3 data-i18n="mundiaisTitulo">Pelo mundo</h3>
+                <p data-i18n="mundiaisDescricao">
+                    Mulheres de diferentes países relacionadas à tecnologia e ciência.
                 </p>
-
             </div>
 
             <div class="categoria">
-
-                <h3 data-i18n="desenvolvedorasTitulo">
-                    Desenvolvedoras
-                </h3>
-
+                <div class="categoria-icone"></div>
+                <h3 data-i18n="desenvolvedorasTitulo">Desenvolvedoras</h3>
                 <p data-i18n="desenvolvedorasDescricao">
-                    Mulheres que trabalham com programação
-                    e desenvolvimento de sistemas.
+                    Mulheres que trabalham com programação e desenvolvimento de sistemas.
                 </p>
-
             </div>
 
             <div class="categoria">
-
-                <h3 data-i18n="iaTitulo">
-                    Inteligência Artificial
-                </h3>
-
+                <div class="categoria-icone"></div>
+                <h3 data-i18n="iaTitulo">Inteligência Artificial</h3>
                 <p data-i18n="iaDescricao">
-                    Mulheres pesquisadoras que trabalham
-                    com inteligência artificial.
+                    Mulheres pesquisadoras que trabalham com inteligência artificial.
                 </p>
-
             </div>
 
         </div>
 
     </section>
 
-    <!-- LINHA DO TEMPO -->
-    <section id="timeline">
 
-        <h2 data-i18n="timelineTitulo">
+    <!-- LINHA DO TEMPO -->
+
+    <section class="secao" id="timeline">
+
+        <h2 class="titulo-secao" data-i18n="timelineTitulo">
             Linha do tempo
         </h2>
 
-        <p data-i18n="timelineDescricao">
-            Alguns momentos importantes da história.
+        <p class="descricao-secao" data-i18n="timelineDescricao">
+            Alguns momentos importantes da história da computação.
         </p>
 
         <div class="timeline">
 
             <div class="evento">
-
                 <strong>1843</strong>
-
                 <h3>Ada Lovelace</h3>
-
                 <p data-i18n="eventoAda">
-                    Publicação de um algoritmo
-                    para a Máquina Analítica.
+                    Publicação de um algoritmo para a Máquina Analítica.
                 </p>
-
             </div>
 
             <div class="evento">
-
                 <strong>1940</strong>
-
                 <h3>ENIAC</h3>
-
                 <p data-i18n="eventoEniac">
-                    Mulheres participaram da programação
-                    do computador ENIAC.
+                    Mulheres participaram da programação do computador ENIAC.
                 </p>
-
             </div>
 
             <div class="evento">
-
                 <strong>1960</strong>
-
                 <h3>Margaret Hamilton</h3>
-
                 <p data-i18n="eventoMargaret">
-                    Participação no desenvolvimento
-                    de software para o programa Apollo.
+                    Participação no desenvolvimento de software para o programa Apollo.
                 </p>
-
             </div>
 
             <div class="evento">
-
                 <strong data-i18n="hoje">Hoje</strong>
-
-                <h3 data-i18n="mulheresHojeTitulo">
-                    Mulheres na tecnologia
-                </h3>
-
+                <h3 data-i18n="mulheresHojeTitulo">Mulheres na tecnologia</h3>
                 <p data-i18n="mulheresHojeDescricao">
-                    Mulheres continuam atuando na
-                    ciência e na tecnologia.
+                    Mulheres continuam atuando na ciência e na tecnologia.
                 </p>
-
             </div>
 
         </div>
 
     </section>
 
+
     <!-- QUIZ -->
+
     <section class="quiz" id="quiz">
 
-        <h2>Quiz</h2>
+        <div class="quiz-conteudo">
 
-        <p data-i18n="quizDescricao">
-            Teste seus conhecimentos sobre as mulheres
-            na história da computação.
-        </p>
+            <h2>Quiz</h2>
 
-        <button class="botao" onclick="quiz()" data-i18n="quizBotao">
-            Começar quiz
-        </button>
+            <p data-i18n="quizDescricao">
+                Teste seus conhecimentos sobre as mulheres na história da computação.
+            </p>
+
+            <button class="botao" onclick="quiz()" data-i18n="quizBotao">
+                Começar quiz
+            </button>
+
+        </div>
 
     </section>
 
+
     <!-- RODAPÉ -->
+
     <footer>
 
+        <h2>TechDelas</h2>
+
         <p data-i18n="rodapeProjeto">
-            Elas na Computação - 2026
+            Um projeto sobre mulheres na história da computação - 2026
         </p>
 
-        <br>
-
         <p>
-            João Abila, Melissa, Guilherme Henrique e Riko
+            Desenvolvido por João Abila, Melissa e Guilherme Henrique.
         </p>
 
     </footer>
 
+
     <!-- JAVASCRIPT -->
+
     <script>
 
-        // DICIONÁRIO DE TRADUÇÕES
         const traducoes = {
 
             navInicio: "Home",
@@ -810,92 +1058,59 @@
 
             inicioTitulo: "Women who changed the",
             inicioDestaque: "Computing",
-
-            inicioDescricao:
-                "Meet important women in the history of computing and discover their contributions to technology.",
-
+            inicioDescricao: "Meet important women in the history of computing and discover their contributions to technology.",
             inicioBotao: "Click here to meet them",
 
-            imagemAlt: "Woman in computing",
-
             mulheresTitulo: "Pioneers in Computing",
-
-            mulheresDescricao:
-                "Meet some of the women who were part of the history of computing.",
-
+            mulheresDescricao: "Meet some of the women who were part of the history of computing.",
             filtroTodas: "All",
-
             saibaMais: "Learn more",
 
-            adaDescricao:
-                "One of the first people to create an algorithm for a machine.",
-
-            graceDescricao:
-                "Computer scientist who contributed to the development of programming languages.",
-
-            katherineDescricao:
-                "Mathematician who contributed to important calculations for space missions.",
-
-            margaretDescricao:
-                "She developed software used in the Apollo missions.",
+            adaDescricao: "One of the first people to create an algorithm for a machine.",
+            graceDescricao: "Computer scientist who contributed to the development of programming languages.",
+            katherineDescricao: "Mathematician who contributed to important calculations for space missions.",
+            margaretDescricao: "She developed software used in the Apollo missions.",
 
             categoriasTitulo: "Women in Technology",
+            categoriasDescricao: "Discover different fields where women contribute to technology.",
 
-            categoriasDescricao:
-                "Discover different fields where women contribute to technology.",
+            brasileirasTitulo: "Brazilian Women",
+            brasileirasDescricao: "Brazilian women who stand out in the field of technology.",
 
-            brasileirasDescricao:
-                "Brazilian women who stand out in the field of technology.",
-
-            groenlandiaDescricao:
-                "Women from Greenland connected to technology and science.",
+            mundiaisTitulo: "Around the World",
+            mundiaisDescricao: "Women from different countries connected to technology and science.",
 
             desenvolvedorasTitulo: "Women Developers",
-
-            desenvolvedorasDescricao:
-                "Women who work with programming and software development.",
+            desenvolvedorasDescricao: "Women who work with programming and software development.",
 
             iaTitulo: "Artificial Intelligence",
-
-            iaDescricao:
-                "Women researchers working in artificial intelligence.",
+            iaDescricao: "Women researchers working in artificial intelligence.",
 
             timelineTitulo: "Timeline",
+            timelineDescricao: "Some important moments in the history of computing.",
 
-            timelineDescricao:
-                "Some important moments in history.",
-
-            eventoAda:
-                "Publication of an algorithm for the Analytical Engine.",
-
-            eventoEniac:
-                "Women participated in programming the ENIAC computer.",
-
-            eventoMargaret:
-                "Contribution to software development for the Apollo program.",
+            eventoAda: "Publication of an algorithm for the Analytical Engine.",
+            eventoEniac: "Women participated in programming the ENIAC computer.",
+            eventoMargaret: "Contribution to software development for the Apollo program.",
 
             hoje: "Today",
-
             mulheresHojeTitulo: "Women in Technology",
+            mulheresHojeDescricao: "Women continue to work in science and technology.",
 
-            mulheresHojeDescricao:
-                "Women continue to work in science and technology.",
-
-            quizDescricao:
-                "Test your knowledge about women in the history of computing.",
-
+            quizDescricao: "Test your knowledge about women in the history of computing.",
             quizBotao: "Start Quiz",
 
-            rodapeProjeto: "Women in Computing - 2026"
+            rodapeProjeto: "A project about women in the history of computing - 2026"
+
         };
 
-        // IDIOMA ATUAL
-        let idiomaAtual = "pt";
 
-        // ESTADO DO ALTO CONTRASTE
+        let idiomaAtual = "pt";
         let contrasteAtivo = false;
 
-        // TROCAR IDIOMA
+
+        /* ALTERNAR IDIOMA */
+
         function alternarIdioma() {
 
             const elementos = document.querySelectorAll("[data-i18n]");
@@ -906,54 +1121,30 @@
 
                 const chave = elemento.getAttribute("data-i18n");
 
-                if (!elemento.hasAttribute("data-texto-original")) {
-                    elemento.setAttribute(
-                        "data-texto-original",
-                        elemento.textContent
-                    );
+                if (!elemento.hasAttribute("data-original")) {
+                    elemento.setAttribute("data-original", elemento.textContent);
                 }
 
                 if (idiomaAtual === "en") {
-
-                    elemento.textContent = traducoes[chave];
-
+                    elemento.textContent = traducoes[chave] || elemento.textContent;
                 } else {
-
-                    elemento.textContent =
-                        elemento.getAttribute("data-texto-original");
-
+                    elemento.textContent = elemento.getAttribute("data-original");
                 }
 
             });
 
-            // TRADUZIR TEXTO ALTERNATIVO DA IMAGEM
-            const imagem = document.querySelector("[data-i18n-alt]");
+            document.documentElement.lang = idiomaAtual === "en" ? "en" : "pt-BR";
 
-            if (idiomaAtual === "en") {
-                imagem.alt = traducoes.imagemAlt;
-            } else {
-                imagem.alt = "Mulher na computação";
-            }
-
-            // ATUALIZAR IDIOMA DO HTML
-            document.documentElement.lang =
-                idiomaAtual === "en" ? "en" : "pt-BR";
-
-            // ATUALIZAR TÍTULO DA ABA
-            document.title =
-                idiomaAtual === "en"
-                    ? "Women in Computing"
-                    : "Elas na Computação";
-
-            // ATUALIZAR BOTÃO DE IDIOMA
             document.getElementById("idioma-btn").textContent =
                 idiomaAtual === "en" ? "Português" : "English";
 
-            // ATUALIZAR BOTÃO DE CONTRASTE
             atualizarTextoContraste();
+
         }
 
-        // ATUALIZAR TEXTO DO BOTÃO DE CONTRASTE
+
+        /* ALTO CONTRASTE */
+
         function atualizarTextoContraste() {
 
             const botao = document.getElementById("contraste-btn");
@@ -971,9 +1162,10 @@
                     : "Alto contraste";
 
             }
+
         }
 
-        // ATIVAR E DESATIVAR ALTO CONTRASTE
+
         function alternarContraste() {
 
             contrasteAtivo = !contrasteAtivo;
@@ -983,14 +1175,67 @@
                 contrasteAtivo
             );
 
-            const botao = document.getElementById("contraste-btn");
-
-            botao.setAttribute(
+            document.getElementById("contraste-btn").setAttribute(
                 "aria-pressed",
                 contrasteAtivo
             );
 
             atualizarTextoContraste();
+
+        }
+
+
+        /* FILTRAR CARTÕES */
+
+        function filtrar(periodo) {
+
+            document.querySelectorAll(".card").forEach(card => {
+
+                card.style.display =
+                    periodo === "todos" || card.dataset.periodo === periodo
+                        ? "flex"
+                        : "none";
+
+            });
+
+        }
+
+
+        /* INFORMAÇÕES DAS MULHERES */
+
+        function info(nome) {
+
+            const mensagens = {
+
+                "Ada Lovelace":
+                    "Ada Lovelace é reconhecida por seu trabalho com a Máquina Analítica e por publicar um algoritmo destinado à máquina.",
+
+                "Grace Hopper":
+                    "Grace Hopper foi uma cientista da computação que teve papel importante no desenvolvimento de linguagens de programação.",
+
+                "Katherine Johnson":
+                    "Katherine Johnson foi matemática e realizou cálculos fundamentais para missões espaciais.",
+
+                "Margaret Hamilton":
+                    "Margaret Hamilton liderou o desenvolvimento de software de voo utilizado no programa Apollo."
+
+            };
+
+            alert(mensagens[nome] || nome);
+
+        }
+
+
+        /* QUIZ */
+
+        function quiz() {
+
+            alert(
+                idiomaAtual === "en"
+                    ? "The quiz will be available soon!"
+                    : "O quiz estará disponível em breve!"
+            );
+
         }
 
     </script>
