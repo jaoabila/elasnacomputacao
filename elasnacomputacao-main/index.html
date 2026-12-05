@@ -492,6 +492,145 @@
             font-size: 14px;
         }
 
+
+        /* JANELA DE DETALHES DAS PIONEIRAS */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            padding: 28px;
+            align-items: center;
+            justify-content: center;
+            background: rgba(35, 22, 45, 0.76);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.ativo {
+            display: flex;
+        }
+
+        .modal-conteudo {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+            width: min(100%, 980px);
+            max-height: min(86vh, 760px);
+            overflow: hidden;
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+            animation: modalAparecer 0.24s ease-out;
+        }
+
+        .modal-imagem {
+            min-height: 500px;
+            background: #e9dff0;
+        }
+
+        .modal-imagem img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .modal-texto {
+            padding: 48px 44px;
+            overflow-y: auto;
+        }
+
+        .modal-data {
+            color: #927da2;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-texto h2 {
+            margin: 9px 0 25px;
+            color: var(--roxo-escuro);
+            font-size: clamp(28px, 3vw, 37px);
+            line-height: 1.2;
+            font-weight: 900;
+        }
+
+        .modal-texto h3 {
+            margin: 24px 0 8px;
+            color: var(--roxo);
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .modal-texto p {
+            color: #625a68;
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        .modal-fechar {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 2;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: #eee7f4;
+            color: var(--roxo-escuro);
+            font-family: inherit;
+            font-size: 27px;
+            line-height: 1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-fechar:hover {
+            background: var(--roxo);
+            color: white;
+        }
+
+        @keyframes modalAparecer {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        body.modal-aberto {
+            overflow: hidden;
+        }
+
+        body.alto-contraste .modal-conteudo {
+            background: black;
+            border: 2px solid yellow;
+        }
+
+        body.alto-contraste .modal-texto h2,
+        body.alto-contraste .modal-texto h3,
+        body.alto-contraste .modal-texto p,
+        body.alto-contraste .modal-data {
+            color: yellow;
+        }
+
+        body.alto-contraste .modal-fechar {
+            background: yellow;
+            color: black;
+        }
+
+        @media (max-width: 700px) {
+            .modal { padding: 14px; }
+            .modal-conteudo {
+                grid-template-columns: 1fr;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+            .modal-imagem { min-height: 0; height: 260px; }
+            .modal-texto { padding: 27px 24px 32px; overflow: visible; }
+            .modal-texto h2 { font-size: 29px; padding-right: 28px; }
+        }
+
         /* ACESSIBILIDADE */
 
         button:focus-visible,
@@ -811,7 +950,7 @@
                         Uma das primeiras pessoas a criar um algoritmo para uma máquina.
                     </p>
 
-                    <button onclick="info('Ada Lovelace')" data-i18n="saibaMais">
+                    <button onclick="abrirDetalhes('Ada Lovelace')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
 
@@ -839,7 +978,7 @@
                         Cientista da computação que contribuiu para o desenvolvimento de linguagens.
                     </p>
 
-                    <button onclick="info('Grace Hopper')" data-i18n="saibaMais">
+                    <button onclick="abrirDetalhes('Grace Hopper')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
 
@@ -867,7 +1006,7 @@
                         Matemática que participou de cálculos importantes para missões espaciais.
                     </p>
 
-                    <button onclick="info('Katherine Johnson')" data-i18n="saibaMais">
+                    <button onclick="abrirDetalhes('Katherine Johnson')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
 
@@ -895,7 +1034,7 @@
                         Desenvolveu softwares utilizados nas missões Apollo.
                     </p>
 
-                    <button onclick="info('Margaret Hamilton')" data-i18n="saibaMais">
+                    <button onclick="abrirDetalhes('Margaret Hamilton')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
 
@@ -1029,6 +1168,30 @@
 
     </section>
 
+
+
+    <!-- JANELA COM MAIS INFORMAÇÕES -->
+
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+            <button class="modal-fechar" type="button" onclick="fecharDetalhes()" aria-label="Fechar janela">&times;</button>
+
+            <div class="modal-imagem">
+                <img id="modal-foto" src="" alt="">
+            </div>
+
+            <div class="modal-texto">
+                <span class="modal-data" id="modal-data"></span>
+                <h2 id="modal-nome"></h2>
+
+                <h3>Quem foi?</h3>
+                <p id="modal-biografia"></p>
+
+                <h3>Contribuições para a computação</h3>
+                <p id="modal-contribuicoes"></p>
+            </div>
+        </div>
+    </div>
 
     <!-- RODAPÉ -->
 
@@ -1201,29 +1364,152 @@
         }
 
 
-        /* INFORMAÇÕES DAS MULHERES */
+        /* INFORMAÇÕES COMPLETAS DAS MULHERES */
 
-        function info(nome) {
+       
+const informacoesMulheres = {
 
-            const mensagens = {
+    "Ada Lovelace": {
+        data: "1815 – 1852",
+        biografia: {
+            pt: "Ada Lovelace foi uma matemática e escritora inglesa. Ela ficou conhecida por seu trabalho com a Máquina Analítica, um projeto de computador mecânico idealizado por Charles Babbage. Ao estudar as possibilidades da máquina, percebeu que ela poderia realizar operações que iam além de cálculos numéricos.",
+            en: "Ada Lovelace was an English mathematician and writer. She became known for her work with the Analytical Engine, a mechanical computer project designed by Charles Babbage. While studying the machine's possibilities, she realized that it could perform operations beyond numerical calculations."
+        },
+        contribuicoes: {
+            pt: "Em suas anotações sobre a Máquina Analítica, Ada descreveu um método detalhado para calcular números de Bernoulli. Esse trabalho é frequentemente considerado o primeiro algoritmo publicado destinado a ser executado por uma máquina, razão pela qual ela é lembrada como uma pioneira da programação.",
+            en: "In her notes on the Analytical Engine, Ada described a detailed method for calculating Bernoulli numbers. This work is often considered the first published algorithm intended to be carried out by a machine, which is why she is remembered as a pioneer of programming."
+        }
+    },
 
-                "Ada Lovelace":
-                    "Ada Lovelace é reconhecida por seu trabalho com a Máquina Analítica e por publicar um algoritmo destinado à máquina.",
+    "Grace Hopper": {
+        data: "1906 – 1992",
+        biografia: {
+            pt: "Grace Hopper foi uma matemática, cientista da computação e oficial da Marinha dos Estados Unidos. Trabalhou com os primeiros computadores e defendia que a programação deveria ser mais compreensível e acessível para as pessoas.",
+            en: "Grace Hopper was an American mathematician, computer scientist, and United States Navy officer. She worked with early computers and believed that programming should be more understandable and accessible to people."
+        },
+        contribuicoes: {
+            pt: "Grace teve papel importante no desenvolvimento de compiladores, programas que traduzem instruções para a linguagem compreendida pelos computadores. Também participou dos trabalhos que contribuíram para o desenvolvimento da linguagem COBOL, muito utilizada em sistemas comerciais.",
+            en: "Grace played an important role in the development of compilers, programs that translate instructions into a language computers can understand. She also contributed to the development of the COBOL programming language, widely used in business systems."
+        }
+    },
 
-                "Grace Hopper":
-                    "Grace Hopper foi uma cientista da computação que teve papel importante no desenvolvimento de linguagens de programação.",
+    "Katherine Johnson": {
+        data: "1918 – 2020",
+        biografia: {
+            pt: "Katherine Johnson foi uma matemática norte-americana que trabalhou na NASA. Em uma época marcada pela segregação racial e por barreiras para mulheres na ciência, destacou-se pela precisão de seus cálculos e pela participação em importantes projetos espaciais.",
+            en: "Katherine Johnson was an American mathematician who worked at NASA. During a time marked by racial segregation and barriers for women in science, she stood out for the accuracy of her calculations and her participation in important space projects."
+        },
+        contribuicoes: {
+            pt: "Ela calculou trajetórias, órbitas e janelas de lançamento para missões espaciais. Seus cálculos foram importantes para o voo espacial de John Glenn em 1962 e para o planejamento de outras missões do programa espacial norte-americano.",
+            en: "She calculated trajectories, orbits, and launch windows for space missions. Her calculations were important for John Glenn's spaceflight in 1962 and for planning other missions in the American space program."
+        }
+    },
 
-                "Katherine Johnson":
-                    "Katherine Johnson foi matemática e realizou cálculos fundamentais para missões espaciais.",
+    "Margaret Hamilton": {
+        data: "1936 –",
+        biografia: {
+            pt: "Margaret Hamilton é uma cientista da computação norte-americana. Ela liderou a equipe responsável pelo desenvolvimento do software de voo utilizado no programa Apollo, que levou astronautas à Lua. Seu trabalho ajudou a estabelecer práticas importantes para a criação de sistemas confiáveis.",
+            en: "Margaret Hamilton is an American computer scientist. She led the team responsible for developing the flight software used in the Apollo program, which took astronauts to the Moon. Her work helped establish important practices for creating reliable systems."
+        },
+        contribuicoes: {
+            pt: "Sua equipe desenvolveu programas capazes de lidar com situações inesperadas durante as missões Apollo. Margaret também ajudou a consolidar o reconhecimento da engenharia de software como uma área importante da computação.",
+            en: "Her team developed programs capable of handling unexpected situations during the Apollo missions. Margaret also helped establish software engineering as an important field of computing."
+        }
+    }
+};
 
-                "Margaret Hamilton":
-                    "Margaret Hamilton liderou o desenvolvimento de software de voo utilizado no programa Apollo."
 
-            };
 
-            alert(mensagens[nome] || nome);
+        
+function abrirDetalhes(nome) {
+
+    const informacao = informacoesMulheres[nome];
+    if (!informacao) return;
+
+    const idioma = idiomaAtual;
+
+    const cartoes = document.querySelectorAll(".card");
+    let fotoSelecionada = "";
+
+    cartoes.forEach(cartao => {
+        const titulo = cartao.querySelector("h3");
+
+        if (titulo && titulo.textContent.trim() === nome) {
+            const imagem = cartao.querySelector(".card-imagem img");
+            if (imagem) fotoSelecionada = imagem.currentSrc || imagem.src;
+        }
+    });
+
+    document.getElementById("modal-foto").src = fotoSelecionada;
+    document.getElementById("modal-foto").alt =
+        (idioma === "en" ? "Portrait of " : "Retrato de ") + nome;
+
+    document.getElementById("modal-data").textContent = informacao.data;
+    document.getElementById("modal-nome").textContent = nome;
+
+    document.getElementById("modal-biografia").textContent =
+        informacao.biografia[idioma];
+
+    document.getElementById("modal-contribuicoes").textContent =
+        informacao.contribuicoes[idioma];
+
+    // Traduz os títulos da janela
+    document.querySelector(".modal-texto h3:first-of-type").textContent =
+        idioma === "en" ? "Who was she?" : "Quem foi?";
+
+    document.querySelector(".modal-texto h3:last-of-type").textContent =
+        idioma === "en"
+            ? "Contributions to computing"
+            : "Contribuições para a computação";
+
+    document.querySelector(".modal-fechar").setAttribute(
+        "aria-label",
+        idioma === "en" ? "Close window" : "Fechar janela"
+    );
+
+    const modal = document.getElementById("modal");
+    modal.classList.add("ativo");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-aberto");
+    document.querySelector(".modal-fechar").focus();
+}
+
+
+            document.getElementById("modal-foto").src = fotoSelecionada;
+            document.getElementById("modal-foto").alt = "Retrato de " + nome;
+            document.getElementById("modal-data").textContent = informacao.data;
+            document.getElementById("modal-nome").textContent = nome;
+            document.getElementById("modal-biografia").textContent = informacao.biografia;
+            document.getElementById("modal-contribuicoes").textContent = informacao.contribuicoes;
+
+            const modal = document.getElementById("modal");
+            modal.classList.add("ativo");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-aberto");
+            document.querySelector(".modal-fechar").focus();
+
+        
+
+
+        function fecharDetalhes() {
+
+            const modal = document.getElementById("modal");
+            modal.classList.remove("ativo");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-aberto");
 
         }
+
+
+        // Fecha ao clicar fora do conteúdo da janela.
+        document.getElementById("modal").addEventListener("click", function(event) {
+            if (event.target === this) fecharDetalhes();
+        });
+
+        // Fecha ao pressionar a tecla ESC.
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") fecharDetalhes();
+        });
 
 
         /* QUIZ */
