@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/2585351.png" type="image/x-icon">
+    <title>Elas na Computação</title>
+
+    <style>
+        /* CONFIGURAÇÕES GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f3f8;
+            color: #222;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background-color: #6b438f;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* BOTÃO DE IDIOMA */
+        .botao-idioma {
+            margin-left: 20px;
+            padding: 8px 12px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .botao-idioma:hover {
+            background-color: white;
+            color: #6b438f;
+        }
+
+        /* INÍCIO */
+        .inicio {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #e9ddf2;
+        }
+
+        .inicio-texto {
+            width: 55%;
+        }
+
+        .inicio h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .inicio h1 span {
+            color: #6b438f;
+        }
+
+        .inicio p {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .botao {
+            background-color: #6b438f;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .imagem-inicio img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* SEÇÕES */
+        section {
+            padding: 60px 8%;
+        }
+
+        section h2 {
+            color: #6b438f;
+            margin-bottom: 10px;
+        }
+
+        section > p {
+            margin-bottom: 30px;
+        }
+
+        /* FILTROS */
+        .filtros {
+            margin-bottom: 20px;
+        }
+
+        .filtros button {
+            padding: 8px 15px;
+            margin-right: 5px;
+            background-color: white;
+            border: 1px solid #6b438f;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .filtros button:hover {
+            background-color: #6b438f;
+            color: white;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #00000020;
+        }
+
+        .card-imagem {
+            height: 150px;
+            background-color: #8b65aa;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .card-conteudo {
+            padding: 20px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: #42126e;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .card button {
+            margin-top: 15px;
+            background: none;
+            border: none;
+            color: #6b438f;
+            cursor: pointer;
+        }
+
+        /* CATEGORIAS */
+        .categorias {
+            background-color: #e9ddf2;
+        }
+
+        .categorias-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .categoria {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 10px #32044d5e;
+        }
+
+        .categoria h3 {
+            margin-bottom: 10px;
+            color: #42126e;
+        }
+
+        .categoria p {
+            color: #666666;
+            line-height: 1.4;
+        }
+
+        /* LINHA DO TEMPO */
+        .timeline {
+            display: flex;
+            gap: 20px;
+        }
+
+        .evento {
+            background-color: white;
+            padding: 20px;
+            border-left: 4px solid #552580;
+            flex: 1;
+        }
+
+        .evento strong {
+            color: #6b438f;
+        }
+
+        .evento h3 {
+            margin: 10px 0;
+        }
+
+        /* QUIZ */
+        .quiz {
+            text-align: center;
+            background-color: #6b438f;
+            color: white;
+        }
+
+        .quiz h2 {
+            color: white;
+        }
+
+        .quiz p {
+            margin: 20px 0;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a,
+            .botao-idioma {
+                margin-left: 0;
+            }
+
+            .inicio {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .inicio-texto {
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categorias-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .cards,
+            .categorias-container {
+                grid-template-columns: 1fr;
+            }
+
+            .inicio h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <div class="logo">
+            Elas na Computação
+        </div>
+
+        <nav>
+            <a href="#inicio" data-i18n="navInicio">Início</a>
+            <a href="#mulheres" data-i18n="navMulheres">Mulheres</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#quiz">Quiz</a>
+
+            <!-- BOTÃO PARA ALTERAR O IDIOMA -->
+            <button
+                id="idioma-btn"
+                class="botao-idioma"
+                type="button"
+                onclick="alternarIdioma()">
+                English
+            </button>
+        </nav>
+
+    </header>
+
+    <!-- INÍCIO -->
+    <section class="inicio" id="inicio">
+
+        <div class="inicio-texto">
+
+            <h1>
+                <span data-i18n="inicioTitulo">
+                    Mulheres que mudaram a
+                </span>
+                <span data-i18n="inicioDestaque">
+                    Computação
+                </span>
+            </h1>
+
+            <p data-i18n="inicioDescricao">
+                Conheça mulheres importantes para a história
+                da computação e descubra suas contribuições
+                para a tecnologia.
+            </p>
+
+            <a href="#mulheres" class="botao" data-i18n="inicioBotao">
+                Clique aqui para conhecer
+            </a>
+
+        </div>
+
+        <div class="imagem-inicio">
+            <img
+                src="img/Sem-nome-800-x-600-px-1024x768.png"
+                alt="Mulher na computação"
+                data-i18n-alt="imagemAlt">
+        </div>
+
+    </section>
+
+    <!-- MULHERES NA COMPUTAÇÃO -->
+    <section id="mulheres">
+
+        <h2 data-i18n="mulheresTitulo">
+            Pioneiras da Computação
+        </h2>
+
+        <p data-i18n="mulheresDescricao">
+            Conheça algumas mulheres que fizeram parte
+            da história da computação.
+        </p>
+
+        <div class="filtros">
+
+            <button onclick="filtrar('todos')" data-i18n="filtroTodas">
+                Todas
+            </button>
+
+            <button onclick="filtrar('1800')">
+                1800
+            </button>
+
+            <button onclick="filtrar('1900')">
+                1900
+            </button>
+
+        </div>
+
+        <div class="cards">
+
+            <!-- ADA LOVELACE -->
+            <div class="card" data-periodo="1800">
+
+                <div class="card-imagem">
+                    AL
+                </div>
+
+                <div class="card-conteudo">
+
+                    <small>1815 - 1852</small>
+
+                    <h3>Ada Lovelace</h3>
+
+                    <p data-i18n="adaDescricao">
+                        Uma das primeiras pessoas a criar
+                        um algoritmo para uma máquina.
+                    </p>
+
+                    <button onclick="info('Ada Lovelace')" data-i18n="saibaMais">
+                        Saiba mais
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- GRACE HOPPER -->
+            <div class="card" data-periodo="1900">
+
+                <div class="card-imagem">
+                    GH
+                </div>
+
+                <div class="card-conteudo">
+
+                    <small>1906 - 1992</small>
+
+                    <h3>Grace Hopper</h3>
+
+                    <p data-i18n="graceDescricao">
+                        Cientista da computação que contribuiu
+                        para o desenvolvimento de linguagens.
+                    </p>
+
+                    <button onclick="info('Grace Hopper')" data-i18n="saibaMais">
+                        Saiba mais
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- KATHERINE JOHNSON -->
+            <div class="card" data-periodo="1900">
+
+                <div class="card-imagem">
+                    KJ
+                </div>
+
+                <div class="card-conteudo">
+
+                    <small>1918 - 2020</small>
+
+                    <h3>Katherine Johnson</h3>
+
+                    <p data-i18n="katherineDescricao">
+                        Matemática que participou de cálculos
+                        importantes para missões espaciais.
+                    </p>
+
+                    <button onclick="info('Katherine Johnson')" data-i18n="saibaMais">
+                        Saiba mais
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- MARGARET HAMILTON -->
+            <div class="card" data-periodo="1900">
+
+                <div class="card-imagem">
+                    MH
+                </div>
+
+                <div class="card-conteudo">
+
+                    <small>1936 -</small>
+
+                    <h3>Margaret Hamilton</h3>
+
+                    <p data-i18n="margaretDescricao">
+                        Desenvolveu softwares utilizados
+                        nas missões Apollo.
+                    </p>
+
+                    <button onclick="info('Margaret Hamilton')" data-i18n="saibaMais">
+                        Saiba mais
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="categorias">
+
+        <h2 data-i18n="categoriasTitulo">
+            Mulheres na tecnologia
+        </h2>
+
+        <p data-i18n="categoriasDescricao">
+            Conheça diferentes áreas onde mulheres
+            participam da tecnologia.
+        </p>
+
+        <div class="categorias-container">
+
+            <!-- MULHERES BRASILEIRAS -->
+            <div class="categoria">
+
+                <h3>🇧🇷 🟩🟨</h3>
+
+                <p data-i18n="brasileirasDescricao">
+                    Mulheres brasileiras que se destacam
+                    na área da tecnologia.
+                </p>
+
+            </div>
+
+            <!-- MULHERES DA GROENLÂNDIA -->
+            <div class="categoria">
+
+                <h3>🇬🇱 🟥⬜</h3>
+
+                <p data-i18n="groenlandiaDescricao">
+                    Mulheres da Groenlândia relacionadas
+                    à tecnologia e ciência.
+                </p>
+
+            </div>
+
+            <!-- DESENVOLVEDORAS -->
+            <div class="categoria">
+
+                <h3 data-i18n="desenvolvedorasTitulo">
+                    Desenvolvedoras
+                </h3>
+
+                <p data-i18n="desenvolvedorasDescricao">
+                    Mulheres que trabalham com programação
+                    e desenvolvimento de sistemas.
+                </p>
+
+            </div>
+
+            <!-- INTELIGÊNCIA ARTIFICIAL -->
+            <div class="categoria">
+
+                <h3 data-i18n="iaTitulo">
+                    Inteligência Artificial
+                </h3>
+
+                <p data-i18n="iaDescricao">
+                    Mulheres pesquisadoras que trabalham
+                    com inteligência artificial.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LINHA DO TEMPO -->
+    <section id="timeline">
+
+        <h2 data-i18n="timelineTitulo">
+            Linha do tempo
+        </h2>
+
+        <p data-i18n="timelineDescricao">
+            Alguns momentos importantes da história.
+        </p>
+
+        <div class="timeline">
+
+            <!-- ADA LOVELACE -->
+            <div class="evento">
+
+                <strong>1843</strong>
+
+                <h3>Ada Lovelace</h3>
+
+                <p data-i18n="eventoAda">
+                    Publicação de um algoritmo
+                    para a Máquina Analítica.
+                </p>
+
+            </div>
+
+            <!-- ENIAC -->
+            <div class="evento">
+
+                <strong>1940</strong>
+
+                <h3>ENIAC</h3>
+
+                <p data-i18n="eventoEniac">
+                    Mulheres participaram da programação
+                    do computador ENIAC.
+                </p>
+
+            </div>
+
+            <!-- MARGARET HAMILTON -->
+            <div class="evento">
+
+                <strong>1960</strong>
+
+                <h3>Margaret Hamilton</h3>
+
+                <p data-i18n="eventoMargaret">
+                    Participação no desenvolvimento
+                    de software para o programa Apollo.
+                </p>
+
+            </div>
+
+            <!-- ATUALIDADE -->
+            <div class="evento">
+
+                <strong data-i18n="hoje">Hoje</strong>
+
+                <h3 data-i18n="mulheresHojeTitulo">
+                    Mulheres na tecnologia
+                </h3>
+
+                <p data-i18n="mulheresHojeDescricao">
+                    Mulheres continuam atuando na
+                    ciência e na tecnologia.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz" id="quiz">
+
+        <h2>Quiz</h2>
+
+        <p data-i18n="quizDescricao">
+            Teste seus conhecimentos sobre as mulheres
+            na história da computação.
+        </p>
+
+        <button class="botao" onclick="quiz()" data-i18n="quizBotao">
+            Começar quiz
+        </button>
+
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <p data-i18n="rodapeProjeto">
+            Elas na Computação - 2026
+        </p>
+
+        <br>
+
+        <p>
+            João Abila, Melissa, Guilherme Henrique e Riko
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT: TRADUÇÃO DO SITE -->
+    <script>
+
+        // Dicionário com as traduções do português para o inglês.
+        const traducoes = {
+
+            navInicio: "Home",
+            navMulheres: "Women",
+
+            inicioTitulo: "Women who changed the",
+            inicioDestaque: "Computing",
+
+            inicioDescricao:
+                "Meet important women in the history of computing and discover their contributions to technology.",
+
+            inicioBotao: "Click here to meet them",
+
+            imagemAlt: "Woman in computing",
+
+            mulheresTitulo: "Pioneers in Computing",
+
+            mulheresDescricao:
+                "Meet some of the women who were part of the history of computing.",
+
+            filtroTodas: "All",
+
+            saibaMais: "Learn more",
+
+            adaDescricao:
+                "One of the first people to create an algorithm for a machine.",
+
+            graceDescricao:
+                "Computer scientist who contributed to the development of programming languages.",
+
+            katherineDescricao:
+                "Mathematician who contributed to important calculations for space missions.",
+
+            margaretDescricao:
+                "She developed software used in the Apollo missions.",
+
+            categoriasTitulo: "Women in Technology",
+
+            categoriasDescricao:
+                "Discover different fields where women contribute to technology.",
+
+            brasileirasDescricao:
+                "Brazilian women who stand out in the field of technology.",
+
+            groenlandiaDescricao:
+                "Women from Greenland connected to technology and science.",
+
+            desenvolvedorasTitulo: "Women Developers",
+
+            desenvolvedorasDescricao:
+                "Women who work with programming and software development.",
+
+            iaTitulo: "Artificial Intelligence",
+
+            iaDescricao:
+                "Women researchers working in artificial intelligence.",
+
+            timelineTitulo: "Timeline",
+
+            timelineDescricao:
+                "Some important moments in history.",
+
+            eventoAda:
+                "Publication of an algorithm for the Analytical Engine.",
+
+            eventoEniac:
+                "Women participated in programming the ENIAC computer.",
+
+            eventoMargaret:
+                "Contribution to software development for the Apollo program.",
+
+            hoje: "Today",
+
+            mulheresHojeTitulo: "Women in Technology",
+
+            mulheresHojeDescricao:
+                "Women continue to work in science and technology.",
+
+            quizDescricao:
+                "Test your knowledge about women in the history of computing.",
+
+            quizBotao: "Start Quiz",
+
+            rodapeProjeto: "Women in Computing - 2026"
+        };
+
+        // Guarda o idioma atual do site.
+        let idiomaAtual = "pt";
+
+        // Função responsável pela troca de idioma.
+        function alternarIdioma() {
+
+            const elementos = document.querySelectorAll("[data-i18n]");
+
+            // Verifica qual será o próximo idioma.
+            idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
+
+            elementos.forEach(elemento => {
+
+                const chave = elemento.getAttribute("data-i18n");
+
+                // Guarda o texto original em português.
+                if (!elemento.hasAttribute("data-texto-original")) {
+                    elemento.setAttribute(
+                        "data-texto-original",
+                        elemento.textContent
+                    );
+                }
+
+                // Altera o conteúdo de acordo com o idioma escolhido.
+                if (idiomaAtual === "en") {
+
+                    elemento.textContent = traducoes[chave];
+
+                } else {
+
+                    elemento.textContent =
+                        elemento.getAttribute("data-texto-original");
+
+                }
+
+            });
+
+            // Traduz o texto alternativo da imagem.
+            const imagem = document.querySelector("[data-i18n-alt]");
+
+            if (idiomaAtual === "en") {
+
+                imagem.alt = traducoes.imagemAlt;
+
+            } else {
+
+                imagem.alt = "Mulher na computação";
+
+            }
+
+            // Atualiza o idioma declarado no HTML.
+            document.documentElement.lang =
+                idiomaAtual === "en" ? "en" : "pt-BR";
+
+            // Atualiza o título da aba do navegador.
+            document.title =
+                idiomaAtual === "en"
+                    ? "Women in Computing"
+                    : "Elas na Computação";
+
+            // Atualiza o texto do botão.
+            document.getElementById("idioma-btn").textContent =
+                idiomaAtual === "en" ? "Português" : "English";
+
+        }
+
+    </script>
+
+</body>
+</html>
