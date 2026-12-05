@@ -47,9 +47,10 @@
             text-decoration: underline;
         }
 
-        /* BOTÃO DE IDIOMA */
-        .botao-idioma {
-            margin-left: 20px;
+        /* BOTÕES DE ACESSIBILIDADE */
+        .botao-idioma,
+        .botao-contraste {
+            margin-left: 10px;
             padding: 8px 12px;
             border: 1px solid white;
             border-radius: 5px;
@@ -59,7 +60,8 @@
             font-weight: bold;
         }
 
-        .botao-idioma:hover {
+        .botao-idioma:hover,
+        .botao-contraste:hover {
             background-color: white;
             color: #6b438f;
         }
@@ -261,6 +263,112 @@
             padding: 20px;
         }
 
+        /* FOCO PARA NAVEGAÇÃO POR TECLADO */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #ffbf00;
+            outline-offset: 4px;
+        }
+
+        /* MODO DE ALTO CONTRASTE */
+        body.alto-contraste {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        body.alto-contraste header,
+        body.alto-contraste footer {
+            background-color: #000000;
+            color: #ffffff;
+            border-bottom: 2px solid #ffff00;
+        }
+
+        body.alto-contraste .inicio,
+        body.alto-contraste .categorias {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        body.alto-contraste section {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        body.alto-contraste section h2,
+        body.alto-contraste .inicio h1 span,
+        body.alto-contraste .card h3,
+        body.alto-contraste .categoria h3,
+        body.alto-contraste .evento strong {
+            color: #ffff00;
+        }
+
+        body.alto-contraste .inicio p,
+        body.alto-contraste .card p,
+        body.alto-contraste .categoria p,
+        body.alto-contraste .evento p,
+        body.alto-contraste .card small {
+            color: #ffffff;
+        }
+
+        body.alto-contraste .card,
+        body.alto-contraste .categoria,
+        body.alto-contraste .evento {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffff00;
+            box-shadow: none;
+        }
+
+        body.alto-contraste .card-imagem {
+            background-color: #000000;
+            color: #ffff00;
+            border-bottom: 2px solid #ffff00;
+        }
+
+        body.alto-contraste .evento {
+            border-left: 4px solid #ffff00;
+        }
+
+        body.alto-contraste .quiz {
+            background-color: #000000;
+            color: #ffffff;
+            border-top: 2px solid #ffff00;
+            border-bottom: 2px solid #ffff00;
+        }
+
+        body.alto-contraste .quiz h2 {
+            color: #ffff00;
+        }
+
+        body.alto-contraste .botao,
+        body.alto-contraste .filtros button,
+        body.alto-contraste .botao-idioma,
+        body.alto-contraste .botao-contraste {
+            background-color: #ffff00;
+            color: #000000;
+            border: 2px solid #ffffff;
+            font-weight: bold;
+        }
+
+        body.alto-contraste .card button {
+            color: #ffff00;
+            text-decoration: underline;
+        }
+
+        body.alto-contraste nav a {
+            color: #ffffff;
+        }
+
+        body.alto-contraste img {
+            border: 2px solid #ffff00;
+        }
+
+        body.alto-contraste a:focus-visible,
+        body.alto-contraste button:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
         /* RESPONSIVIDADE */
         @media (max-width: 800px) {
             header {
@@ -276,7 +384,8 @@
             }
 
             nav a,
-            .botao-idioma {
+            .botao-idioma,
+            .botao-contraste {
                 margin-left: 0;
             }
 
@@ -338,6 +447,16 @@
                 type="button"
                 onclick="alternarIdioma()">
                 English
+            </button>
+
+            <!-- BOTÃO PARA ATIVAR O ALTO CONTRASTE -->
+            <button
+                id="contraste-btn"
+                class="botao-contraste"
+                type="button"
+                onclick="alternarContraste()"
+                aria-pressed="false">
+                Alto contraste
             </button>
         </nav>
 
@@ -526,7 +645,6 @@
 
         <div class="categorias-container">
 
-            <!-- MULHERES BRASILEIRAS -->
             <div class="categoria">
 
                 <h3>🇧🇷 🟩🟨</h3>
@@ -538,7 +656,6 @@
 
             </div>
 
-            <!-- MULHERES DA GROENLÂNDIA -->
             <div class="categoria">
 
                 <h3>🇬🇱 🟥⬜</h3>
@@ -550,7 +667,6 @@
 
             </div>
 
-            <!-- DESENVOLVEDORAS -->
             <div class="categoria">
 
                 <h3 data-i18n="desenvolvedorasTitulo">
@@ -564,7 +680,6 @@
 
             </div>
 
-            <!-- INTELIGÊNCIA ARTIFICIAL -->
             <div class="categoria">
 
                 <h3 data-i18n="iaTitulo">
@@ -595,7 +710,6 @@
 
         <div class="timeline">
 
-            <!-- ADA LOVELACE -->
             <div class="evento">
 
                 <strong>1843</strong>
@@ -609,7 +723,6 @@
 
             </div>
 
-            <!-- ENIAC -->
             <div class="evento">
 
                 <strong>1940</strong>
@@ -623,7 +736,6 @@
 
             </div>
 
-            <!-- MARGARET HAMILTON -->
             <div class="evento">
 
                 <strong>1960</strong>
@@ -637,7 +749,6 @@
 
             </div>
 
-            <!-- ATUALIDADE -->
             <div class="evento">
 
                 <strong data-i18n="hoje">Hoje</strong>
@@ -688,10 +799,10 @@
 
     </footer>
 
-    <!-- JAVASCRIPT: TRADUÇÃO DO SITE -->
+    <!-- JAVASCRIPT -->
     <script>
 
-        // Dicionário com as traduções do português para o inglês.
+        // DICIONÁRIO DE TRADUÇÕES
         const traducoes = {
 
             navInicio: "Home",
@@ -778,22 +889,23 @@
             rodapeProjeto: "Women in Computing - 2026"
         };
 
-        // Guarda o idioma atual do site.
+        // IDIOMA ATUAL
         let idiomaAtual = "pt";
 
-        // Função responsável pela troca de idioma.
+        // ESTADO DO ALTO CONTRASTE
+        let contrasteAtivo = false;
+
+        // TROCAR IDIOMA
         function alternarIdioma() {
 
             const elementos = document.querySelectorAll("[data-i18n]");
 
-            // Verifica qual será o próximo idioma.
             idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
 
             elementos.forEach(elemento => {
 
                 const chave = elemento.getAttribute("data-i18n");
 
-                // Guarda o texto original em português.
                 if (!elemento.hasAttribute("data-texto-original")) {
                     elemento.setAttribute(
                         "data-texto-original",
@@ -801,7 +913,6 @@
                     );
                 }
 
-                // Altera o conteúdo de acordo com o idioma escolhido.
                 if (idiomaAtual === "en") {
 
                     elemento.textContent = traducoes[chave];
@@ -815,33 +926,71 @@
 
             });
 
-            // Traduz o texto alternativo da imagem.
+            // TRADUZIR TEXTO ALTERNATIVO DA IMAGEM
             const imagem = document.querySelector("[data-i18n-alt]");
 
             if (idiomaAtual === "en") {
-
                 imagem.alt = traducoes.imagemAlt;
-
             } else {
-
                 imagem.alt = "Mulher na computação";
-
             }
 
-            // Atualiza o idioma declarado no HTML.
+            // ATUALIZAR IDIOMA DO HTML
             document.documentElement.lang =
                 idiomaAtual === "en" ? "en" : "pt-BR";
 
-            // Atualiza o título da aba do navegador.
+            // ATUALIZAR TÍTULO DA ABA
             document.title =
                 idiomaAtual === "en"
                     ? "Women in Computing"
                     : "Elas na Computação";
 
-            // Atualiza o texto do botão.
+            // ATUALIZAR BOTÃO DE IDIOMA
             document.getElementById("idioma-btn").textContent =
                 idiomaAtual === "en" ? "Português" : "English";
 
+            // ATUALIZAR BOTÃO DE CONTRASTE
+            atualizarTextoContraste();
+        }
+
+        // ATUALIZAR TEXTO DO BOTÃO DE CONTRASTE
+        function atualizarTextoContraste() {
+
+            const botao = document.getElementById("contraste-btn");
+
+            if (idiomaAtual === "en") {
+
+                botao.textContent = contrasteAtivo
+                    ? "Normal contrast"
+                    : "High contrast";
+
+            } else {
+
+                botao.textContent = contrasteAtivo
+                    ? "Contraste normal"
+                    : "Alto contraste";
+
+            }
+        }
+
+        // ATIVAR E DESATIVAR ALTO CONTRASTE
+        function alternarContraste() {
+
+            contrasteAtivo = !contrasteAtivo;
+
+            document.body.classList.toggle(
+                "alto-contraste",
+                contrasteAtivo
+            );
+
+            const botao = document.getElementById("contraste-btn");
+
+            botao.setAttribute(
+                "aria-pressed",
+                contrasteAtivo
+            );
+
+            atualizarTextoContraste();
         }
 
     </script>
