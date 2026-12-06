@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -338,30 +337,62 @@
         }
 
         .categoria {
-            min-height: 205px;
-            padding: 29px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
             border: 1px solid rgba(112,71,149,0.08);
             border-radius: var(--borda);
             background: white;
             box-shadow: var(--sombra);
-            transition: 0.2s;
+            transition: 0.25s;
         }
 
         .categoria:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(58,34,77,0.14);
         }
 
-        .categoria-icone {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 18px;
+        .categoria-imagem {
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            background: #e9dff0;
+        }
+
+        .categoria-imagem img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s;
+        }
+
+        .categoria:hover .categoria-imagem img {
+            transform: scale(1.04);
+        }
+
+        .categoria-conteudo {
+            flex: 1;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 13px;
-            background: var(--roxo-claro);
+            flex-direction: column;
+            padding: 24px 29px 27px;
+        }
+
+        .categoria button {
+            align-self: flex-start;
+            margin-top: 17px;
+            padding: 9px 0;
+            border: 0;
+            background: none;
             color: var(--roxo);
-            font-size: 24px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .categoria button:hover {
+            text-decoration: underline;
         }
 
         .categoria h3 {
@@ -826,12 +857,9 @@
                 grid-template-columns: 1fr;
             }
 
-            .card-imagem {
+            .card-imagem,
+            .categoria-imagem {
                 height: 250px;
-            }
-
-            .categoria {
-                min-height: auto;
             }
 
             .quiz {
@@ -1061,35 +1089,55 @@
         <div class="categorias-container">
 
             <div class="categoria">
-                <div class="categoria-icone">🇧🇷</div>
-                <h3 data-i18n="brasileirasTitulo">Brasileiras</h3>
-                <p data-i18n="brasileirasDescricao">
-                    Mulheres brasileiras que se destacam na área da tecnologia.
-                </p>
+                <div class="categoria-imagem">
+                    <img src="img/bandeira-oficial-do-brasil-em-nylon-tam-135x193cm-D_NQ_NP_468411-MLB20572278052_022016-F.jpg">
+                </div>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="brasileirasTitulo">Brasileiras</h3>
+                    <p data-i18n="brasileirasDescricao">
+                        Mulheres brasileiras que se destacam na área da tecnologia.
+                    </p>
+                    <button type="button" onclick="abrirDetalhes('Brasileiras')" data-i18n="saibaMais">Saiba mais →</button>
+                </div>
             </div>
 
             <div class="categoria">
-                <div class="categoria-icone">🌎</div>
-                <h3 data-i18n="mundiaisTitulo">Pelo mundo</h3>
-                <p data-i18n="mundiaisDescricao">
-                    Mulheres de diferentes países relacionadas à tecnologia e ciência.
-                </p>
+                <div class="categoria-imagem">
+                    <img src="img/earth-1303628_1280.png">
+                </div>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="mundiaisTitulo">Pelo mundo</h3>
+                    <p data-i18n="mundiaisDescricao">
+                        Mulheres de diferentes países relacionadas à tecnologia e ciência.
+                    </p>
+                    <button type="button" onclick="abrirDetalhes('Pelo mundo')" data-i18n="saibaMais">Saiba mais →</button>
+                </div>
             </div>
 
             <div class="categoria">
-                <div class="categoria-icone"></div>
-                <h3 data-i18n="desenvolvedorasTitulo">Desenvolvedoras</h3>
-                <p data-i18n="desenvolvedorasDescricao">
-                    Mulheres que trabalham com programação e desenvolvimento de sistemas.
-                </p>
+                <div class="categoria-imagem">
+                    <img src="img/mulher-negra-trabalhando-no-laptop-mulher-desenvolvedora-de-ti-codigo-de-programacao-autonomo-trabalho-remoto_254685-2325.avif">
+                </div>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="desenvolvedorasTitulo">Desenvolvedoras</h3>
+                    <p data-i18n="desenvolvedorasDescricao">
+                        Mulheres que trabalham com programação e desenvolvimento de sistemas.
+                    </p>
+                    <button type="button" onclick="abrirDetalhes('Desenvolvedoras')" data-i18n="saibaMais">Saiba mais →</button>
+                </div>
             </div>
 
             <div class="categoria">
-                <div class="categoria-icone"></div>
-                <h3 data-i18n="iaTitulo">Inteligência Artificial</h3>
-                <p data-i18n="iaDescricao">
-                    Mulheres pesquisadoras que trabalham com inteligência artificial.
-                </p>
+                <div class="categoria-imagem">
+                    <img src="img/C2SO5S4FZ5F3NE3RDFALQOB76Y.jpg">
+                </div>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="iaTitulo">Inteligência Artificial</h3>
+                    <p data-i18n="iaDescricao">
+                        Mulheres pesquisadoras que trabalham com inteligência artificial.
+                    </p>
+                    <button type="button" onclick="abrirDetalhes('Inteligência Artificial')" data-i18n="saibaMais">Saiba mais →</button>
+                </div>
             </div>
 
         </div>
@@ -1184,10 +1232,10 @@
                 <span class="modal-data" id="modal-data"></span>
                 <h2 id="modal-nome"></h2>
 
-                <h3>Quem foi?</h3>
+                <h3 id="modal-quem-foi">Quem foi?</h3>
                 <p id="modal-biografia"></p>
 
-                <h3>Contribuições para a computação</h3>
+                <h3 id="modal-contribuicoes-titulo">Contribuições para a computação</h3>
                 <p id="modal-contribuicoes"></p>
             </div>
         </div>
@@ -1208,7 +1256,6 @@
         </p>
 
     </footer>
-
 
     <!-- JAVASCRIPT -->
 
@@ -1302,6 +1349,7 @@
                 idiomaAtual === "en" ? "Português" : "English";
 
             atualizarTextoContraste();
+            atualizarIdiomaModal();
 
         }
 
@@ -1366,86 +1414,125 @@
 
         /* INFORMAÇÕES COMPLETAS DAS MULHERES */
 
-       
-const informacoesMulheres = {
+        const informacoesMulheres = {
 
-    "Ada Lovelace": {
-        data: "1815 – 1852",
-        biografia: {
-            pt: "Ada Lovelace foi uma matemática e escritora inglesa. Ela ficou conhecida por seu trabalho com a Máquina Analítica, um projeto de computador mecânico idealizado por Charles Babbage. Ao estudar as possibilidades da máquina, percebeu que ela poderia realizar operações que iam além de cálculos numéricos.",
-            en: "Ada Lovelace was an English mathematician and writer. She became known for her work with the Analytical Engine, a mechanical computer project designed by Charles Babbage. While studying the machine's possibilities, she realized that it could perform operations beyond numerical calculations."
-        },
-        contribuicoes: {
-            pt: "Em suas anotações sobre a Máquina Analítica, Ada descreveu um método detalhado para calcular números de Bernoulli. Esse trabalho é frequentemente considerado o primeiro algoritmo publicado destinado a ser executado por uma máquina, razão pela qual ela é lembrada como uma pioneira da programação.",
-            en: "In her notes on the Analytical Engine, Ada described a detailed method for calculating Bernoulli numbers. This work is often considered the first published algorithm intended to be carried out by a machine, which is why she is remembered as a pioneer of programming."
-        }
-    },
+            "Ada Lovelace": {
+                data: "1815 – 1852",
+                biografia: {
+                    pt: "Ada Lovelace foi uma matemática e escritora inglesa. Ela ficou conhecida por seu trabalho com a Máquina Analítica, um projeto de computador mecânico idealizado por Charles Babbage. Ao estudar as possibilidades da máquina, percebeu que ela poderia realizar operações que iam além de cálculos numéricos.",
+                    en: "Ada Lovelace was an English mathematician and writer. She became known for her work with the Analytical Engine, a mechanical computer project designed by Charles Babbage. While studying the machine's possibilities, she realized that it could perform operations beyond numerical calculations."
+                },
+                contribuicoes: {
+                    pt: "Em suas anotações sobre a Máquina Analítica, Ada descreveu um método detalhado para calcular números de Bernoulli. Esse trabalho é frequentemente considerado o primeiro algoritmo publicado destinado a ser executado por uma máquina, razão pela qual ela é lembrada como uma pioneira da programação.",
+                    en: "In her notes on the Analytical Engine, Ada described a detailed method for calculating Bernoulli numbers. This work is often considered the first published algorithm intended to be carried out by a machine, which is why she is remembered as a pioneer of programming."
+                }
+            },
 
-    "Grace Hopper": {
-        data: "1906 – 1992",
-        biografia: {
-            pt: "Grace Hopper foi uma matemática, cientista da computação e oficial da Marinha dos Estados Unidos. Trabalhou com os primeiros computadores e defendia que a programação deveria ser mais compreensível e acessível para as pessoas.",
-            en: "Grace Hopper was an American mathematician, computer scientist, and United States Navy officer. She worked with early computers and believed that programming should be more understandable and accessible to people."
-        },
-        contribuicoes: {
-            pt: "Grace teve papel importante no desenvolvimento de compiladores, programas que traduzem instruções para a linguagem compreendida pelos computadores. Também participou dos trabalhos que contribuíram para o desenvolvimento da linguagem COBOL, muito utilizada em sistemas comerciais.",
-            en: "Grace played an important role in the development of compilers, programs that translate instructions into a language computers can understand. She also contributed to the development of the COBOL programming language, widely used in business systems."
-        }
-    },
+            "Grace Hopper": {
+                data: "1906 – 1992",
+                biografia: {
+                    pt: "Grace Hopper foi uma matemática, cientista da computação e oficial da Marinha dos Estados Unidos. Trabalhou com os primeiros computadores e defendia que a programação deveria ser mais compreensível e acessível para as pessoas.",
+                    en: "Grace Hopper was an American mathematician, computer scientist, and United States Navy officer. She worked with early computers and believed that programming should be more understandable and accessible to people."
+                },
+                contribuicoes: {
+                    pt: "Grace teve papel importante no desenvolvimento de compiladores, programas que traduzem instruções para a linguagem compreendida pelos computadores. Também participou dos trabalhos que contribuíram para o desenvolvimento da linguagem COBOL, muito utilizada em sistemas comerciais.",
+                    en: "Grace played an important role in the development of compilers, programs that translate instructions into a language computers can understand. She also contributed to the development of the COBOL programming language, widely used in business systems."
+                }
+            },
 
-    "Katherine Johnson": {
-        data: "1918 – 2020",
-        biografia: {
-            pt: "Katherine Johnson foi uma matemática norte-americana que trabalhou na NASA. Em uma época marcada pela segregação racial e por barreiras para mulheres na ciência, destacou-se pela precisão de seus cálculos e pela participação em importantes projetos espaciais.",
-            en: "Katherine Johnson was an American mathematician who worked at NASA. During a time marked by racial segregation and barriers for women in science, she stood out for the accuracy of her calculations and her participation in important space projects."
-        },
-        contribuicoes: {
-            pt: "Ela calculou trajetórias, órbitas e janelas de lançamento para missões espaciais. Seus cálculos foram importantes para o voo espacial de John Glenn em 1962 e para o planejamento de outras missões do programa espacial norte-americano.",
-            en: "She calculated trajectories, orbits, and launch windows for space missions. Her calculations were important for John Glenn's spaceflight in 1962 and for planning other missions in the American space program."
-        }
-    },
+            "Katherine Johnson": {
+                data: "1918 – 2020",
+                biografia: {
+                    pt: "Katherine Johnson foi uma matemática norte-americana que trabalhou na NASA. Em uma época marcada pela segregação racial e por barreiras para mulheres na ciência, destacou-se pela precisão de seus cálculos e pela participação em importantes projetos espaciais.",
+                    en: "Katherine Johnson was an American mathematician who worked at NASA. During a time marked by racial segregation and barriers for women in science, she stood out for the accuracy of her calculations and her participation in important space projects."
+                },
+                contribuicoes: {
+                    pt: "Ela calculou trajetórias, órbitas e janelas de lançamento para missões espaciais. Seus cálculos foram importantes para o voo espacial de John Glenn em 1962 e para o planejamento de outras missões do programa espacial norte-americano.",
+                    en: "She calculated trajectories, orbits, and launch windows for space missions. Her calculations were important for John Glenn's spaceflight in 1962 and for planning other missions in the American space program."
+                }
+            },
 
-    "Margaret Hamilton": {
-        data: "1936 –",
-        biografia: {
-            pt: "Margaret Hamilton é uma cientista da computação norte-americana. Ela liderou a equipe responsável pelo desenvolvimento do software de voo utilizado no programa Apollo, que levou astronautas à Lua. Seu trabalho ajudou a estabelecer práticas importantes para a criação de sistemas confiáveis.",
-            en: "Margaret Hamilton is an American computer scientist. She led the team responsible for developing the flight software used in the Apollo program, which took astronauts to the Moon. Her work helped establish important practices for creating reliable systems."
-        },
-        contribuicoes: {
-            pt: "Sua equipe desenvolveu programas capazes de lidar com situações inesperadas durante as missões Apollo. Margaret também ajudou a consolidar o reconhecimento da engenharia de software como uma área importante da computação.",
-            en: "Her team developed programs capable of handling unexpected situations during the Apollo missions. Margaret also helped establish software engineering as an important field of computing."
-        }
-    }
-};
+            "Margaret Hamilton": {
+                data: "1936 –",
+                biografia: {
+                    pt: "Margaret Hamilton é uma cientista da computação norte-americana. Ela liderou a equipe responsável pelo desenvolvimento do software de voo utilizado no programa Apollo, que levou astronautas à Lua. Seu trabalho ajudou a estabelecer práticas importantes para a criação de sistemas confiáveis.",
+                    en: "Margaret Hamilton is an American computer scientist. She led the team responsible for developing the flight software used in the Apollo program, which took astronauts to the Moon. Her work helped establish important practices for creating reliable systems."
+                },
+                contribuicoes: {
+                    pt: "Sua equipe desenvolveu programas capazes de lidar com situações inesperadas durante as missões Apollo. Margaret também ajudou a consolidar o reconhecimento da engenharia de software como uma área importante da computação.",
+                    en: "Her team developed programs capable of handling unexpected situations during the Apollo missions. Margaret also helped establish software engineering as an important field of computing."
+                }
+            },
+
+            "Brasileiras": {
+                categoria: true,
+                biografia: {
+                    pt: "O Brasil conta com mulheres que atuam em diferentes áreas da tecnologia, da programação à pesquisa científica e ao empreendedorismo. Elas desenvolvem soluções, lideram equipes, produzem conhecimento e ampliam a presença feminina no setor.",
+                    en: "Brazil is home to women working in many areas of technology, from programming to scientific research and entrepreneurship. They develop solutions, lead teams, produce knowledge, and expand women's presence in the field."
+                },
+                contribuicoes: {
+                    pt: "Entre suas contribuições estão a criação de softwares, a pesquisa em ciência de dados e inteligência artificial, a formação de novas profissionais e iniciativas que aproximam meninas e mulheres da tecnologia.",
+                    en: "Their contributions include creating software, researching data science and artificial intelligence, training new professionals, and initiatives that bring girls and women closer to technology."
+                }
+            },
+
+            "Pelo mundo": {
+                categoria: true,
+                biografia: {
+                    pt: "Em vários países, mulheres participam da construção da tecnologia e da ciência. Elas trabalham em universidades, empresas, centros de pesquisa e organizações que desenvolvem soluções para diferentes desafios da sociedade.",
+                    en: "Around the world, women help shape technology and science. They work at universities, companies, research centers, and organizations developing solutions to different challenges in society."
+                },
+                contribuicoes: {
+                    pt: "Suas áreas de atuação incluem computação, engenharia, segurança digital, exploração espacial e inteligência artificial. A troca de conhecimento entre países também fortalece a inovação e abre caminhos para as próximas gerações.",
+                    en: "Their fields include computing, engineering, digital security, space exploration, and artificial intelligence. Sharing knowledge across countries also strengthens innovation and creates opportunities for future generations."
+                }
+            },
+
+            "Desenvolvedoras": {
+                categoria: true,
+                biografia: {
+                    pt: "Desenvolvedoras são profissionais que planejam, escrevem, testam e mantêm programas e sistemas. Elas podem trabalhar com sites, aplicativos, jogos, plataformas digitais e ferramentas usadas no dia a dia.",
+                    en: "Software developers are professionals who plan, write, test, and maintain programs and systems. They may work on websites, apps, games, digital platforms, and tools used in everyday life."
+                },
+                contribuicoes: {
+                    pt: "Além de programar, essas profissionais resolvem problemas, trabalham em equipe e transformam necessidades em soluções digitais. Podem atuar no desenvolvimento front-end, back-end, mobile, de jogos e em muitas outras especialidades.",
+                    en: "Beyond coding, these professionals solve problems, collaborate with teams, and turn needs into digital solutions. They may work in front-end, back-end, mobile, game development, and many other specialties."
+                }
+            },
+
+            "Inteligência Artificial": {
+                categoria: true,
+                biografia: {
+                    pt: "A inteligência artificial é uma área da tecnologia que desenvolve sistemas capazes de realizar tarefas como reconhecer padrões, interpretar informações e gerar conteúdo. Mulheres pesquisadoras, engenheiras e profissionais participam de seu desenvolvimento.",
+                    en: "Artificial intelligence is a field of technology that develops systems able to perform tasks such as recognizing patterns, interpreting information, and generating content. Women researchers, engineers, and professionals contribute to its development."
+                },
+                contribuicoes: {
+                    pt: "Elas pesquisam e desenvolvem modelos, avaliam resultados, estudam segurança e buscam reduzir preconceitos nos sistemas. Esse trabalho ajuda a criar ferramentas de IA mais úteis, responsáveis e acessíveis.",
+                    en: "They research and develop models, evaluate results, study safety, and work to reduce bias in systems. Their work helps create AI tools that are more useful, responsible, and accessible."
+                }
+            }
+
+        };
 
 
+        function atualizarIdiomaModal() {
+    const modal = document.getElementById("modal");
+    const nome = modal.dataset.nome;
 
-        
-function abrirDetalhes(nome) {
+    if (!nome) return;
 
     const informacao = informacoesMulheres[nome];
-    if (!informacao) return;
-
     const idioma = idiomaAtual;
 
-    const cartoes = document.querySelectorAll(".card");
-    let fotoSelecionada = "";
+    const nomesEmIngles = {
+        "Brasileiras": "Brazilian Women",
+        "Pelo mundo": "Around the World",
+        "Desenvolvedoras": "Women Developers",
+        "Inteligência Artificial": "Artificial Intelligence"
+    };
 
-    cartoes.forEach(cartao => {
-        const titulo = cartao.querySelector("h3");
-
-        if (titulo && titulo.textContent.trim() === nome) {
-            const imagem = cartao.querySelector(".card-imagem img");
-            if (imagem) fotoSelecionada = imagem.currentSrc || imagem.src;
-        }
-    });
-
-    document.getElementById("modal-foto").src = fotoSelecionada;
-    document.getElementById("modal-foto").alt =
-        (idioma === "en" ? "Portrait of " : "Retrato de ") + nome;
-
-    document.getElementById("modal-data").textContent = informacao.data;
-    document.getElementById("modal-nome").textContent = nome;
+    document.getElementById("modal-nome").textContent =
+        idioma === "en" ? (nomesEmIngles[nome] || nome) : nome;
 
     document.getElementById("modal-biografia").textContent =
         informacao.biografia[idioma];
@@ -1453,42 +1540,96 @@ function abrirDetalhes(nome) {
     document.getElementById("modal-contribuicoes").textContent =
         informacao.contribuicoes[idioma];
 
-    // Traduz os títulos da janela
-    document.querySelector(".modal-texto h3:first-of-type").textContent =
-        idioma === "en" ? "Who was she?" : "Quem foi?";
+    document.getElementById("modal-quem-foi").textContent =
+        informacao.categoria
+            ? (idioma === "en" ? "About this area" : "Sobre essa área")
+            : (idioma === "en" ? "Who was she?" : "Quem foi?");
 
-    document.querySelector(".modal-texto h3:last-of-type").textContent =
-        idioma === "en"
-            ? "Contributions to computing"
-            : "Contribuições para a computação";
+    document.getElementById("modal-contribuicoes-titulo").textContent =
+        informacao.categoria
+            ? (idioma === "en"
+                ? "Fields of work and contributions"
+                : "Áreas de atuação e contribuições")
+            : (idioma === "en"
+                ? "Contributions to computing"
+                : "Contribuições para a computação");
 
     document.querySelector(".modal-fechar").setAttribute(
         "aria-label",
         idioma === "en" ? "Close window" : "Fechar janela"
     );
 
-    const modal = document.getElementById("modal");
-    modal.classList.add("ativo");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-aberto");
-    document.querySelector(".modal-fechar").focus();
+    document.getElementById("modal-foto").alt =
+        informacao.categoria
+            ? (idioma === "en" ? "Image representing " : "Imagem representando ") + nome
+            : (idioma === "en" ? "Portrait of " : "Retrato de ") + nome;
 }
 
 
-            document.getElementById("modal-foto").src = fotoSelecionada;
-            document.getElementById("modal-foto").alt = "Retrato de " + nome;
-            document.getElementById("modal-data").textContent = informacao.data;
-            document.getElementById("modal-nome").textContent = nome;
-            document.getElementById("modal-biografia").textContent = informacao.biografia;
-            document.getElementById("modal-contribuicoes").textContent = informacao.contribuicoes;
+       function abrirDetalhes(nome) {
+    const informacao = informacoesMulheres[nome];
+
+    if (!informacao) return;
+
+    let fotoSelecionada = "";
+
+    const cartoes = document.querySelectorAll(".card, .categoria");
+
+    cartoes.forEach(cartao => {
+        const botao = cartao.querySelector("button");
+
+        if (
+            botao &&
+            botao.getAttribute("onclick") === `abrirDetalhes('${nome}')`
+        ) {
+            const imagem = cartao.querySelector("img");
+
+            if (imagem) {
+                fotoSelecionada = imagem.currentSrc || imagem.src;
+            }
+        }
+    });
+
+    const modal = document.getElementById("modal");
+
+    modal.dataset.nome = nome;
+
+    document.getElementById("modal-foto").src = fotoSelecionada;
+
+    document.getElementById("modal-data").textContent =
+        informacao.data || "";
+
+    document.getElementById("modal-data").style.display =
+        informacao.categoria ? "none" : "block";
+
+    atualizarIdiomaModal();
+
+    modal.classList.add("ativo");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("modal-aberto");
+
+    document.querySelector(".modal-fechar").focus();
+}
+            
 
             const modal = document.getElementById("modal");
+
+            modal.dataset.nome = nome;
+
+            document.getElementById("modal-foto").src = fotoSelecionada;
+            document.getElementById("modal-data").textContent = informacao.data || "";
+            document.getElementById("modal-data").style.display = informacao.categoria ? "none" : "block";
+            document.getElementById("modal-nome").textContent = nome;
+
+            atualizarIdiomaModal();
+
             modal.classList.add("ativo");
             modal.setAttribute("aria-hidden", "false");
             document.body.classList.add("modal-aberto");
             document.querySelector(".modal-fechar").focus();
 
-        
+    
 
 
         function fecharDetalhes() {
