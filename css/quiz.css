@@ -1,0 +1,798 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: #faf8fc;
+    color: #302a35;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* CABEÇALHO */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: linear-gradient(110deg, #4c286d, #79539a, #9270b0);
+    padding: 18px 7%;
+    box-shadow: 0 3px 12px #00000010;
+    transition: padding 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cabecalho {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: all 0.35s ease;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    color: white;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.35s ease;
+}
+
+.logo span {
+    color: #e4c8fa;
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.navegacao .voltar {
+    padding: 11px 17px;
+    border: 1px solid #ffffff90;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.navegacao .voltar:hover {
+    background: #ffffff20;
+}
+
+.acessibilidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acessibilidade button {
+    padding: 11px 16px;
+    border: 1px solid #ffffff90;
+    border-radius: 10px;
+    background: #ffffff20;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.acessibilidade button:hover {
+    background: #ffffff40;
+}
+
+/* CABEÇALHO COMPACTO */
+
+header.compacto {
+    padding: 9px 7%;
+    box-shadow: 0 3px 12px #00000025;
+}
+
+header.compacto .logo {
+    font-size: 29px;
+}
+
+header.compacto .navegacao {
+    gap: 9px;
+}
+
+header.compacto .navegacao .voltar,
+header.compacto .acessibilidade button {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+/* CONTEÚDO */
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 38px auto 60px;
+    padding: 0;
+}
+
+.introducao {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto 25px;
+}
+
+.identificacao {
+    color: #704795;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+h1 {
+    color: #4c286d;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.descricao {
+    color: #746b7c;
+    font-size: 16px;
+}
+
+/* LAYOUT DA IMAGEM E DO QUIZ */
+
+.quiz-layout {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+
+    /* Apenas duas colunas: imagem e quiz */
+    grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+
+    align-items: center;
+    gap: 30px;
+}
+
+/* IMAGEM LATERAL */
+
+.imagem-lateral {
+    grid-column: 1;
+    grid-row: 1;
+
+    display: block;
+    width: 100%;
+    height: 460px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 15px;
+}
+
+/* QUIZ */
+
+.quiz-layout > #quiz,
+.quiz-layout > #resultado {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.quiz {
+    width: 100%;
+    background: white;
+    border: 1px solid #e5e0e9;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 5px 15px #00000008;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #704795;
+    font-weight: 800;
+    margin-bottom: 18px;
+    gap: 12px;
+}
+
+.pontos {
+    background: #eee7f4;
+    padding: 8px 15px;
+    border-radius: 10px;
+    color: #4c286d;
+    white-space: nowrap;
+}
+
+.progresso {
+    height: 9px;
+    background: #eee7f4;
+    border-radius: 10px;
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    width: 0;
+    background: #704795;
+    transition: width 0.3s;
+}
+
+.categoria {
+    color: #704795;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 24px;
+    line-height: 1.35;
+    margin-bottom: 24px;
+}
+
+.alternativa {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 58px;
+    padding: 13px 18px;
+    margin-bottom: 11px;
+    border: 1px solid #ded9e3;
+    border-radius: 12px;
+    background: white;
+    color: #302a35;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.letra {
+    background: #eee7f4;
+    color: #4c286d;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.alternativa:hover:not(:disabled) {
+    border-color: #704795;
+    background: #faf8fc;
+}
+
+.correta {
+    background: #e5f5e9;
+    border-color: #287b40;
+}
+
+.errada {
+    background: #fce9e9;
+    border-color: #b52e2e;
+}
+
+.alternativa:disabled {
+    cursor: default;
+}
+
+#feedback {
+    margin-top: 18px;
+    font-weight: 700;
+}
+
+#proximo,
+#resultado button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #704795;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#proximo {
+    display: none;
+}
+
+#proximo:hover,
+#resultado button:hover {
+    background: #4c286d;
+}
+
+#resultado {
+    display: none;
+    text-align: center;
+}
+
+#resultado h2 {
+    color: #4c286d;
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+
+#voltarTopo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #704795;
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #00000030;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease,
+                visibility 0.25s ease,
+                background 0.2s,
+                transform 0.2s;
+}
+
+#voltarTopo.visivel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#voltarTopo:hover {
+    background: #4c286d;
+    transform: translateY(-4px);
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 48px 8% 25px;
+    background: #302638;
+    color: #f8f5fa;
+}
+
+.rodape-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.rodape-marca h2 {
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.rodape-marca h2 span {
+    color: #d9b9f2;
+}
+
+.rodape-marca p {
+    max-width: 430px;
+    color: #ded5e5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.rodape-links h3 {
+    margin-bottom: 13px;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.rodape-links nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.rodape-links a {
+    color: #ded5e5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.rodape-links a:hover {
+    color: #e8d3ff;
+    text-decoration: underline;
+}
+
+.rodape-base {
+    max-width: 1150px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.17);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rodape-base p {
+    color: #cfc4d8;
+    font-size: 13px;
+}
+
+/* ALTO CONTRASTE */
+
+body.alto-contraste {
+    background: #000000;
+    color: #ffffff;
+}
+
+body.alto-contraste header {
+    background: #000000;
+    border-bottom: 3px solid #ffff00;
+}
+
+body.alto-contraste .logo,
+body.alto-contraste .logo span,
+body.alto-contraste .navegacao .voltar,
+body.alto-contraste .acessibilidade button {
+    color: #ffff00;
+}
+
+body.alto-contraste .navegacao .voltar,
+body.alto-contraste .acessibilidade button {
+    border: 2px solid #ffff00;
+    background: #000000;
+}
+
+body.alto-contraste .container {
+    color: #ffffff;
+}
+
+body.alto-contraste .identificacao,
+body.alto-contraste h1,
+body.alto-contraste .categoria,
+body.alto-contraste .topo,
+body.alto-contraste #resultado h2 {
+    color: #ffff00;
+}
+
+body.alto-contraste .descricao {
+    color: #ffffff;
+}
+
+body.alto-contraste .quiz {
+    background: #000000;
+    border: 2px solid #ffffff;
+    box-shadow: none;
+}
+
+body.alto-contraste .pontos,
+body.alto-contraste .letra {
+    background: #000000;
+    color: #ffff00;
+    border: 1px solid #ffff00;
+}
+
+body.alto-contraste .progresso {
+    background: #444444;
+    border: 1px solid #ffffff;
+}
+
+body.alto-contraste .barra {
+    background: #ffff00;
+}
+
+body.alto-contraste .alternativa {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+body.alto-contraste .alternativa:hover:not(:disabled) {
+    background: #333333;
+    border-color: #ffff00;
+}
+
+body.alto-contraste .correta {
+    background: #003d16;
+    border: 2px solid #00ff66;
+    color: #ffffff;
+}
+
+body.alto-contraste .errada {
+    background: #570000;
+    border: 2px solid #ff5555;
+    color: #ffffff;
+}
+
+body.alto-contraste #feedback {
+    color: #ffff00;
+}
+
+body.alto-contraste #proximo,
+body.alto-contraste #resultado button,
+body.alto-contraste #voltarTopo {
+    background: #ffff00;
+    color: #000000;
+    border: 2px solid #ffffff;
+}
+
+body.alto-contraste #proximo:hover,
+body.alto-contraste #resultado button:hover,
+body.alto-contraste #voltarTopo:hover {
+    background: #ffffff;
+}
+
+body.alto-contraste footer {
+    background: #000000;
+    border-top: 2px solid #ffff00;
+}
+
+body.alto-contraste .rodape-marca h2,
+body.alto-contraste .rodape-marca h2 span,
+body.alto-contraste .rodape-links h3,
+body.alto-contraste .rodape-links a,
+body.alto-contraste .rodape-marca p,
+body.alto-contraste .rodape-base p {
+    color: #ffff00;
+}
+
+body.alto-contraste .rodape-base {
+    border-top: 1px solid #ffff00;
+}
+
+/* FOCO DE TECLADO */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #ffbf00;
+    outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: min(720px, calc(100% - 36px));
+        margin: 32px auto 45px;
+    }
+
+    .introducao {
+        margin-bottom: 22px;
+    }
+
+    .quiz-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        max-width: 680px;
+    }
+
+    .imagem-lateral {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: min(260px, 75%);
+        height: 290px;
+        margin: 0 auto;
+    }
+
+    .quiz-layout > #quiz,
+    .quiz-layout > #resultado {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+}
+
+/* RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .cabecalho {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .navegacao {
+        gap: 8px;
+    }
+
+    .navegacao .voltar {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .acessibilidade {
+        gap: 7px;
+    }
+
+    .acessibilidade button {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    header.compacto {
+        padding: 8px 4%;
+    }
+
+    header.compacto .cabecalho {
+        flex-direction: row;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    header.compacto .logo {
+        display: none;
+    }
+
+    header.compacto .navegacao {
+        gap: 7px;
+    }
+
+    header.compacto .navegacao .voltar,
+    header.compacto .acessibilidade button {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: calc(100% - 28px);
+        margin: 27px auto 40px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .descricao {
+        font-size: 15px;
+    }
+
+    .imagem-lateral {
+        width: 190px;
+        height: 250px;
+    }
+
+    .quiz-layout {
+        gap: 18px;
+    }
+
+    .quiz {
+        padding: 21px 17px;
+        border-radius: 15px;
+    }
+
+    .topo {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .pontos {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .progresso {
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .alternativa {
+        font-size: 15px;
+        padding: 12px;
+        min-height: 52px;
+        gap: 11px;
+    }
+
+    #feedback {
+        font-size: 14px;
+    }
+
+    #proximo,
+    #resultado button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    #voltarTopo {
+        width: 45px;
+        height: 45px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .rodape-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    footer {
+        padding: 40px 7% 22px;
+    }
+
+    .rodape-base {
+        margin-top: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .navegacao {
+        gap: 6px;
+    }
+
+    .navegacao .voltar {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .acessibilidade button {
+        font-size: 11px;
+        padding: 8px 9px;
+    }
+
+    header.compacto .navegacao .voltar,
+    header.compacto .acessibilidade button {
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+
+    .quiz {
+        padding: 17px 13px;
+    }
+
+    .alternativa {
+        font-size: 14px;
+    }
+
+}
