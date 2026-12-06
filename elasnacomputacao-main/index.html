@@ -7,7 +7,6 @@
     <title>TechDelas</title>
 
     <link rel="shortcut icon" href="img/2585351.png" type="image/x-icon">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,6 +20,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 100px;
         }
 
         :root {
@@ -46,23 +46,35 @@
         /* CABEÇALHO */
 
         header {
-            min-height: 150px;
-            padding: 20px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            min-height: 125px;
+            padding: 18px 7%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 17px;
+            gap: 13px;
             color: white;
-            background: linear-gradient(115deg, #67408a, #79539a);
-            border-bottom: 4px solid #d9c6e8;
+            background: linear-gradient(115deg, #4c286d, #79539a, #9270b0);
+            border-bottom: 3px solid #d9c6e8;
+            box-shadow: 0 5px 20px rgba(45, 25, 60, 0.18);
+            transition: min-height 0.3s ease, padding 0.3s ease, gap 0.3s ease;
         }
 
         .logo {
-            font-size: 34px;
+            font-size: 39px;
             font-weight: 900;
-            letter-spacing: -1px;
+            letter-spacing: -1.8px;
             text-align: center;
+            color: white;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            transition: font-size 0.3s ease;
+        }
+
+        .logo span {
+            color: #e8d3ff;
         }
 
         nav {
@@ -84,7 +96,8 @@
         }
 
         nav a:hover {
-            border-bottom-color: white;
+            border-bottom-color: #e8d3ff;
+            color: #e8d3ff;
         }
 
         .botao-idioma,
@@ -107,11 +120,39 @@
             color: var(--roxo-escuro);
         }
 
+        /* CABEÇALHO MINIMIZADO */
+
+        header.reduzido {
+            min-height: 75px;
+            padding: 8px 7%;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        header.reduzido .logo {
+            font-size: 27px;
+        }
+
+        header.reduzido nav {
+            gap: 10px 19px;
+        }
+
+        header.reduzido nav a {
+            font-size: 14px;
+        }
+
+        header.reduzido .botao-idioma,
+        header.reduzido .botao-contraste {
+            padding: 7px 12px;
+            font-size: 13px;
+        }
+
         /* INÍCIO */
 
         .inicio {
-            min-height: calc(100vh - 150px);
-            min-height: calc(100svh - 150px);
+            min-height: calc(100vh - 125px);
+            min-height: calc(100svh - 125px);
             padding: 65px 9%;
             display: flex;
             align-items: center;
@@ -255,8 +296,6 @@
             box-shadow: 0 15px 32px rgba(58,34,77,0.14);
         }
 
-        /* ESPAÇO DAS FOTOGRAFIAS */
-
         .card-imagem {
             width: 100%;
             height: 230px;
@@ -305,7 +344,8 @@
             line-height: 1.75;
         }
 
-        .card button {
+        .card button,
+        .categoria button {
             align-self: flex-start;
             margin-top: 20px;
             padding: 9px 0;
@@ -318,7 +358,8 @@
             cursor: pointer;
         }
 
-        .card button:hover {
+        .card button:hover,
+        .categoria button:hover {
             text-decoration: underline;
         }
 
@@ -376,23 +417,6 @@
             display: flex;
             flex-direction: column;
             padding: 24px 29px 27px;
-        }
-
-        .categoria button {
-            align-self: flex-start;
-            margin-top: 17px;
-            padding: 9px 0;
-            border: 0;
-            background: none;
-            color: var(--roxo);
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .categoria button:hover {
-            text-decoration: underline;
         }
 
         .categoria h3 {
@@ -523,14 +547,13 @@
             font-size: 14px;
         }
 
-
-        /* JANELA DE DETALHES DAS PIONEIRAS */
+        /* JANELA DE DETALHES */
 
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 1000;
+            z-index: 1002;
             padding: 28px;
             align-items: center;
             justify-content: center;
@@ -625,41 +648,55 @@
         }
 
         @keyframes modalAparecer {
-            from { opacity: 0; transform: translateY(14px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         body.modal-aberto {
             overflow: hidden;
         }
 
-        body.alto-contraste .modal-conteudo {
-            background: black;
-            border: 2px solid yellow;
+        /* BOTÃO VOLTAR AO TOPO */
+
+        #voltar-topo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 50%;
+            background: #704795;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: 0.3s;
+            z-index: 999;
         }
 
-        body.alto-contraste .modal-texto h2,
-        body.alto-contraste .modal-texto h3,
-        body.alto-contraste .modal-texto p,
-        body.alto-contraste .modal-data {
-            color: yellow;
+        #voltar-topo.visivel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
-        body.alto-contraste .modal-fechar {
-            background: yellow;
-            color: black;
-        }
-
-        @media (max-width: 700px) {
-            .modal { padding: 14px; }
-            .modal-conteudo {
-                grid-template-columns: 1fr;
-                max-height: 92vh;
-                overflow-y: auto;
-            }
-            .modal-imagem { min-height: 0; height: 260px; }
-            .modal-texto { padding: 27px 24px 32px; overflow: visible; }
-            .modal-texto h2 { font-size: 29px; padding-right: 28px; }
+        #voltar-topo:hover {
+            background: #4c286d;
+            transform: translateY(-4px);
         }
 
         /* ACESSIBILIDADE */
@@ -716,7 +753,8 @@
             box-shadow: none;
         }
 
-        body.alto-contraste .card-imagem {
+        body.alto-contraste .card-imagem,
+        body.alto-contraste .categoria-imagem {
             background: black;
         }
 
@@ -735,14 +773,33 @@
         body.alto-contraste .filtros button,
         body.alto-contraste .botao-idioma,
         body.alto-contraste .botao-contraste,
-        body.alto-contraste .quiz .botao {
+        body.alto-contraste .quiz .botao,
+        body.alto-contraste #voltar-topo {
             background: yellow;
             color: black;
             border: 2px solid white;
         }
 
-        body.alto-contraste .card button {
+        body.alto-contraste .card button,
+        body.alto-contraste .categoria button {
             color: yellow;
+        }
+
+        body.alto-contraste .modal-conteudo {
+            background: black;
+            border: 2px solid yellow;
+        }
+
+        body.alto-contraste .modal-texto h2,
+        body.alto-contraste .modal-texto h3,
+        body.alto-contraste .modal-texto p,
+        body.alto-contraste .modal-data {
+            color: yellow;
+        }
+
+        body.alto-contraste .modal-fechar {
+            background: yellow;
+            color: black;
         }
 
         /* TABLETS */
@@ -774,6 +831,31 @@
                 padding: 22px 5%;
             }
 
+            header.reduzido {
+                min-height: auto;
+                flex-direction: column;
+                padding: 9px 4%;
+                gap: 7px;
+            }
+
+            header.reduzido .logo {
+                font-size: 25px;
+            }
+
+            header.reduzido nav {
+                gap: 7px 13px;
+            }
+
+            header.reduzido nav a {
+                font-size: 12px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 5px 9px;
+                font-size: 11px;
+            }
+
             .inicio {
                 min-height: calc(100svh - 145px);
                 flex-direction: column;
@@ -800,6 +882,31 @@
 
             .timeline {
                 gap: 17px;
+            }
+
+            .modal {
+                padding: 14px;
+            }
+
+            .modal-conteudo {
+                grid-template-columns: 1fr;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+
+            .modal-imagem {
+                min-height: 0;
+                height: 260px;
+            }
+
+            .modal-texto {
+                padding: 27px 24px 32px;
+                overflow: visible;
+            }
+
+            .modal-texto h2 {
+                font-size: 29px;
+                padding-right: 28px;
             }
         }
 
@@ -870,6 +977,13 @@
             .quiz p {
                 font-size: 16px;
             }
+
+            #voltar-topo {
+                width: 46px;
+                height: 46px;
+                right: 17px;
+                bottom: 17px;
+            }
         }
     </style>
 </head>
@@ -878,7 +992,7 @@
 
     <!-- CABEÇALHO -->
 
-    <header>
+    <header id="cabecalho">
         <div class="logo">TechDelas</div>
 
         <nav>
@@ -887,32 +1001,21 @@
             <a href="#timeline">Timeline</a>
             <a href="#quiz">Quiz</a>
 
-            <button
-                id="idioma-btn"
-                class="botao-idioma"
-                onclick="alternarIdioma()"
-                type="button">
+            <button id="idioma-btn" class="botao-idioma" onclick="alternarIdioma()" type="button">
                 English
             </button>
 
-            <button
-                id="contraste-btn"
-                class="botao-contraste"
-                onclick="alternarContraste()"
-                type="button"
-                aria-pressed="false">
+            <button id="contraste-btn" class="botao-contraste" onclick="alternarContraste()" type="button" aria-pressed="false">
                 Alto contraste
             </button>
         </nav>
     </header>
-
 
     <!-- TELA INICIAL -->
 
     <section class="inicio" id="inicio">
 
         <div class="inicio-texto">
-
             <h1>
                 <span data-i18n="inicioTitulo">Mulheres que mudaram a</span>
                 <span data-i18n="inicioDestaque">Computação</span>
@@ -926,17 +1029,13 @@
             <a href="#mulheres" class="botao" data-i18n="inicioBotao">
                 Clique aqui para conhecer
             </a>
-
         </div>
 
         <div class="imagem-inicio">
-            <img
-                src="img/Sem-nome-800-x-600-px-1024x768.png"
-                alt="Mulheres na ciência e tecnologia">
+            <img src="img/Sem-nome-800-x-600-px-1024x768.png" alt="Mulheres na ciência e tecnologia">
         </div>
 
     </section>
-
 
     <!-- PIONEIRAS DA COMPUTAÇÃO -->
 
@@ -958,20 +1057,13 @@
 
         <div class="cards">
 
-            <!-- ADA LOVELACE -->
-
             <div class="card" data-periodo="1800">
-
                 <div class="card-imagem">
-                    <img
-                        src="img/GettyImages-1186084941.webp"
-                        alt="Fotografia ou retrato de Ada Lovelace">
+                    <img src="img/GettyImages-1186084941.webp" alt="Retrato de Ada Lovelace">
                 </div>
 
                 <div class="card-conteudo">
-
                     <small>1815 - 1852</small>
-
                     <h3>Ada Lovelace</h3>
 
                     <p data-i18n="adaDescricao">
@@ -981,25 +1073,16 @@
                     <button onclick="abrirDetalhes('Ada Lovelace')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
-
                 </div>
             </div>
 
-
-            <!-- GRACE HOPPER -->
-
             <div class="card" data-periodo="1900">
-
                 <div class="card-imagem">
-                    <img
-                        src="img/grace-hopper-hopper-militarypportrait.webp"
-                        alt="Fotografia de Grace Hopper">
+                    <img src="img/grace-hopper-hopper-militarypportrait.webp" alt="Fotografia de Grace Hopper">
                 </div>
 
                 <div class="card-conteudo">
-
                     <small>1906 - 1992</small>
-
                     <h3>Grace Hopper</h3>
 
                     <p data-i18n="graceDescricao">
@@ -1009,25 +1092,16 @@
                     <button onclick="abrirDetalhes('Grace Hopper')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
-
                 </div>
             </div>
 
-
-            <!-- KATHERINE JOHNSON -->
-
             <div class="card" data-periodo="1900">
-
                 <div class="card-imagem">
-                    <img
-                        src="img/katherine-johnson-02-73e4741bc59c4697a7e9e9ecf27a84c5.jpg"
-                        alt="Fotografia de Katherine Johnson">
+                    <img src="img/katherine-johnson-02-73e4741bc59c4697a7e9e9ecf27a84c5.jpg" alt="Fotografia de Katherine Johnson">
                 </div>
 
                 <div class="card-conteudo">
-
                     <small>1918 - 2020</small>
-
                     <h3>Katherine Johnson</h3>
 
                     <p data-i18n="katherineDescricao">
@@ -1037,25 +1111,16 @@
                     <button onclick="abrirDetalhes('Katherine Johnson')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
-
                 </div>
             </div>
 
-
-            <!-- MARGARET HAMILTON -->
-
             <div class="card" data-periodo="1900">
-
                 <div class="card-imagem">
-                    <img
-                        src="img/OIP.webp"
-                        alt="Fotografia de Margaret Hamilton">
+                    <img src="img/OIP.webp" alt="Fotografia de Margaret Hamilton">
                 </div>
 
                 <div class="card-conteudo">
-
                     <small>1936 -</small>
-
                     <h3>Margaret Hamilton</h3>
 
                     <p data-i18n="margaretDescricao">
@@ -1065,14 +1130,11 @@
                     <button onclick="abrirDetalhes('Margaret Hamilton')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
-
                 </div>
             </div>
 
         </div>
-
     </section>
-
 
     <!-- CATEGORIAS -->
 
@@ -1090,60 +1152,78 @@
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/bandeira-oficial-do-brasil-em-nylon-tam-135x193cm-D_NQ_NP_468411-MLB20572278052_022016-F.jpg">
+                    <img src="img/bandeira-oficial-do-brasil-em-nylon-tam-135x193cm-D_NQ_NP_468411-MLB20572278052_022016-F.jpg" alt="Bandeira do Brasil">
                 </div>
+
                 <div class="categoria-conteudo">
                     <h3 data-i18n="brasileirasTitulo">Brasileiras</h3>
+
                     <p data-i18n="brasileirasDescricao">
                         Mulheres brasileiras que se destacam na área da tecnologia.
                     </p>
-                    <button type="button" onclick="abrirDetalhes('Brasileiras')" data-i18n="saibaMais">Saiba mais →</button>
+
+                    <button type="button" onclick="abrirDetalhes('Brasileiras')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
                 </div>
             </div>
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/earth-1303628_1280.png">
+                    <img src="img/earth-1303628_1280.png" alt="Planeta Terra">
                 </div>
+
                 <div class="categoria-conteudo">
                     <h3 data-i18n="mundiaisTitulo">Pelo mundo</h3>
+
                     <p data-i18n="mundiaisDescricao">
                         Mulheres de diferentes países relacionadas à tecnologia e ciência.
                     </p>
-                    <button type="button" onclick="abrirDetalhes('Pelo mundo')" data-i18n="saibaMais">Saiba mais →</button>
+
+                    <button type="button" onclick="abrirDetalhes('Pelo mundo')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
                 </div>
             </div>
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/mulher-negra-trabalhando-no-laptop-mulher-desenvolvedora-de-ti-codigo-de-programacao-autonomo-trabalho-remoto_254685-2325.avif">
+                    <img src="img/mulher-negra-trabalhando-no-laptop-mulher-desenvolvedora-de-ti-codigo-de-programacao-autonomo-trabalho-remoto_254685-2325.avif" alt="Mulher trabalhando com programação">
                 </div>
+
                 <div class="categoria-conteudo">
                     <h3 data-i18n="desenvolvedorasTitulo">Desenvolvedoras</h3>
+
                     <p data-i18n="desenvolvedorasDescricao">
                         Mulheres que trabalham com programação e desenvolvimento de sistemas.
                     </p>
-                    <button type="button" onclick="abrirDetalhes('Desenvolvedoras')" data-i18n="saibaMais">Saiba mais →</button>
+
+                    <button type="button" onclick="abrirDetalhes('Desenvolvedoras')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
                 </div>
             </div>
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/C2SO5S4FZ5F3NE3RDFALQOB76Y.jpg">
+                    <img src="img/C2SO5S4FZ5F3NE3RDFALQOB76Y.jpg" alt="Inteligência artificial">
                 </div>
+
                 <div class="categoria-conteudo">
                     <h3 data-i18n="iaTitulo">Inteligência Artificial</h3>
+
                     <p data-i18n="iaDescricao">
                         Mulheres pesquisadoras que trabalham com inteligência artificial.
                     </p>
-                    <button type="button" onclick="abrirDetalhes('Inteligência Artificial')" data-i18n="saibaMais">Saiba mais →</button>
+
+                    <button type="button" onclick="abrirDetalhes('Inteligência Artificial')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
                 </div>
             </div>
 
         </div>
-
     </section>
-
 
     <!-- LINHA DO TEMPO -->
 
@@ -1192,16 +1272,13 @@
             </div>
 
         </div>
-
     </section>
-
 
     <!-- QUIZ -->
 
     <section class="quiz" id="quiz">
 
         <div class="quiz-conteudo">
-
             <h2>Quiz</h2>
 
             <p data-i18n="quizDescricao">
@@ -1211,18 +1288,18 @@
             <button class="botao" onclick="quiz()" data-i18n="quizBotao">
                 Começar quiz
             </button>
-
         </div>
 
     </section>
-
-
 
     <!-- JANELA COM MAIS INFORMAÇÕES -->
 
     <div class="modal" id="modal" aria-hidden="true">
         <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
-            <button class="modal-fechar" type="button" onclick="fecharDetalhes()" aria-label="Fechar janela">&times;</button>
+
+            <button class="modal-fechar" type="button" onclick="fecharDetalhes()" aria-label="Fechar janela">
+                &times;
+            </button>
 
             <div class="modal-imagem">
                 <img id="modal-foto" src="" alt="">
@@ -1244,7 +1321,6 @@
     <!-- RODAPÉ -->
 
     <footer>
-
         <h2>TechDelas</h2>
 
         <p data-i18n="rodapeProjeto">
@@ -1254,15 +1330,19 @@
         <p>
             Desenvolvido por João Abila, Melissa e Guilherme Henrique.
         </p>
-
     </footer>
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+
+    <button id="voltar-topo" onclick="voltarAoTopo()" aria-label="Voltar ao topo" type="button">
+        ↑
+    </button>
 
     <!-- JAVASCRIPT -->
 
     <script>
 
         const traducoes = {
-
             navInicio: "Home",
             navMulheres: "Women",
 
@@ -1311,13 +1391,10 @@
             quizBotao: "Start Quiz",
 
             rodapeProjeto: "A project about women in the history of computing - 2026"
-
         };
-
 
         let idiomaAtual = "pt";
         let contrasteAtivo = false;
-
 
         /* ALTERNAR IDIOMA */
 
@@ -1350,9 +1427,7 @@
 
             atualizarTextoContraste();
             atualizarIdiomaModal();
-
         }
-
 
         /* ALTO CONTRASTE */
 
@@ -1361,21 +1436,15 @@
             const botao = document.getElementById("contraste-btn");
 
             if (idiomaAtual === "en") {
-
                 botao.textContent = contrasteAtivo
                     ? "Normal contrast"
                     : "High contrast";
-
             } else {
-
                 botao.textContent = contrasteAtivo
                     ? "Contraste normal"
                     : "Alto contraste";
-
             }
-
         }
-
 
         function alternarContraste() {
 
@@ -1392,9 +1461,7 @@
             );
 
             atualizarTextoContraste();
-
         }
-
 
         /* FILTRAR CARTÕES */
 
@@ -1408,11 +1475,9 @@
                         : "none";
 
             });
-
         }
 
-
-        /* INFORMAÇÕES COMPLETAS DAS MULHERES */
+        /* INFORMAÇÕES COMPLETAS */
 
         const informacoesMulheres = {
 
@@ -1511,147 +1576,145 @@
                     en: "They research and develop models, evaluate results, study safety, and work to reduce bias in systems. Their work helps create AI tools that are more useful, responsible, and accessible."
                 }
             }
-
         };
 
+        /* ATUALIZAR IDIOMA DA JANELA */
 
         function atualizarIdiomaModal() {
-    const modal = document.getElementById("modal");
-    const nome = modal.dataset.nome;
 
-    if (!nome) return;
+            const modal = document.getElementById("modal");
+            const nome = modal.dataset.nome;
 
-    const informacao = informacoesMulheres[nome];
-    const idioma = idiomaAtual;
+            if (!nome) return;
 
-    const nomesEmIngles = {
-        "Brasileiras": "Brazilian Women",
-        "Pelo mundo": "Around the World",
-        "Desenvolvedoras": "Women Developers",
-        "Inteligência Artificial": "Artificial Intelligence"
-    };
+            const informacao = informacoesMulheres[nome];
 
-    document.getElementById("modal-nome").textContent =
-        idioma === "en" ? (nomesEmIngles[nome] || nome) : nome;
+            if (!informacao) return;
 
-    document.getElementById("modal-biografia").textContent =
-        informacao.biografia[idioma];
+            const idioma = idiomaAtual;
 
-    document.getElementById("modal-contribuicoes").textContent =
-        informacao.contribuicoes[idioma];
+            const nomesEmIngles = {
+                "Brasileiras": "Brazilian Women",
+                "Pelo mundo": "Around the World",
+                "Desenvolvedoras": "Women Developers",
+                "Inteligência Artificial": "Artificial Intelligence"
+            };
 
-    document.getElementById("modal-quem-foi").textContent =
-        informacao.categoria
-            ? (idioma === "en" ? "About this area" : "Sobre essa área")
-            : (idioma === "en" ? "Who was she?" : "Quem foi?");
+            document.getElementById("modal-nome").textContent =
+                idioma === "en" ? (nomesEmIngles[nome] || nome) : nome;
 
-    document.getElementById("modal-contribuicoes-titulo").textContent =
-        informacao.categoria
-            ? (idioma === "en"
-                ? "Fields of work and contributions"
-                : "Áreas de atuação e contribuições")
-            : (idioma === "en"
-                ? "Contributions to computing"
-                : "Contribuições para a computação");
+            document.getElementById("modal-biografia").textContent =
+                informacao.biografia[idioma];
 
-    document.querySelector(".modal-fechar").setAttribute(
-        "aria-label",
-        idioma === "en" ? "Close window" : "Fechar janela"
-    );
+            document.getElementById("modal-contribuicoes").textContent =
+                informacao.contribuicoes[idioma];
 
-    document.getElementById("modal-foto").alt =
-        informacao.categoria
-            ? (idioma === "en" ? "Image representing " : "Imagem representando ") + nome
-            : (idioma === "en" ? "Portrait of " : "Retrato de ") + nome;
-}
+            document.getElementById("modal-quem-foi").textContent =
+                informacao.categoria
+                    ? (idioma === "en" ? "About this area" : "Sobre essa área")
+                    : (idioma === "en" ? "Who was she?" : "Quem foi?");
 
+            document.getElementById("modal-contribuicoes-titulo").textContent =
+                informacao.categoria
+                    ? (idioma === "en"
+                        ? "Fields of work and contributions"
+                        : "Áreas de atuação e contribuições")
+                    : (idioma === "en"
+                        ? "Contributions to computing"
+                        : "Contribuições para a computação");
 
-       function abrirDetalhes(nome) {
-    const informacao = informacoesMulheres[nome];
+            document.querySelector(".modal-fechar").setAttribute(
+                "aria-label",
+                idioma === "en" ? "Close window" : "Fechar janela"
+            );
 
-    if (!informacao) return;
-
-    let fotoSelecionada = "";
-
-    const cartoes = document.querySelectorAll(".card, .categoria");
-
-    cartoes.forEach(cartao => {
-        const botao = cartao.querySelector("button");
-
-        if (
-            botao &&
-            botao.getAttribute("onclick") === `abrirDetalhes('${nome}')`
-        ) {
-            const imagem = cartao.querySelector("img");
-
-            if (imagem) {
-                fotoSelecionada = imagem.currentSrc || imagem.src;
-            }
+            document.getElementById("modal-foto").alt =
+                informacao.categoria
+                    ? (idioma === "en" ? "Image representing " : "Imagem representando ") + nome
+                    : (idioma === "en" ? "Portrait of " : "Retrato de ") + nome;
         }
-    });
 
-    const modal = document.getElementById("modal");
+        /* ABRIR JANELA DE DETALHES */
 
-    modal.dataset.nome = nome;
+        function abrirDetalhes(nome) {
 
-    document.getElementById("modal-foto").src = fotoSelecionada;
+            const informacao = informacoesMulheres[nome];
 
-    document.getElementById("modal-data").textContent =
-        informacao.data || "";
+            if (!informacao) return;
 
-    document.getElementById("modal-data").style.display =
-        informacao.categoria ? "none" : "block";
+            let fotoSelecionada = "";
 
-    atualizarIdiomaModal();
+            const cartoes = document.querySelectorAll(".card, .categoria");
 
-    modal.classList.add("ativo");
-    modal.setAttribute("aria-hidden", "false");
+            cartoes.forEach(cartao => {
 
-    document.body.classList.add("modal-aberto");
+                const botao = cartao.querySelector("button");
 
-    document.querySelector(".modal-fechar").focus();
-}
-            
+                if (
+                    botao &&
+                    botao.getAttribute("onclick") === `abrirDetalhes('${nome}')`
+                ) {
+                    const imagem = cartao.querySelector("img");
+
+                    if (imagem) {
+                        fotoSelecionada = imagem.currentSrc || imagem.src;
+                    }
+                }
+            });
 
             const modal = document.getElementById("modal");
 
             modal.dataset.nome = nome;
 
             document.getElementById("modal-foto").src = fotoSelecionada;
-            document.getElementById("modal-data").textContent = informacao.data || "";
-            document.getElementById("modal-data").style.display = informacao.categoria ? "none" : "block";
-            document.getElementById("modal-nome").textContent = nome;
+
+            document.getElementById("modal-data").textContent =
+                informacao.data || "";
+
+            document.getElementById("modal-data").style.display =
+                informacao.categoria ? "none" : "block";
 
             atualizarIdiomaModal();
 
             modal.classList.add("ativo");
             modal.setAttribute("aria-hidden", "false");
+
             document.body.classList.add("modal-aberto");
+
             document.querySelector(".modal-fechar").focus();
+        }
 
-    
-
+        /* FECHAR JANELA */
 
         function fecharDetalhes() {
 
             const modal = document.getElementById("modal");
+
             modal.classList.remove("ativo");
             modal.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("modal-aberto");
 
+            document.body.classList.remove("modal-aberto");
         }
 
+        /* FECHAR AO CLICAR FORA DA JANELA */
 
-        // Fecha ao clicar fora do conteúdo da janela.
         document.getElementById("modal").addEventListener("click", function(event) {
-            if (event.target === this) fecharDetalhes();
+
+            if (event.target === this) {
+                fecharDetalhes();
+            }
+
         });
 
-        // Fecha ao pressionar a tecla ESC.
+        /* FECHAR COM ESC */
+
         document.addEventListener("keydown", function(event) {
-            if (event.key === "Escape") fecharDetalhes();
-        });
 
+            if (event.key === "Escape") {
+                fecharDetalhes();
+            }
+
+        });
 
         /* QUIZ */
 
@@ -1662,8 +1725,64 @@
                     ? "The quiz will be available soon!"
                     : "O quiz estará disponível em breve!"
             );
-
         }
+
+        /* CABEÇALHO MINIMIZADO SEM PISCAR */
+
+        const cabecalho = document.getElementById("cabecalho");
+
+        let cabecalhoReduzido = false;
+
+        function atualizarCabecalho() {
+
+            const posicao = window.scrollY;
+
+            if (posicao > 180 && !cabecalhoReduzido) {
+
+                cabecalho.classList.add("reduzido");
+                cabecalhoReduzido = true;
+
+            } else if (posicao < 60 && cabecalhoReduzido) {
+
+                cabecalho.classList.remove("reduzido");
+                cabecalhoReduzido = false;
+
+            }
+        }
+
+        window.addEventListener("scroll", atualizarCabecalho, {
+            passive: true
+        });
+
+        /* BOTÃO VOLTAR AO TOPO */
+
+        const botaoTopo = document.getElementById("voltar-topo");
+
+        function atualizarBotaoTopo() {
+
+            if (window.scrollY > 300) {
+                botaoTopo.classList.add("visivel");
+            } else {
+                botaoTopo.classList.remove("visivel");
+            }
+        }
+
+        window.addEventListener("scroll", atualizarBotaoTopo, {
+            passive: true
+        });
+
+        function voltarAoTopo() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* ESTADO INICIAL */
+
+        atualizarCabecalho();
+        atualizarBotaoTopo();
 
     </script>
 
