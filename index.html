@@ -1,874 +1,2078 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
-    <!-- CONFIGURAÇÕES INICIAIS DA PÁGINA -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDelas</title>
+
     <link rel="shortcut icon" href="img/2585351.png" type="image/x-icon">
-    <!-- TÍTULO QUE APARECE NA ABA DO NAVEGADOR -->
-    <title>Elas na Computação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
-        /* =====================================================
-           CONFIGURAÇÕES GERAIS DO SITE
-           Define margens, espaçamentos e o tamanho dos elementos
-        ===================================================== */
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* CONFIGURAÇÃO DO CORPO DA PÁGINA */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f3f8;
-            color: #222;
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 140px;
         }
 
+        :root {
+            --roxo: #704795;
+            --roxo-escuro: #4c286d;
+            --roxo-medio: #9270b0;
+            --roxo-claro: #eee7f4;
+            --fundo: #faf8fc;
+            --branco: #ffffff;
+            --texto: #302a35;
+            --texto-secundario: #706978;
+            --sombra: 0 8px 25px rgba(58, 34, 77, 0.09);
+            --borda: 16px;
+        }
 
-        /* =====================================================
-           CABEÇALHO DO SITE
-           Parte superior com o nome do site e o menu
-        ===================================================== */
+        body {
+            font-family: "Nunito Sans", sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* CABEÇALHO */
 
         header {
-            background-color: #6b438f;
-            color: white;
-            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            min-height: 125px;
+            padding: 18px 7%;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            gap: 13px;
+            color: white;
+            background: linear-gradient(115deg, #4c286d, #79539a, #9270b0);
+            border-bottom: 3px solid #d9c6e8;
+            box-shadow: 0 5px 20px rgba(45, 25, 60, 0.18);
+            transition: min-height 0.35s ease, padding 0.35s ease, gap 0.35s ease, border-width 0.35s ease;
         }
 
-        /* NOME "ELAS NA COMPUTAÇÃO" NO CABEÇALHO */
         .logo {
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        /* LINKS DO MENU DE NAVEGAÇÃO */
-        nav a {
+            font-size: 39px;
+            font-weight: 900;
+            letter-spacing: -1.8px;
+            text-align: center;
             color: white;
-            text-decoration: none;
-            margin-left: 20px;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            transition: font-size 0.35s ease, letter-spacing 0.35s ease;
         }
 
-        /* EFEITO QUANDO PASSAMOS O MOUSE NOS LINKS */
-        nav a:hover {
-            text-decoration: underline;
+        .logo span {
+            color: #e8d3ff;
         }
 
-
-        /* =====================================================
-           SEÇÃO INICIAL
-           Primeira parte do site com título, texto, botão e imagem
-        ===================================================== */
-
-        .inicio {
-            padding: 80px 8%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background-color: #e9ddf2;
-        }
-
-        /* ÁREA DO TEXTO DA PÁGINA INICIAL */
-        .inicio-texto {
-            width: 55%;
-        }
-
-        /* TÍTULO PRINCIPAL DA PÁGINA */
-        .inicio h1 {
-            font-size: 45px;
-            margin-bottom: 20px;
-        }
-
-        /* COR DA PALAVRA "COMPUTAÇÃO" */
-        .inicio h1 span {
-            color: #6b438f;
-        }
-
-        /* TEXTO DE APRESENTAÇÃO DO SITE */
-        .inicio p {
-            font-size: 18px;
-            line-height: 1.5;
-            margin-bottom: 25px;
-        }
-
-        /* BOTÕES PRINCIPAIS DO SITE */
-        .botao {
-            background-color: #6b438f;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        /* IMAGEM DA PRIMEIRA SEÇÃO */
-        .imagem-inicio img {
-            width: 100%;
-            height: 70%;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-
-
-        /* =====================================================
-           CONFIGURAÇÃO GERAL DAS SEÇÕES
-           Define o espaçamento entre as partes do site
-        ===================================================== */
-
-        section {
-            padding: 60px 8%;
-        }
-
-        /* TÍTULOS DAS SEÇÕES */
-        section h2 {
-            color: #6b438f;
-            margin-bottom: 10px;
-        }
-
-        /* PARÁGRAFOS LOGO ABAIXO DOS TÍTULOS */
-        section>p {
-            margin-bottom: 30px;
-        }
-
-
-        /* =====================================================
-           FILTRO DAS MULHERES
-           Botões para filtrar as personagens por período
-        ===================================================== */
-
-        /* ÁREA ONDE FICAM OS BOTÕES DE FILTRO */
-        .filtros {
-            margin-bottom: 20px;
-        }
-
-        /* BOTÕES "TODAS", "1800" E "1900" */
-        .filtros button {
-            padding: 8px 15px;
-            margin-right: 5px;
-            background-color: white;
-            border: 1px solid #6b438f;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        /* EFEITO DOS BOTÕES DE FILTRO AO PASSAR O MOUSE */
-        .filtros button:hover {
-            background-color: #6b438f;
-            color: white;
-        }
-
-
-        /* =====================================================
-           CARDS DAS MULHERES
-           Cada card apresenta uma personagem da computação
-        ===================================================== */
-
-        /* ORGANIZAÇÃO DOS CARDS EM COLUNAS */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        /* FUNDO E FORMATO DE CADA CARD */
-        .card {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px #00000020;
-        }
-
-        /* PARTE SUPERIOR DO CARD COM AS INICIAIS */
-        .card-imagem {
-            height: 150px;
-            background-color: #8b65aa;
-            color: white;
+        nav {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 40px;
-            font-weight: bold;
+            flex-wrap: wrap;
+            gap: 12px 26px;
         }
 
-        /* PARTE DO CARD ONDE FICAM AS INFORMAÇÕES */
-        .card-conteudo {
-            padding: 20px;
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 7px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
         }
 
-        /* NOME DA PERSONAGEM NO CARD */
-        .card h3 {
-            margin: 10px 0;
-            color: #42126e;
+        nav a:hover {
+            border-bottom-color: #e8d3ff;
+            color: #e8d3ff;
         }
 
-        /* TEXTO SOBRE A PERSONAGEM */
-        .card p {
-            color: #555;
-            line-height: 1.4;
-        }
-
-        /* BOTÃO "SAIBA MAIS" DOS CARDS */
-        .card button {
-            margin-top: 15px;
-            background: none;
-            border: none;
-            color: #6b438f;
+        .botao-idioma,
+        .botao-contraste {
+            padding: 10px 19px;
+            border: 1px solid rgba(255,255,255,0.85);
+            border-radius: 10px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
             cursor: pointer;
+            transition: 0.2s;
         }
 
+        .botao-idioma:hover,
+        .botao-contraste:hover {
+            background: white;
+            color: var(--roxo-escuro);
+        }
 
-        /* =====================================================
-           SEÇÃO "MULHERES NA TECNOLOGIA"
-           Apresenta diferentes áreas e grupos relacionados à tecnologia
-        ===================================================== */
+        /* CABEÇALHO MINIMALISTA */
 
-        /* FUNDO ROXO CLARO DA SEÇÃO */
+        header.reduzido {
+            min-height: 75px;
+            padding: 10px 7%;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom-width: 2px;
+        }
+
+        header.reduzido .logo {
+            font-size: 28px;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        header.reduzido nav {
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+
+        header.reduzido nav a {
+            display: none;
+        }
+
+        header.reduzido .botao-idioma,
+        header.reduzido .botao-contraste {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        /* INÍCIO */
+
+        .inicio {
+            min-height: calc(100svh - 125px);
+            padding: 65px 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 65px;
+            background: linear-gradient(120deg, #f0e9f6, #e7dced);
+        }
+
+        .inicio-texto {
+            flex: 1;
+            max-width: 620px;
+        }
+
+        .inicio h1 {
+            margin-bottom: 24px;
+            color: var(--roxo);
+            font-size: clamp(40px, 4.3vw, 58px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            font-weight: 900;
+        }
+
+        .inicio p {
+            max-width: 540px;
+            margin-bottom: 32px;
+            color: #625a68;
+            font-size: 19px;
+            line-height: 1.85;
+        }
+
+        .imagem-inicio {
+            flex: 1;
+            max-width: 570px;
+        }
+
+        .imagem-inicio img {
+            display: block;
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border: 7px solid white;
+            border-radius: 21px;
+            box-shadow: 0 18px 40px rgba(54,32,70,0.15);
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 14px 26px;
+            border: none;
+            border-radius: 11px;
+            background: var(--roxo);
+            color: white;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(80,45,107,0.18);
+            transition: 0.2s;
+        }
+
+        .botao:hover {
+            background: var(--roxo-escuro);
+            transform: translateY(-2px);
+        }
+
+        /* SEÇÕES */
+
+        .secao {
+            padding: 85px 9%;
+        }
+
+        .titulo-secao {
+            margin-bottom: 12px;
+            color: var(--roxo-escuro);
+            font-size: clamp(30px, 3vw, 38px);
+            line-height: 1.25;
+            font-weight: 900;
+            letter-spacing: -0.6px;
+        }
+
+        .descricao-secao {
+            max-width: 750px;
+            margin-bottom: 42px;
+            color: var(--texto-secundario);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* PIONEIRAS */
+
+        #mulheres {
+            background: #faf8fc;
+        }
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .filtros button {
+            padding: 10px 21px;
+            border: 1px solid #d6c6e2;
+            border-radius: 30px;
+            background: white;
+            color: var(--roxo-escuro);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filtros button:hover {
+            background: var(--roxo-claro);
+            border-color: var(--roxo);
+        }
+
+        .filtros button.ativo {
+            background: var(--roxo);
+            border-color: var(--roxo);
+            color: white;
+            box-shadow: 0 4px 12px rgba(80,45,107,0.2);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee8f2;
+            border-radius: var(--borda);
+            background: white;
+            box-shadow: var(--sombra);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(58,34,77,0.14);
+        }
+
+        .card[hidden] {
+            display: none;
+        }
+
+        .card-imagem {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            background: #e9dff0;
+        }
+
+        .card-imagem img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.35s;
+        }
+
+        .card:hover .card-imagem img {
+            transform: scale(1.04);
+        }
+
+        .card-conteudo {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+        }
+
+        .card small {
+            color: #927da2;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .card h3 {
+            margin: 8px 0 12px;
+            color: var(--roxo-escuro);
+            font-size: 21px;
+            line-height: 1.3;
+            font-weight: 900;
+        }
+
+        .card p {
+            flex: 1;
+            color: #625a68;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .card button,
+        .categoria button {
+            align-self: center;
+            margin-top: 20px;
+            padding: 9px 0;
+            border: none;
+            background: none;
+            color: var(--roxo);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .card button:hover,
+        .categoria button:hover {
+            text-decoration: underline;
+        }
+
+        /* CATEGORIAS */
+
         .categorias {
-            background-color: #e9ddf2;
+            background: #f0eaf5;
+            border-top: 1px solid #e9dfef;
+            border-bottom: 1px solid #e9dfef;
         }
 
-        /* ORGANIZAÇÃO DAS CATEGORIAS EM COLUNAS */
         .categorias-container {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
         }
 
-        /* CADA CAIXA DE CATEGORIA */
         .categoria {
-            background-color: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 10px 10px #32044d5e;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(112,71,149,0.08);
+            border-radius: var(--borda);
+            background: white;
+            box-shadow: var(--sombra);
+            transition: 0.25s;
         }
 
-        /* TÍTULO DE CADA CATEGORIA */
+        .categoria:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(58,34,77,0.14);
+        }
+
+        .categoria-imagem {
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            background: #e9dff0;
+        }
+
+        .categoria-imagem img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s;
+        }
+
+        .categoria:hover .categoria-imagem img {
+            transform: scale(1.04);
+        }
+
+        .categoria-conteudo {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 29px 27px;
+        }
+
         .categoria h3 {
             margin-bottom: 10px;
-            color: #42126e;
-
+            color: var(--roxo-escuro);
+            font-size: 19px;
+            font-weight: 900;
         }
 
-        /* TEXTO DE CADA CATEGORIA */
         .categoria p {
-            color: #666666;
-            line-height: 1.4;
-        }
-
-
-        /* =====================================================
-           LINHA DO TEMPO
-           Mostra acontecimentos importantes em ordem histórica
-        ===================================================== */
-
-        /* ORGANIZAÇÃO DOS EVENTOS DA TIMELINE */
-        .timeline {
-            display: flex;
-            gap: 20px;
-        }
-
-        /* CADA EVENTO DA LINHA DO TEMPO */
-        .evento {
-            background-color: white;
-            padding: 20px;
-            border-left: 4px solid #552580;
             flex: 1;
+            color: var(--texto-secundario);
+            font-size: 15px;
+            line-height: 1.75;
         }
 
-        /* ANO DE CADA EVENTO */
+        /* LINHA DO TEMPO */
+
+        #timeline {
+            background: #faf8fc;
+        }
+
+        .timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 65px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 19px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            border-radius: 10px;
+            background: #d9c6e8;
+        }
+
+        .evento {
+            position: relative;
+            padding: 45px 24px 27px;
+            border: 1px solid #eee8f2;
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--sombra);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .evento::before {
+            content: "";
+            position: absolute;
+            top: -54px;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 5px solid #faf8fc;
+            border-radius: 50%;
+            background: var(--roxo);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .evento:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(58,34,77,0.14);
+        }
+
         .evento strong {
-            color: #6b438f;
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: var(--roxo-claro);
+            color: var(--roxo-escuro);
+            font-size: 22px;
+            font-weight: 900;
         }
 
-        /* TÍTULO DE CADA EVENTO */
         .evento h3 {
-            margin: 10px 0;
+            margin-bottom: 10px;
+            color: var(--roxo-escuro);
+            font-size: 19px;
+            font-weight: 900;
         }
 
+        .evento p {
+            color: var(--texto-secundario);
+            font-size: 15px;
+            line-height: 1.75;
+        }
 
-        /* =====================================================
-           SEÇÃO DO QUIZ
-           Área onde o usuário pode iniciar o quiz
-        ===================================================== */
+        /* QUIZ */
 
-        /* FUNDO E ALINHAMENTO DA ÁREA DO QUIZ */
         .quiz {
+            min-height: 100svh;
+            padding: 80px 9%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            background-color: #6b438f;
+            background: linear-gradient(115deg, #67408a, #79539a);
             color: white;
         }
 
-        /* TÍTULO DO QUIZ */
+        .quiz-conteudo {
+            max-width: 750px;
+        }
+
         .quiz h2 {
+            margin-bottom: 17px;
             color: white;
+            font-size: clamp(40px, 4vw, 50px);
+            font-weight: 900;
         }
 
-        /* TEXTO DE APRESENTAÇÃO DO QUIZ */
         .quiz p {
-            margin: 20px 0;
+            margin-bottom: 35px;
+            color: #f3edf7;
+            font-size: 18px;
+            line-height: 1.85;
         }
 
+        .quiz .botao {
+            min-width: 190px;
+            padding: 15px 28px;
+            background: white;
+            color: var(--roxo-escuro);
+            box-shadow: none;
+        }
 
-        /* =====================================================
-           RODAPÉ
-           Última parte da página com informações do grupo
-        ===================================================== */
+        .quiz .botao:hover {
+            background: var(--roxo-claro);
+        }
+
+        /* RODAPÉ */
 
         footer {
-            background-color: #222;
+            padding: 48px 8% 25px;
+            background: #302638;
+            color: #f8f5fa;
+        }
+
+        .rodape-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .rodape-marca h2 {
+            margin-bottom: 10px;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .rodape-marca h2 span {
+            color: #d9b9f2;
+        }
+
+        .rodape-marca p {
+            max-width: 430px;
+            color: #ded5e5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .rodape-links h3 {
+            margin-bottom: 13px;
             color: white;
-            text-align: center;
-            padding: 20px;
+            font-size: 16px;
+            font-weight: 900;
         }
 
+        .rodape-links nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+        }
 
-        /* =====================================================
-           RESPONSIVIDADE PARA CELULAR
-           Ajusta o site quando a tela fica menor que 800px
-        ===================================================== */
+        .rodape-links a {
+            color: #ded5e5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
 
-        @media (max-width: 800px) {
+        .rodape-links a:hover {
+            color: #e8d3ff;
+            text-decoration: underline;
+        }
 
-            /* ORGANIZA O CABEÇALHO NA VERTICAL */
-            header {
-                flex-direction: column;
-                gap: 15px;
+        .rodape-base {
+            max-width: 1150px;
+            margin: 35px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.17);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .rodape-base p {
+            color: #cfc4d8;
+            font-size: 13px;
+        }
+
+        /* JANELA DE DETALHES */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1002;
+            padding: 28px;
+            align-items: center;
+            justify-content: center;
+            background: rgba(35, 22, 45, 0.76);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.ativo {
+            display: flex;
+        }
+
+        .modal-conteudo {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+            width: min(100%, 980px);
+            max-height: min(86vh, 760px);
+            overflow: hidden;
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+            animation: modalAparecer 0.24s ease-out;
+        }
+
+        .modal-imagem {
+            min-height: 500px;
+            background: #e9dff0;
+        }
+
+        .modal-imagem img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .modal-texto {
+            padding: 48px 44px;
+            overflow-y: auto;
+        }
+
+        .modal-data {
+            color: #927da2;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-texto h2 {
+            margin: 9px 0 25px;
+            color: var(--roxo-escuro);
+            font-size: clamp(28px, 3vw, 37px);
+            line-height: 1.2;
+            font-weight: 900;
+        }
+
+        .modal-texto h3 {
+            margin: 24px 0 8px;
+            color: var(--roxo);
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .modal-texto p {
+            color: #625a68;
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        .modal-fechar {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 2;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: #eee7f4;
+            color: var(--roxo-escuro);
+            font-family: inherit;
+            font-size: 27px;
+            line-height: 1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-fechar:hover {
+            background: var(--roxo);
+            color: white;
+        }
+
+        @keyframes modalAparecer {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
             }
 
-            /* COLOCA O TEXTO E A IMAGEM DA HOME UM ABAIXO DO OUTRO */
-            .inicio {
-                flex-direction: column;
-                text-align: center;
-                gap: 30px;
-            }
-
-            /* TEXTO DA HOME OCUPA TODA A LARGURA */
-            .inicio-texto {
-                width: 100%;
-            }
-
-            /* DEIXA 2 CARDS POR LINHA */
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            /* DEIXA 2 CATEGORIAS POR LINHA */
-            .categorias-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            /* COLOCA OS EVENTOS DA TIMELINE UM ABAIXO DO OUTRO */
-            .timeline {
-                flex-direction: column;
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
             }
         }
 
+        body.modal-aberto {
+            overflow: hidden;
+        }
 
-        /* =====================================================
-           RESPONSIVIDADE PARA CELULARES PEQUENOS
-           Ajusta o site quando a tela fica menor que 500px
-        ===================================================== */
+        /* BOTÃO VOLTAR AO TOPO */
 
-        @media (max-width: 500px) {
+        #voltar-topo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 50%;
+            background: #704795;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: 0.3s;
+            z-index: 999;
+        }
 
-            /* DEIXA APENAS 1 CARD POR LINHA */
+        #voltar-topo.visivel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #voltar-topo:hover {
+            background: #4c286d;
+            transform: translateY(-4px);
+        }
+
+        /* ACESSIBILIDADE */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e3b94e;
+            outline-offset: 4px;
+        }
+
+        /* ALTO CONTRASTE */
+
+        body.alto-contraste {
+            background: black;
+            color: white;
+        }
+
+        body.alto-contraste header,
+        body.alto-contraste footer {
+            background: black;
+            color: white;
+            border-color: yellow;
+        }
+
+        body.alto-contraste .inicio,
+        body.alto-contraste .categorias,
+        body.alto-contraste .secao {
+            background: black;
+            color: white;
+        }
+
+        body.alto-contraste .inicio h1,
+        body.alto-contraste .titulo-secao,
+        body.alto-contraste .card h3,
+        body.alto-contraste .categoria h3,
+        body.alto-contraste .evento h3,
+        body.alto-contraste .evento strong {
+            color: yellow;
+        }
+
+        body.alto-contraste .inicio p,
+        body.alto-contraste .descricao-secao,
+        body.alto-contraste .card p,
+        body.alto-contraste .categoria p,
+        body.alto-contraste .evento p {
+            color: white;
+        }
+
+        body.alto-contraste .card,
+        body.alto-contraste .categoria,
+        body.alto-contraste .evento {
+            background: black;
+            border: 2px solid yellow;
+            box-shadow: none;
+        }
+
+        body.alto-contraste .card-imagem,
+        body.alto-contraste .categoria-imagem {
+            background: black;
+        }
+
+        body.alto-contraste .timeline::before {
+            background: yellow;
+        }
+
+        body.alto-contraste .evento::before {
+            background: yellow;
+            border-color: black;
+        }
+
+        body.alto-contraste .evento strong {
+            background: black;
+            border: 1px solid yellow;
+        }
+
+        body.alto-contraste .quiz {
+            background: black;
+            border-top: 2px solid yellow;
+            border-bottom: 2px solid yellow;
+        }
+
+        body.alto-contraste .quiz h2,
+        body.alto-contraste .quiz p {
+            color: white;
+        }
+
+        body.alto-contraste .botao,
+        body.alto-contraste .filtros button,
+        body.alto-contraste .botao-idioma,
+        body.alto-contraste .botao-contraste,
+        body.alto-contraste .quiz .botao,
+        body.alto-contraste #voltar-topo {
+            background: yellow;
+            color: black;
+            border: 2px solid white;
+        }
+
+        body.alto-contraste .filtros button.ativo {
+            background: white;
+            color: black;
+            border: 3px solid yellow;
+        }
+
+        body.alto-contraste .card button,
+        body.alto-contraste .categoria button {
+            color: yellow;
+        }
+
+        body.alto-contraste .modal-conteudo {
+            background: black;
+            border: 2px solid yellow;
+        }
+
+        body.alto-contraste .modal-texto h2,
+        body.alto-contraste .modal-texto h3,
+        body.alto-contraste .modal-texto p,
+        body.alto-contraste .modal-data {
+            color: yellow;
+        }
+
+        body.alto-contraste .modal-fechar {
+            background: yellow;
+            color: black;
+        }
+
+        body.alto-contraste .rodape-marca p,
+        body.alto-contraste .rodape-base p,
+        body.alto-contraste .rodape-links a {
+            color: white;
+        }
+
+        body.alto-contraste .rodape-links h3,
+        body.alto-contraste .rodape-marca h2 {
+            color: yellow;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 1050px) {
             .cards,
             .categorias-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .inicio {
+                padding-left: 6%;
+                padding-right: 6%;
+                gap: 35px;
+            }
+
+            .secao {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .timeline {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 55px 20px;
+            }
+
+            .timeline::before {
+                display: none;
+            }
+
+            .evento::before {
+                top: -13px;
+                left: 25px;
+            }
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 800px) {
+            header {
+                min-height: auto;
+                padding: 22px 5%;
+            }
+
+            header.reduzido {
+                min-height: 68px;
+                padding: 9px 5%;
+                gap: 10px;
+            }
+
+            header.reduzido .logo {
+                font-size: 24px;
+            }
+
+            header.reduzido nav {
+                gap: 7px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 7px 9px;
+                font-size: 12px;
+            }
+
+            .inicio {
+                min-height: calc(100svh - 145px);
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 35px;
+                padding: 55px 6%;
+            }
+
+            .inicio-texto,
+            .imagem-inicio {
+                width: 100%;
+                max-width: 600px;
+            }
+
+            .inicio p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .imagem-inicio img {
+                height: 280px;
+            }
+
+            .modal {
+                padding: 14px;
+            }
+
+            .modal-conteudo {
+                grid-template-columns: 1fr;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+
+            .modal-imagem {
+                min-height: 0;
+                height: 260px;
+            }
+
+            .modal-texto {
+                padding: 27px 24px 32px;
+                overflow: visible;
+            }
+
+            .modal-texto h2 {
+                font-size: 29px;
+                padding-right: 28px;
+            }
+
+            .rodape-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .logo {
+                font-size: 27px;
+            }
+
+            nav {
+                gap: 8px 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .botao-idioma,
+            .botao-contraste {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            header.reduzido {
+                padding: 9px 4%;
+            }
+
+            header.reduzido .logo {
+                font-size: 21px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 6px 7px;
+                font-size: 11px;
+            }
+
+            header.reduzido nav {
+                gap: 5px;
+            }
+
+            .inicio {
+                padding: 48px 6%;
+            }
+
+            .inicio h1 {
+                font-size: 36px;
+            }
+
+            .inicio p {
+                font-size: 16px;
+            }
+
+            .imagem-inicio img {
+                height: 225px;
+            }
+
+            .secao {
+                padding: 58px 6%;
+            }
+
+            .titulo-secao {
+                font-size: 29px;
+            }
+
+            .descricao-secao {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .cards,
+            .categorias-container,
+            .timeline {
                 grid-template-columns: 1fr;
             }
 
-            /* DIMINUI O TAMANHO DO TÍTULO PRINCIPAL */
-            .inicio h1 {
-                font-size: 35px;
+            .card-imagem,
+            .categoria-imagem {
+                height: 250px;
+            }
+
+            .timeline {
+                gap: 25px;
+                margin-top: 35px;
+            }
+
+            .evento {
+                padding: 30px 23px;
+            }
+
+            .evento::before {
+                display: none;
+            }
+
+            .quiz {
+                min-height: 100svh;
+                padding: 60px 7%;
+            }
+
+            .quiz p {
+                font-size: 16px;
+            }
+
+            .rodape-container {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .rodape-base {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #voltar-topo {
+                width: 46px;
+                height: 46px;
+                right: 17px;
+                bottom: 17px;
+            }
+
+            header.reduzido .logo {
+                font-size: 19px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 6px;
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 
-
 <body>
 
+    <!-- CABEÇALHO -->
 
-    <!-- =====================================================
-         CABEÇALHO
-         Nome do site e links para navegar pelas seções
-    ===================================================== -->
+    <header id="cabecalho">
+        <div class="logo">TechDelas</div>
 
-    <header>
+        <nav aria-label="Navegação principal">
+            <a href="#inicio" data-i18n="navInicio">Início</a>
+            <a href="#mulheres" data-i18n="navMulheres">Mulheres</a>
+            <a href="#timeline" data-i18n="navTimeline">Linha do tempo</a>
+            <a href="#quiz" data-i18n="navQuiz">Quiz</a>
 
-        <!-- NOME DO SITE -->
-        <div class="logo">
-            Elas na Computação
-        </div>
+            <button id="idioma-btn" class="botao-idioma" onclick="alternarIdioma()" type="button">
+                English
+            </button>
 
-        <!-- MENU DE NAVEGAÇÃO -->
-        <nav>
-
-            <!-- LINK PARA A PÁGINA INICIAL -->
-            <a href="#inicio">Início</a>
-
-            <!-- LINK PARA OS CARDS DAS MULHERES -->
-            <a href="#mulheres">Mulheres</a>
-
-            <!-- LINK PARA A LINHA DO TEMPO -->
-            <a href="#timeline">Timeline</a>
-
-            <!-- LINK PARA O QUIZ -->
-            <a href="#quiz">Quiz</a>
-
+            <button id="contraste-btn" class="botao-contraste" onclick="alternarContraste()" type="button" aria-pressed="false">
+                Alto contraste
+            </button>
         </nav>
-
     </header>
 
-
-    <!-- =====================================================
-         SEÇÃO INICIAL / HOME
-         Apresentação principal do projeto
-    ===================================================== -->
+    <!-- TELA INICIAL -->
 
     <section class="inicio" id="inicio">
 
-        <!-- ÁREA COM O TÍTULO, TEXTO E BOTÃO -->
         <div class="inicio-texto">
-
-            <!-- TÍTULO PRINCIPAL -->
             <h1>
-                Mulheres que mudaram a
-                <span>Computação</span>
+                <span data-i18n="inicioTitulo">Mulheres que mudaram a</span>
+                <span data-i18n="inicioDestaque">Computação</span>
             </h1>
 
-            <!-- TEXTO DE APRESENTAÇÃO -->
-            <p>
-                Conheça mulheres importantes para a história
-                da computação e descubra suas contribuições
-                para a tecnologia.
+            <p data-i18n="inicioDescricao">
+                Conheça mulheres importantes para a história da computação
+                e descubra suas contribuições para a tecnologia.
             </p>
 
-            <!-- BOTÃO QUE LEVA PARA A SEÇÃO DAS MULHERES -->
-            <a href="#mulheres" class="botao">
+            <a href="#mulheres" class="botao" data-i18n="inicioBotao">
                 Clique aqui para conhecer
             </a>
-
         </div>
 
-
-        <!-- IMAGEM PRINCIPAL DA PÁGINA -->
         <div class="imagem-inicio">
-
-            <!-- IMAGEM DA MULHER NA COMPUTAÇÃO -->
-            <img src="img/Sem-nome-800-x-600-px-1024x768.png" alt="Mulher na computação">
-
+            <img src="img/Sem-nome-800-x-600-px-1024x768.png" alt="Mulheres na ciência e tecnologia">
         </div>
 
     </section>
 
+    <!-- PIONEIRAS DA COMPUTAÇÃO -->
 
-    <!-- =====================================================
-         SEÇÃO DAS MULHERES
-         Apresenta as principais pioneiras da computação
-    ===================================================== -->
+    <section class="secao" id="mulheres">
 
-    <section id="mulheres">
+        <h2 class="titulo-secao" data-i18n="mulheresTitulo">
+            Pioneiras da Computação
+        </h2>
 
-        <!-- TÍTULO DA SEÇÃO -->
-        <h2>Pioneiras da Computação</h2>
-
-        <!-- EXPLICAÇÃO DA SEÇÃO -->
-        <p>
-            Conheça algumas mulheres que fizeram parte
-            da história da computação.
+        <p class="descricao-secao" data-i18n="mulheresDescricao">
+            Conheça algumas mulheres que fizeram parte da história da computação.
         </p>
 
-
-        <!-- BOTÕES PARA FILTRAR AS PERSONAGENS POR PERÍODO -->
-        <div class="filtros">
-
-            <!-- MOSTRA TODAS AS MULHERES -->
-            <button onclick="filtrar('todos')">
+        <div class="filtros" aria-label="Filtros por século">
+            <button type="button" class="ativo" onclick="filtrar('todos', this)" data-i18n="filtroTodas" aria-pressed="true">
                 Todas
             </button>
 
-            <!-- MOSTRA MULHERES DO SÉCULO XIX -->
-            <button onclick="filtrar('1800')">
-                1800
+            <button type="button" onclick="filtrar('xix', this)" data-i18n="filtroXIX" aria-pressed="false">
+                Século XIX
             </button>
 
-            <!-- MOSTRA MULHERES DO SÉCULO XX -->
-            <button onclick="filtrar('1900')">
-                1900
+            <button type="button" onclick="filtrar('xx', this)" data-i18n="filtroXX" aria-pressed="false">
+                Século XX
             </button>
-
         </div>
 
-
-        <!-- ÁREA ONDE FICAM TODOS OS CARDS -->
         <div class="cards">
 
-
-            <!-- =================================================
-                 CARD DA ADA LOVELACE
-            ================================================== -->
-
-            <div class="card" data-periodo="1800">
-
-                <!-- INICIAIS DA PERSONAGEM -->
+            <div class="card" data-periodo="xix">
                 <div class="card-imagem">
-                    AL
+                    <img src="img/GettyImages-1186084941.webp" alt="Retrato de Ada Lovelace" loading="lazy">
                 </div>
 
-                <!-- INFORMAÇÕES DA ADA -->
                 <div class="card-conteudo">
-
-                    <!-- ANOS DE VIDA -->
                     <small>1815 - 1852</small>
-
-                    <!-- NOME -->
                     <h3>Ada Lovelace</h3>
 
-                    <!-- DESCRIÇÃO -->
-                    <p>
-                        Uma das primeiras pessoas a criar
-                        um algoritmo para uma máquina.
+                    <p data-i18n="adaDescricao">
+                        Uma das primeiras pessoas a criar um algoritmo para uma máquina.
                     </p>
 
-                    <!-- BOTÃO PARA MOSTRAR MAIS INFORMAÇÕES -->
-                    <button onclick="info('Ada Lovelace')">
-                        Saiba mais
+                    <button type="button" onclick="abrirDetalhes('Ada Lovelace')" data-i18n="saibaMais">
+                        Saiba mais →
                     </button>
-
                 </div>
             </div>
 
-
-            <!-- =================================================
-                 CARD DA GRACE HOPPER
-            ================================================== -->
-
-            <div class="card" data-periodo="1900">
-
-                <!-- INICIAIS DA PERSONAGEM -->
+            <div class="card" data-periodo="xx">
                 <div class="card-imagem">
-                    GH
+                    <img src="img/grace-hopper-hopper-militarypportrait.webp" alt="Fotografia de Grace Hopper" loading="lazy">
                 </div>
 
-                <!-- INFORMAÇÕES DA GRACE -->
                 <div class="card-conteudo">
-
-                    <!-- ANOS DE VIDA -->
                     <small>1906 - 1992</small>
-
-                    <!-- NOME -->
                     <h3>Grace Hopper</h3>
 
-                    <!-- DESCRIÇÃO -->
-                    <p>
-                        Cientista da computação que contribuiu
-                        para o desenvolvimento de linguagens.
+                    <p data-i18n="graceDescricao">
+                        Cientista da computação que contribuiu para o desenvolvimento de linguagens.
                     </p>
 
-                    <!-- BOTÃO PARA MOSTRAR MAIS INFORMAÇÕES -->
-                    <button onclick="info('Grace Hopper')">
-                        Saiba mais
+                    <button type="button" onclick="abrirDetalhes('Grace Hopper')" data-i18n="saibaMais">
+                        Saiba mais →
                     </button>
-
                 </div>
             </div>
 
-
-            <!-- =================================================
-                 CARD DA KATHERINE JOHNSON
-            ================================================== -->
-
-            <div class="card" data-periodo="1900">
-
-                <!-- INICIAIS DA PERSONAGEM -->
+            <div class="card" data-periodo="xx">
                 <div class="card-imagem">
-                    KJ
+                    <img src="img/katherine-johnson-02-73e4741bc59c4697a7e9e9ecf27a84c5.jpg" alt="Fotografia de Katherine Johnson" loading="lazy">
                 </div>
 
-                <!-- INFORMAÇÕES DA KATHERINE -->
                 <div class="card-conteudo">
-
-                    <!-- ANOS DE VIDA -->
                     <small>1918 - 2020</small>
-
-                    <!-- NOME -->
                     <h3>Katherine Johnson</h3>
 
-                    <!-- DESCRIÇÃO -->
-                    <p>
-                        Matemática que participou de cálculos
-                        importantes para missões espaciais.
+                    <p data-i18n="katherineDescricao">
+                        Matemática que participou de cálculos importantes para missões espaciais.
                     </p>
 
-                    <!-- BOTÃO PARA MOSTRAR MAIS INFORMAÇÕES -->
-                    <button onclick="info('Katherine Johnson')">
-                        Saiba mais
+                    <button type="button" onclick="abrirDetalhes('Katherine Johnson')" data-i18n="saibaMais">
+                        Saiba mais →
                     </button>
-
                 </div>
             </div>
 
-
-            <!-- =================================================
-                 CARD DA MARGARET HAMILTON
-            ================================================== -->
-
-            <div class="card" data-periodo="1900">
-
-                <!-- INICIAIS DA PERSONAGEM -->
+            <div class="card" data-periodo="xx">
                 <div class="card-imagem">
-                    MH
+                    <img src="img/OIP.webp" alt="Fotografia de Margaret Hamilton" loading="lazy">
                 </div>
 
-                <!-- INFORMAÇÕES DA MARGARET -->
                 <div class="card-conteudo">
-
-                    <!-- ANO DE NASCIMENTO -->
                     <small>1936 -</small>
-
-                    <!-- NOME -->
                     <h3>Margaret Hamilton</h3>
 
-                    <!-- DESCRIÇÃO -->
-                    <p>
-                        Desenvolveu softwares utilizados
-                        nas missões Apollo.
+                    <p data-i18n="margaretDescricao">
+                        Desenvolveu softwares utilizados nas missões Apollo.
                     </p>
 
-                    <!-- BOTÃO PARA MOSTRAR MAIS INFORMAÇÕES -->
-                    <button onclick="info('Margaret Hamilton')">
-                        Saiba mais
+                    <button type="button" onclick="abrirDetalhes('Margaret Hamilton')" data-i18n="saibaMais">
+                        Saiba mais →
                     </button>
-
                 </div>
             </div>
 
         </div>
-
     </section>
 
+    <!-- CATEGORIAS -->
 
-    <!-- =====================================================
-         SEÇÃO CATEGORIAS
-         Mostra diferentes áreas de atuação das mulheres
-         na tecnologia
-    ===================================================== -->
+    <section class="secao categorias">
 
-    <section class="categorias">
+        <h2 class="titulo-secao" data-i18n="categoriasTitulo">
+            Mulheres na tecnologia
+        </h2>
 
-        <!-- TÍTULO DA SEÇÃO -->
-        <h2>Mulheres na tecnologia</h2>
-
-        <!-- DESCRIÇÃO DA SEÇÃO -->
-        <p>
-            Conheça diferentes áreas onde mulheres
-            participam da tecnologia.
+        <p class="descricao-secao" data-i18n="categoriasDescricao">
+            Conheça diferentes áreas onde mulheres participam da tecnologia.
         </p>
 
-
-        <!-- CONTAINER COM TODAS AS CATEGORIAS -->
         <div class="categorias-container">
 
-
-            <!-- CATEGORIA: MULHERES BRASILEIRAS -->
             <div class="categoria">
+                <div class="categoria-imagem">
+                    <img src="img/bandeira-oficial-do-brasil-em-nylon-tam-135x193cm-D_NQ_NP_468411-MLB20572278052_022016-F.jpg" alt="Bandeira do Brasil" loading="lazy">
+                </div>
 
-                <h3>🇧🇷 🟩🟨</h3>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="brasileirasTitulo">Brasileiras</h3>
 
-                <p>
-                    Mulheres brasileiras que se destacam
-                    na área da tecnologia.
-                </p>
+                    <p data-i18n="brasileirasDescricao">
+                        Mulheres brasileiras que se destacam na área da tecnologia.
+                    </p>
 
+                    <button type="button" onclick="abrirDetalhes('Brasileiras')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
+                </div>
             </div>
 
-
-            <!-- CATEGORIA: MULHERES DA GROENLÂNDIA -->
             <div class="categoria">
+                <div class="categoria-imagem">
+                    <img src="img/unnamed.png" alt="Mulheres na ciência e tecnologia" loading="lazy">
+                </div>
 
-                <h3>
-                    🇬🇱 🟥⬜
-                </h3>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="mundiaisTitulo">Pelo mundo</h3>
 
-                <p>
-                    Mulheres da Groenlândia relacionadas
-                    à tecnologia e ciência.
-                </p>
+                    <p data-i18n="mundiaisDescricao">
+                        Mulheres de diferentes países relacionadas à tecnologia e ciência.
+                    </p>
 
+                    <button type="button" onclick="abrirDetalhes('Pelo mundo')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
+                </div>
             </div>
 
-
-            <!-- CATEGORIA: DESENVOLVEDORAS -->
             <div class="categoria">
+                <div class="categoria-imagem">
+                    <img src="img/mulher-negra-trabalhando-no-laptop-mulher-desenvolvedora-de-ti-codigo-de-programacao-autonomo-trabalho-remoto_254685-2325.avif" alt="Mulher trabalhando com programação" loading="lazy">
+                </div>
 
-                <h3>Desenvolvedoras</h3>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="desenvolvedorasTitulo">Desenvolvedoras</h3>
 
-                <p>
-                    Mulheres que trabalham com programação
-                    e desenvolvimento de sistemas.
-                </p>
+                    <p data-i18n="desenvolvedorasDescricao">
+                        Mulheres que trabalham com programação e desenvolvimento de sistemas.
+                    </p>
 
+                    <button type="button" onclick="abrirDetalhes('Desenvolvedoras')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
+                </div>
             </div>
 
-
-            <!-- CATEGORIA: INTELIGÊNCIA ARTIFICIAL -->
             <div class="categoria">
+                <div class="categoria-imagem">
+                    <img src="img/C2SO5S4FZ5F3NE3RDFALQOB76Y.jpg" alt="Inteligência artificial" loading="lazy">
+                </div>
 
-                <h3>Inteligência Artificial</h3>
+                <div class="categoria-conteudo">
+                    <h3 data-i18n="iaTitulo">Inteligência Artificial</h3>
 
-                <p>
-                    Mulheres pesquisadoras que trabalham
-                    com inteligência artificial.
-                </p>
+                    <p data-i18n="iaDescricao">
+                        Mulheres pesquisadoras que trabalham com inteligência artificial.
+                    </p>
 
+                    <button type="button" onclick="abrirDetalhes('Inteligência Artificial')" data-i18n="saibaMais">
+                        Saiba mais →
+                    </button>
+                </div>
             </div>
 
         </div>
-
     </section>
 
+    <!-- LINHA DO TEMPO -->
 
-    <!-- =====================================================
-         LINHA DO TEMPO
-         Mostra acontecimentos importantes da história
-         das mulheres na computação
-    ===================================================== -->
+    <section class="secao" id="timeline">
 
-    <section id="timeline">
+        <h2 class="titulo-secao" data-i18n="timelineTitulo">
+            Linha do tempo
+        </h2>
 
-        <!-- TÍTULO DA TIMELINE -->
-        <h2>Linha do tempo</h2>
-
-        <!-- DESCRIÇÃO -->
-        <p>
-            Alguns momentos importantes da história.
+        <p class="descricao-secao" data-i18n="timelineDescricao">
+            Conheça alguns marcos da participação feminina na história da computação.
         </p>
 
-
-        <!-- CONTAINER COM OS EVENTOS -->
         <div class="timeline">
 
-
-            <!-- EVENTO: ADA LOVELACE -->
             <div class="evento">
-
                 <strong>1843</strong>
-
-                <h3>Ada Lovelace</h3>
-
-                <p>
-                    Publicação de um algoritmo
-                    para a Máquina Analítica.
+                <h3 data-i18n="eventoAdaTitulo">Ada Lovelace</h3>
+                <p data-i18n="eventoAda">
+                    Ada publica suas anotações sobre a Máquina Analítica, incluindo um algoritmo para calcular números de Bernoulli, considerado um marco na história da programação.
                 </p>
-
             </div>
 
-
-            <!-- EVENTO: ENIAC -->
             <div class="evento">
-
-                <strong>1940</strong>
-
-                <h3>ENIAC</h3>
-
-                <p>
-                    Mulheres participaram da programação
-                    do computador ENIAC.
+                <strong>1945–1946</strong>
+                <h3 data-i18n="eventoEniacTitulo">Programadoras do ENIAC</h3>
+                <p data-i18n="eventoEniac">
+                    Um grupo de mulheres participou da programação do ENIAC, um dos primeiros computadores eletrônicos de uso geral.
                 </p>
-
             </div>
 
-
-            <!-- EVENTO: MARGARET HAMILTON -->
             <div class="evento">
-
-                <strong>1960</strong>
-
-                <h3>Margaret Hamilton</h3>
-
-                <p>
-                    Participação no desenvolvimento
-                    de software para o programa Apollo.
+                <strong>1969</strong>
+                <h3 data-i18n="eventoMargaretTitulo">Margaret Hamilton</h3>
+                <p data-i18n="eventoMargaret">
+                    O software de orientação desenvolvido pela equipe liderada por Margaret Hamilton teve papel importante nas missões Apollo, incluindo a Apollo 11.
                 </p>
-
             </div>
 
-
-            <!-- EVENTO: ATUALIDADE -->
             <div class="evento">
-
-                <strong>Hoje</strong>
-
-                <h3>Mulheres na tecnologia</h3>
-
-                <p>
-                    Mulheres continuam atuando na
-                    ciência e na tecnologia.
+                <strong data-i18n="hoje">Século XXI</strong>
+                <h3 data-i18n="mulheresHojeTitulo">Mulheres na tecnologia</h3>
+                <p data-i18n="mulheresHojeDescricao">
+                    Mulheres seguem contribuindo para áreas como inteligência artificial, segurança digital, engenharia, programação e pesquisa científica.
                 </p>
-
             </div>
 
         </div>
-
     </section>
 
-
-    <!-- =====================================================
-         SEÇÃO DO QUIZ
-         Área interativa para testar os conhecimentos
-    ===================================================== -->
+    <!-- QUIZ -->
 
     <section class="quiz" id="quiz">
 
-        <!-- TÍTULO DO QUIZ -->
-        <h2>Quiz</h2>
+        <div class="quiz-conteudo">
+            <h2>Quiz</h2>
 
-        <!-- DESCRIÇÃO DO QUIZ -->
-        <p>
-            Teste seus conhecimentos sobre as mulheres
-            na história da computação.
-        </p>
+            <p data-i18n="quizDescricao">
+                Teste seus conhecimentos sobre as mulheres na história da computação.
+            </p>
 
-        <!-- BOTÃO QUE INICIA O QUIZ -->
-        <button class="botao" onclick="quiz()">
-            Começar quiz
-        </button>
+            <a href="./quiz.html" class="botao" data-i18n="quizBotao">
+                Começar quiz
+            </a>
+        </div>
 
     </section>
 
+    <!-- JANELA COM MAIS INFORMAÇÕES -->
 
-    <!-- =====================================================
-         RODAPÉ
-         Informações finais e integrantes do grupo
-    ===================================================== -->
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+
+            <button class="modal-fechar" type="button" onclick="fecharDetalhes()" aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <div class="modal-imagem">
+                <img id="modal-foto" src="" alt="">
+            </div>
+
+            <div class="modal-texto">
+                <span class="modal-data" id="modal-data"></span>
+                <h2 id="modal-nome"></h2>
+
+                <h3 id="modal-quem-foi">Quem foi?</h3>
+                <p id="modal-biografia"></p>
+
+                <h3 id="modal-contribuicoes-titulo">Contribuições para a computação</h3>
+                <p id="modal-contribuicoes"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
 
     <footer>
+        <div class="rodape-container">
 
-        <!-- NOME DO PROJETO E ANO -->
-        <p>
-            Elas na Computação - 2026
-        </p>
+            <div class="rodape-marca">
+                <h2>TechDelas</h2>
 
-        <br>
+                <p data-i18n="rodapeDescricao">
+                    Um projeto dedicado a apresentar a participação das mulheres na história da computação e no desenvolvimento da tecnologia.
+                </p>
+            </div>
 
-        <!-- NOMES DOS INTEGRANTES DO GRUPO -->
-        <p>
-            João Abila, Melissa, Guilherme Henrique e Riko
-        </p>
+            <div class="rodape-links">
+                <h3 data-i18n="rodapeNavegacao">Navegue pelo site</h3>
 
+                <nav aria-label="Links do rodapé">
+                    <a href="#inicio" data-i18n="navInicio">Início</a>
+                    <a href="#mulheres" data-i18n="navMulheres">Mulheres</a>
+                    <a href="#timeline" data-i18n="navTimeline">Linha do tempo</a>
+                    <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+                </nav>
+            </div>
+
+        </div>
+
+        <div class="rodape-base">
+            <p data-i18n="rodapeProjeto">
+                © 2026 TechDelas. Todos os direitos reservados.
+            </p>
+
+            <p data-i18n="rodapeAutores">
+                Desenvolvido por João Abila, Melissa e Guilherme Henrique.
+            </p>
+        </div>
     </footer>
 
+    <!-- BOTÃO VOLTAR AO TOPO -->
+
+    <button id="voltar-topo" onclick="voltarAoTopo()" aria-label="Voltar ao topo" type="button">
+        ↑
+    </button>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const traducoes = {
+            navInicio: "Home",
+            navMulheres: "Women",
+            navTimeline: "Timeline",
+            navQuiz: "Quiz",
+
+            inicioTitulo: "Women who changed the",
+            inicioDestaque: "Computing",
+            inicioDescricao: "Meet important women in the history of computing and discover their contributions to technology.",
+            inicioBotao: "Click here to meet them",
+
+            mulheresTitulo: "Pioneers in Computing",
+            mulheresDescricao: "Meet some of the women who helped shape the history of computing.",
+
+            filtroTodas: "All",
+            filtroXIX: "19th Century",
+            filtroXX: "20th Century",
+
+            saibaMais: "Learn more",
+
+            adaDescricao: "One of the first people to create an algorithm for a machine.",
+            graceDescricao: "Computer scientist who contributed to the development of programming languages.",
+            katherineDescricao: "Mathematician who contributed to important calculations for space missions.",
+            margaretDescricao: "She led the development of software used in the Apollo missions.",
+
+            categoriasTitulo: "Women in Technology",
+            categoriasDescricao: "Discover different fields where women contribute to technology.",
+
+            brasileirasTitulo: "Brazilian Women",
+            brasileirasDescricao: "Brazilian women who stand out in the field of technology.",
+
+            mundiaisTitulo: "Around the World",
+            mundiaisDescricao: "Women from different countries connected to technology and science.",
+
+            desenvolvedorasTitulo: "Women Developers",
+            desenvolvedorasDescricao: "Women who work with programming and software development.",
+
+            iaTitulo: "Artificial Intelligence",
+            iaDescricao: "Women researchers working in artificial intelligence.",
+
+            timelineTitulo: "Timeline",
+            timelineDescricao: "Discover some milestones in women's participation in the history of computing.",
+
+            eventoAdaTitulo: "Ada Lovelace",
+            eventoAda: "Ada published her notes on the Analytical Engine, including an algorithm for calculating Bernoulli numbers, considered a milestone in the history of programming.",
+
+            eventoEniacTitulo: "ENIAC Programmers",
+            eventoEniac: "A group of women took part in programming ENIAC, one of the first general-purpose electronic computers.",
+
+            eventoMargaretTitulo: "Margaret Hamilton",
+            eventoMargaret: "The guidance software developed by Margaret Hamilton's team played an important role in the Apollo missions, including Apollo 11.",
+
+            hoje: "21st Century",
+            mulheresHojeTitulo: "Women in Technology",
+            mulheresHojeDescricao: "Women continue to contribute to fields such as artificial intelligence, digital security, engineering, programming, and scientific research.",
+
+            quizDescricao: "Test your knowledge about women in the history of computing.",
+            quizBotao: "Start Quiz",
+
+            rodapeDescricao: "A project dedicated to recognizing and presenting women's participation in the history of computing and the development of technology.",
+            rodapeNavegacao: "Explore the website",
+            rodapeProjeto: "Project developed in 2026.",
+            rodapeAutores: "Developed by João Abila, Melissa, and Guilherme Henrique."
+        };
+
+        let idiomaAtual = "pt";
+        let contrasteAtivo = false;
+
+        /* ALTERNAR IDIOMA */
+
+        function alternarIdioma() {
+            const elementos = document.querySelectorAll("[data-i18n]");
+
+            idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
+
+            elementos.forEach(elemento => {
+                const chave = elemento.getAttribute("data-i18n");
+
+                if (!elemento.hasAttribute("data-original")) {
+                    elemento.setAttribute("data-original", elemento.textContent);
+                }
+
+                if (idiomaAtual === "en") {
+                    if (traducoes[chave]) {
+                        elemento.textContent = traducoes[chave];
+                    }
+                } else {
+                    elemento.textContent = elemento.getAttribute("data-original");
+                }
+            });
+
+            document.documentElement.lang = idiomaAtual === "en" ? "en" : "pt-BR";
+
+            document.getElementById("idioma-btn").textContent =
+                idiomaAtual === "en" ? "Português" : "English";
+
+            atualizarTextoContraste();
+            atualizarIdiomaModal();
+        }
+
+        /* ALTO CONTRASTE */
+
+        function atualizarTextoContraste() {
+            const botao = document.getElementById("contraste-btn");
+
+            if (idiomaAtual === "en") {
+                botao.textContent = contrasteAtivo
+                    ? "Normal contrast"
+                    : "High contrast";
+            } else {
+                botao.textContent = contrasteAtivo
+                    ? "Contraste normal"
+                    : "Alto contraste";
+            }
+        }
+
+        function alternarContraste() {
+            contrasteAtivo = !contrasteAtivo;
+
+            document.body.classList.toggle("alto-contraste", contrasteAtivo);
+
+            document.getElementById("contraste-btn").setAttribute(
+                "aria-pressed",
+                contrasteAtivo
+            );
+
+            atualizarTextoContraste();
+        }
+
+        /* FILTRAR CARTÕES */
+
+        function filtrar(periodo, botaoSelecionado) {
+            const cartoes = document.querySelectorAll(".card");
+            const botoes = document.querySelectorAll(".filtros button");
+
+            cartoes.forEach(card => {
+                const corresponde =
+                    periodo === "todos" || card.dataset.periodo === periodo;
+
+                card.hidden = !corresponde;
+            });
+
+            botoes.forEach(botao => {
+                botao.classList.remove("ativo");
+                botao.setAttribute("aria-pressed", "false");
+            });
+
+            botaoSelecionado.classList.add("ativo");
+            botaoSelecionado.setAttribute("aria-pressed", "true");
+        }
+
+        /* INFORMAÇÕES COMPLETAS */
+
+        const informacoesMulheres = {
+            "Ada Lovelace": {
+                data: "1815 – 1852",
+                biografia: {
+                    pt: "Ada Lovelace foi uma matemática e escritora inglesa. Ela ficou conhecida por seu trabalho com a Máquina Analítica, um projeto de computador mecânico idealizado por Charles Babbage. Ao estudar as possibilidades da máquina, percebeu que ela poderia realizar operações que iam além de cálculos numéricos.",
+                    en: "Ada Lovelace was an English mathematician and writer. She became known for her work with the Analytical Engine, a mechanical computer project designed by Charles Babbage. While studying the machine's possibilities, she realized that it could perform operations beyond numerical calculations."
+                },
+                contribuicoes: {
+                    pt: "Em suas anotações sobre a Máquina Analítica, Ada descreveu um método detalhado para calcular números de Bernoulli. Esse trabalho é frequentemente considerado o primeiro algoritmo publicado destinado a ser executado por uma máquina, razão pela qual ela é lembrada como uma pioneira da programação.",
+                    en: "In her notes on the Analytical Engine, Ada described a detailed method for calculating Bernoulli numbers. This work is often considered the first published algorithm intended to be carried out by a machine, which is why she is remembered as a pioneer of programming."
+                }
+            },
+
+            "Grace Hopper": {
+                data: "1906 – 1992",
+                biografia: {
+                    pt: "Grace Hopper foi uma matemática, cientista da computação e oficial da Marinha dos Estados Unidos. Trabalhou com os primeiros computadores e defendia que a programação deveria ser mais compreensível e acessível para as pessoas.",
+                    en: "Grace Hopper was an American mathematician, computer scientist, and United States Navy officer. She worked with early computers and believed that programming should be more understandable and accessible to people."
+                },
+                contribuicoes: {
+                    pt: "Grace teve papel importante no desenvolvimento de compiladores, programas que traduzem instruções para a linguagem compreendida pelos computadores. Também participou dos trabalhos que contribuíram para o desenvolvimento da linguagem COBOL, muito utilizada em sistemas comerciais.",
+                    en: "Grace played an important role in the development of compilers, programs that translate instructions into a language computers can understand. She also contributed to the development of the COBOL programming language, widely used in business systems."
+                }
+            },
+
+            "Katherine Johnson": {
+                data: "1918 – 2020",
+                biografia: {
+                    pt: "Katherine Johnson foi uma matemática norte-americana que trabalhou na NASA. Em uma época marcada pela segregação racial e por barreiras para mulheres na ciência, destacou-se pela precisão de seus cálculos e pela participação em importantes projetos espaciais.",
+                    en: "Katherine Johnson was an American mathematician who worked at NASA. During a time marked by racial segregation and barriers for women in science, she stood out for the accuracy of her calculations and her participation in important space projects."
+                },
+                contribuicoes: {
+                    pt: "Ela calculou trajetórias, órbitas e janelas de lançamento para missões espaciais. Seus cálculos foram importantes para o voo espacial de John Glenn em 1962 e para o planejamento de outras missões do programa espacial norte-americano.",
+                    en: "She calculated trajectories, orbits, and launch windows for space missions. Her calculations were important for John Glenn's spaceflight in 1962 and for planning other missions in the American space program."
+                }
+            },
+
+            "Margaret Hamilton": {
+                data: "1936 –",
+                biografia: {
+                    pt: "Margaret Hamilton é uma cientista da computação norte-americana. Ela liderou a equipe responsável pelo desenvolvimento do software de voo utilizado no programa Apollo, que levou astronautas à Lua. Seu trabalho ajudou a estabelecer práticas importantes para a criação de sistemas confiáveis.",
+                    en: "Margaret Hamilton is an American computer scientist. She led the team responsible for developing the flight software used in the Apollo program, which took astronauts to the Moon. Her work helped establish important practices for creating reliable systems."
+                },
+                contribuicoes: {
+                    pt: "Sua equipe desenvolveu programas capazes de lidar com situações inesperadas durante as missões Apollo. Margaret também ajudou a consolidar o reconhecimento da engenharia de software como uma área importante da computação.",
+                    en: "Her team developed programs capable of handling unexpected situations during the Apollo missions. Margaret also helped establish software engineering as an important field of computing."
+                }
+            },
+
+            "Brasileiras": {
+                categoria: true,
+                biografia: {
+                    pt: "Gabriela de Queiroz é uma cientista de dados brasileira, especialista em inteligência artificial e tecnologia. Atuou em grandes empresas como IBM e Microsoft e fundou a R-Ladies e a AI Inclusive, iniciativas que promovem a diversidade, a inclusão e o acesso à tecnologia.",
+                    en: "Gabriela de Queiroz is a Brazilian data scientist specializing in artificial intelligence and technology. She has worked at major companies such as IBM and Microsoft and founded R-Ladies and AI Inclusive, initiatives that promote diversity, inclusion, and access to technology."
+                },
+                contribuicoes: {
+                    pt: "Camila Achutti é uma programadora e empresária brasileira, formada em Ciência da Computação pela USP. Cofundadora da Mastertech e fundadora da SOMAS, atua na educação tecnológica, inclusão digital e promoção da igualdade de gênero, incentivando a participação feminina na tecnologia.",
+                    en: "Camila Achutti is a Brazilian programmer and entrepreneur with a degree in Computer Science from the University of São Paulo (USP). Co-founder of Mastertech and founder of SOMAS, she works in technology education, digital inclusion, and gender equality, encouraging more women to participate in the tech industry."
+                }
+            },
+
+            "Pelo mundo": {
+                categoria: true,
+                biografia: {
+                    pt: "Radia Perlman é uma cientista da computação norte-americana, especialista em redes de computadores. Ficou conhecida por desenvolver o algoritmo que deu origem ao protocolo STP, fundamental para o funcionamento das redes Ethernet. Seu trabalho contribuiu para tornar as conexões mais eficientes e confiáveis, sendo reconhecida como uma das grandes pioneiras da infraestrutura da internet.",
+                    en: "Radia Perlman is an American computer scientist specializing in computer networks. She became known for developing the algorithm behind the STP protocol, which is essential for Ethernet networks. Her work helped make connections more efficient and reliable, earning her recognition as one of the pioneers of internet infrastructure."
+                },
+                contribuicoes: {
+                    pt: "Hedy Lamarr foi uma atriz e inventora austríaca naturalizada norte-americana. Além de sua carreira no cinema, desenvolveu, junto com George Antheil, uma tecnologia de comunicação por salto de frequência durante a Segunda Guerra Mundial. Sua invenção contribuiu para o desenvolvimento de tecnologias como Wi-Fi, Bluetooth e GPS.",
+                    en: "Hedy Lamarr was an Austrian-born actress and inventor who later became an American citizen. In addition to her film career, she developed a frequency-hopping communication technology alongside George Antheil during World War II. Her invention contributed to the development of technologies such as Wi-Fi, Bluetooth, and GPS."
+                }
+            },
+
+            "Desenvolvedoras": {
+                categoria: true,
+                biografia: {
+                    pt: "Anita Borg foi uma cientista da computação norte-americana, especialista em sistemas operacionais e arquitetura de computadores. Fundou o Institute for Women and Technology e a Grace Hopper Celebration, iniciativas que incentivam a participação feminina na tecnologia e na programação.",
+                    en: "Anita Borg was an American computer scientist specializing in operating systems and computer architecture. She founded the Institute for Women and Technology and the Grace Hopper Celebration, initiatives that encourage women's participation in technology and programming."
+                },
+                contribuicoes: {
+                    pt: "Sophie Wilson é uma engenheira de computação britânica, reconhecida por projetar a arquitetura ARM, utilizada em bilhões de dispositivos eletrônicos. Seu trabalho foi fundamental para o desenvolvimento de processadores eficientes, presentes em celulares, computadores e outros equipamentos tecnológicos.",
+                    en: "Sophie Wilson is a British computer engineer known for designing the ARM architecture, which is used in billions of electronic devices. Her work was fundamental to the development of efficient processors found in smartphones, computers, and other technological devices."
+                }
+            },
+
+            "Inteligência Artificial": {
+                categoria: true,
+                biografia: {
+                    pt: "Fei-Fei Li é uma cientista da computação sino-americana, especialista em inteligência artificial e visão computacional. Foi uma das responsáveis pela criação do ImageNet, projeto que impulsionou o desenvolvimento de sistemas capazes de reconhecer e interpretar imagens.",
+                    en: "Fei-Fei Li is a Chinese-American computer scientist specializing in artificial intelligence and computer vision. She helped create ImageNet, a project that significantly advanced the development of systems capable of recognizing and interpreting images."
+                },
+                contribuicoes: {
+                    pt: "Joy Buolamwini é uma pesquisadora ganense-americana que trabalha com inteligência artificial e ética tecnológica. Fundou a Algorithmic Justice League, organização que combate preconceitos e discriminações em sistemas de reconhecimento facial e outras tecnologias de IA.",
+                    en: "Joy Buolamwini is a Ghanaian-American researcher specializing in artificial intelligence and technology ethics. She founded the Algorithmic Justice League, an organization that fights bias and discrimination in facial recognition systems and other AI technologies."
+                }
+            }
+        };
+
+        /* ATUALIZAR IDIOMA DA JANELA */
+
+        function atualizarIdiomaModal() {
+            const modal = document.getElementById("modal");
+            const nome = modal.dataset.nome;
+
+            if (!nome) return;
+
+            const informacao = informacoesMulheres[nome];
+
+            if (!informacao) return;
+
+            const idioma = idiomaAtual;
+
+            const nomesEmIngles = {
+                "Brasileiras": "Brazilian Women",
+                "Pelo mundo": "Around the World",
+                "Desenvolvedoras": "Women Developers",
+                "Inteligência Artificial": "Artificial Intelligence"
+            };
+
+            /* TÍTULOS INDIVIDUAIS DE CADA CATEGORIA */
+
+            const titulosCategorias = {
+                "Brasileiras": {
+                    pt: [
+                        "Gabriela de Queiroz",
+                        "Camila Achutti"
+                    ],
+                    en: [
+                        "Gabriela de Queiroz",
+                        "Camila Achutti"
+                    ]
+                },
+
+                "Pelo mundo": {
+                    pt: [
+                        "Radia Perlman",
+                        "Hedy Lamarr"
+                    ],
+                    en: [
+                        "Radia Perlman",
+                        "Hedy Lamarr"
+                    ]
+                },
+
+                "Desenvolvedoras": {
+                    pt: [
+                        "Anita Borg",
+                        "Sophie Wilson"
+                    ],
+                    en: [
+                        "Anita Borg",
+                        "Sophie Wilson"
+                    ]
+                },
+
+                "Inteligência Artificial": {
+                    pt: [
+                        "Fei-Fei Li",
+                        "Joy Buolamwini"
+                    ],
+                    en: [
+                        "Fei-Fei Li",
+                        "Joy Buolamwini"
+                    ]
+                }
+            };
+
+            /* NOME PRINCIPAL DO MODAL */
+
+            document.getElementById("modal-nome").textContent =
+                idioma === "en" ? (nomesEmIngles[nome] || nome) : nome;
+
+            /* BIOGRAFIA */
+
+            document.getElementById("modal-biografia").textContent =
+                informacao.biografia[idioma];
+
+            /* CONTRIBUIÇÕES */
+
+            document.getElementById("modal-contribuicoes").textContent =
+                informacao.contribuicoes[idioma];
+
+            /* PRIMEIRO TÍTULO */
+
+            document.getElementById("modal-quem-foi").textContent =
+                informacao.categoria
+                    ? titulosCategorias[nome][idioma][0]
+                    : (idioma === "en" ? "Who was she?" : "Quem foi?");
+
+            /* SEGUNDO TÍTULO */
+
+            document.getElementById("modal-contribuicoes-titulo").textContent =
+                informacao.categoria
+                    ? titulosCategorias[nome][idioma][1]
+                    : (idioma === "en"
+                        ? "Contributions to computing"
+                        : "Contribuições para a computação");
+
+            /* ACESSIBILIDADE */
+
+            document.querySelector(".modal-fechar").setAttribute(
+                "aria-label",
+                idioma === "en" ? "Close window" : "Fechar janela"
+            );
+
+            document.getElementById("modal-foto").alt =
+                informacao.categoria
+                    ? (idioma === "en" ? "Image representing " : "Imagem representando ") + nome
+                    : (idioma === "en" ? "Portrait of " : "Retrato de ") + nome;
+        }
+
+        /* ABRIR JANELA DE DETALHES */
+
+        function abrirDetalhes(nome) {
+            const informacao = informacoesMulheres[nome];
+
+            if (!informacao) return;
+
+            let fotoSelecionada = "";
+
+            const cartoes = document.querySelectorAll(".card, .categoria");
+
+            cartoes.forEach(cartao => {
+                const botao = cartao.querySelector("button");
+
+                if (
+                    botao &&
+                    botao.getAttribute("onclick") === `abrirDetalhes('${nome}')`
+                ) {
+                    const imagem = cartao.querySelector("img");
+
+                    if (imagem) {
+                        fotoSelecionada = imagem.currentSrc || imagem.src;
+                    }
+                }
+            });
+
+            const modal = document.getElementById("modal");
+
+            modal.dataset.nome = nome;
+
+            const fotoModal = document.getElementById("modal-foto");
+
+            if (fotoSelecionada) {
+                fotoModal.src = fotoSelecionada;
+                fotoModal.style.visibility = "visible";
+            } else {
+                fotoModal.removeAttribute("src");
+                fotoModal.style.visibility = "hidden";
+            }
+
+            document.getElementById("modal-data").textContent =
+                informacao.data || "";
+
+            document.getElementById("modal-data").style.display =
+                informacao.categoria ? "none" : "block";
+
+            atualizarIdiomaModal();
+
+            modal.classList.add("ativo");
+            modal.setAttribute("aria-hidden", "false");
+
+            document.body.classList.add("modal-aberto");
+
+            document.querySelector(".modal-fechar").focus();
+        }
+
+        /* FECHAR JANELA */
+
+        function fecharDetalhes() {
+            const modal = document.getElementById("modal");
+
+            if (!modal.classList.contains("ativo")) return;
+
+            modal.classList.remove("ativo");
+            modal.setAttribute("aria-hidden", "true");
+
+            document.body.classList.remove("modal-aberto");
+        }
+
+        /* FECHAR AO CLICAR FORA DA JANELA */
+
+        document.getElementById("modal").addEventListener("click", function(event) {
+            if (event.target === this) {
+                fecharDetalhes();
+            }
+        });
+
+        /* FECHAR COM ESC */
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                fecharDetalhes();
+            }
+        });
+
+        /* CABEÇALHO MINIMALISTA AO ROLAR A PÁGINA */
+
+        const cabecalho = document.getElementById("cabecalho");
+
+        let cabecalhoReduzido = false;
+
+        function atualizarCabecalho() {
+            const posicaoAtual = window.scrollY;
+
+            if (!cabecalhoReduzido && posicaoAtual > 180) {
+                cabecalhoReduzido = true;
+                cabecalho.classList.add("reduzido");
+            } else if (cabecalhoReduzido && posicaoAtual < 60) {
+                cabecalhoReduzido = false;
+                cabecalho.classList.remove("reduzido");
+            }
+        }
+
+        window.addEventListener("scroll", atualizarCabecalho, {
+            passive: true
+        });
+
+        /* BOTÃO VOLTAR AO TOPO */
+
+        const botaoTopo = document.getElementById("voltar-topo");
+
+        function atualizarBotaoTopo() {
+            if (window.scrollY > 300) {
+                botaoTopo.classList.add("visivel");
+            } else {
+                botaoTopo.classList.remove("visivel");
+            }
+        }
+
+        window.addEventListener("scroll", atualizarBotaoTopo, {
+            passive: true
+        });
+
+        function voltarAoTopo() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* ESTADO INICIAL */
+
+        atualizarCabecalho();
+        atualizarBotaoTopo();
+    </script>
 
 </body>
-
 </html>
