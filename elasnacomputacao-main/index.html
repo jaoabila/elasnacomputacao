@@ -20,7 +20,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 100px;
+            scroll-padding-top: 140px;
         }
 
         :root {
@@ -60,7 +60,6 @@
             background: linear-gradient(115deg, #4c286d, #79539a, #9270b0);
             border-bottom: 3px solid #d9c6e8;
             box-shadow: 0 5px 20px rgba(45, 25, 60, 0.18);
-            transition: min-height 0.3s ease, padding 0.3s ease, gap 0.3s ease;
         }
 
         .logo {
@@ -70,7 +69,6 @@
             text-align: center;
             color: white;
             text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
-            transition: font-size 0.3s ease;
         }
 
         .logo span {
@@ -118,34 +116,6 @@
         .botao-contraste:hover {
             background: white;
             color: var(--roxo-escuro);
-        }
-
-        /* CABEÇALHO MINIMIZADO */
-
-        header.reduzido {
-            min-height: 75px;
-            padding: 8px 7%;
-            flex-direction: row;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        header.reduzido .logo {
-            font-size: 27px;
-        }
-
-        header.reduzido nav {
-            gap: 10px 19px;
-        }
-
-        header.reduzido nav a {
-            font-size: 14px;
-        }
-
-        header.reduzido .botao-idioma,
-        header.reduzido .botao-contraste {
-            padding: 7px 12px;
-            font-size: 13px;
         }
 
         /* INÍCIO */
@@ -344,9 +314,11 @@
             line-height: 1.75;
         }
 
+        /* BOTÕES CENTRALIZADOS */
+
         .card button,
         .categoria button {
-            align-self: flex-start;
+            align-self: center;
             margin-top: 20px;
             padding: 9px 0;
             border: none;
@@ -356,6 +328,7 @@
             font-size: 15px;
             font-weight: 900;
             cursor: pointer;
+            text-align: center;
         }
 
         .card button:hover,
@@ -427,12 +400,13 @@
         }
 
         .categoria p {
+            flex: 1;
             color: var(--texto-secundario);
             font-size: 15px;
             line-height: 1.75;
         }
 
-        /* TIMELINE */
+        /* LINHA DO TEMPO */
 
         #timeline {
             background: #faf8fc;
@@ -442,25 +416,58 @@
             position: relative;
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 24px;
-            margin-top: 48px;
+            gap: 25px;
+            margin-top: 65px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 19px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            border-radius: 10px;
+            background: #d9c6e8;
         }
 
         .evento {
             position: relative;
-            padding: 26px;
+            padding: 45px 24px 27px;
             border: 1px solid #eee8f2;
-            border-top: 4px solid var(--roxo);
-            border-radius: 5px var(--borda) var(--borda) var(--borda);
+            border-radius: 15px;
             background: white;
             box-shadow: var(--sombra);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .evento::before {
+            content: "";
+            position: absolute;
+            top: -54px;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 5px solid #faf8fc;
+            border-radius: 50%;
+            background: var(--roxo);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .evento:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(58,34,77,0.14);
         }
 
         .evento strong {
             display: inline-block;
-            margin-bottom: 13px;
-            color: var(--roxo);
-            font-size: 25px;
+            margin-bottom: 14px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: var(--roxo-claro);
+            color: var(--roxo-escuro);
+            font-size: 22px;
             font-weight: 900;
         }
 
@@ -758,6 +765,20 @@
             background: black;
         }
 
+        body.alto-contraste .timeline::before {
+            background: yellow;
+        }
+
+        body.alto-contraste .evento::before {
+            background: yellow;
+            border-color: black;
+        }
+
+        body.alto-contraste .evento strong {
+            background: black;
+            border: 1px solid yellow;
+        }
+
         body.alto-contraste .quiz {
             background: black;
             border-top: 2px solid yellow;
@@ -806,8 +827,7 @@
 
         @media (max-width: 1050px) {
             .cards,
-            .categorias-container,
-            .timeline {
+            .categorias-container {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
@@ -821,6 +841,20 @@
                 padding-left: 6%;
                 padding-right: 6%;
             }
+
+            .timeline {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 55px 20px;
+            }
+
+            .timeline::before {
+                display: none;
+            }
+
+            .evento::before {
+                top: -13px;
+                left: 25px;
+            }
         }
 
         /* CELULARES */
@@ -829,31 +863,6 @@
             header {
                 min-height: auto;
                 padding: 22px 5%;
-            }
-
-            header.reduzido {
-                min-height: auto;
-                flex-direction: column;
-                padding: 9px 4%;
-                gap: 7px;
-            }
-
-            header.reduzido .logo {
-                font-size: 25px;
-            }
-
-            header.reduzido nav {
-                gap: 7px 13px;
-            }
-
-            header.reduzido nav a {
-                font-size: 12px;
-            }
-
-            header.reduzido .botao-idioma,
-            header.reduzido .botao-contraste {
-                padding: 5px 9px;
-                font-size: 11px;
             }
 
             .inicio {
@@ -878,10 +887,6 @@
 
             .imagem-inicio img {
                 height: 280px;
-            }
-
-            .timeline {
-                gap: 17px;
             }
 
             .modal {
@@ -967,6 +972,19 @@
             .card-imagem,
             .categoria-imagem {
                 height: 250px;
+            }
+
+            .timeline {
+                gap: 25px;
+                margin-top: 35px;
+            }
+
+            .evento {
+                padding: 30px 23px;
+            }
+
+            .evento::before {
+                display: none;
             }
 
             .quiz {
@@ -1727,33 +1745,6 @@
             );
         }
 
-        /* CABEÇALHO MINIMIZADO SEM PISCAR */
-
-        const cabecalho = document.getElementById("cabecalho");
-
-        let cabecalhoReduzido = false;
-
-        function atualizarCabecalho() {
-
-            const posicao = window.scrollY;
-
-            if (posicao > 180 && !cabecalhoReduzido) {
-
-                cabecalho.classList.add("reduzido");
-                cabecalhoReduzido = true;
-
-            } else if (posicao < 60 && cabecalhoReduzido) {
-
-                cabecalho.classList.remove("reduzido");
-                cabecalhoReduzido = false;
-
-            }
-        }
-
-        window.addEventListener("scroll", atualizarCabecalho, {
-            passive: true
-        });
-
         /* BOTÃO VOLTAR AO TOPO */
 
         const botaoTopo = document.getElementById("voltar-topo");
@@ -1781,7 +1772,6 @@
 
         /* ESTADO INICIAL */
 
-        atualizarCabecalho();
         atualizarBotaoTopo();
 
     </script>
