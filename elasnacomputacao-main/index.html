@@ -60,6 +60,7 @@
             background: linear-gradient(115deg, #4c286d, #79539a, #9270b0);
             border-bottom: 3px solid #d9c6e8;
             box-shadow: 0 5px 20px rgba(45, 25, 60, 0.18);
+            transition: min-height 0.35s ease, padding 0.35s ease, gap 0.35s ease, border-width 0.35s ease;
         }
 
         .logo {
@@ -69,6 +70,7 @@
             text-align: center;
             color: white;
             text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            transition: font-size 0.35s ease, letter-spacing 0.35s ease;
         }
 
         .logo span {
@@ -118,10 +120,41 @@
             color: var(--roxo-escuro);
         }
 
+        /* CABEÇALHO MINIMALISTA */
+
+        header.reduzido {
+            min-height: 75px;
+            padding: 10px 7%;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom-width: 2px;
+        }
+
+        header.reduzido .logo {
+            font-size: 28px;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+
+        header.reduzido nav {
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+
+        header.reduzido nav a {
+            display: none;
+        }
+
+        header.reduzido .botao-idioma,
+        header.reduzido .botao-contraste {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
         /* INÍCIO */
 
         .inicio {
-            min-height: calc(100vh - 125px);
             min-height: calc(100svh - 125px);
             padding: 65px 9%;
             display: flex;
@@ -495,7 +528,6 @@
         /* QUIZ */
 
         .quiz {
-            min-height: 100vh;
             min-height: 100svh;
             padding: 80px 9%;
             display: flex;
@@ -572,8 +604,7 @@
             line-height: 1.8;
         }
 
-        .rodape-links h3,
-        .rodape-creditos h3 {
+        .rodape-links h3 {
             margin-bottom: 13px;
             color: white;
             font-size: 16px;
@@ -898,7 +929,6 @@
         }
 
         body.alto-contraste .rodape-links h3,
-        body.alto-contraste .rodape-creditos h3,
         body.alto-contraste .rodape-marca h2 {
             color: yellow;
         }
@@ -943,6 +973,26 @@
             header {
                 min-height: auto;
                 padding: 22px 5%;
+            }
+
+            header.reduzido {
+                min-height: 68px;
+                padding: 9px 5%;
+                gap: 10px;
+            }
+
+            header.reduzido .logo {
+                font-size: 24px;
+            }
+
+            header.reduzido nav {
+                gap: 7px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 7px 9px;
+                font-size: 12px;
             }
 
             .inicio {
@@ -1017,6 +1067,24 @@
             .botao-contraste {
                 padding: 8px 12px;
                 font-size: 13px;
+            }
+
+            header.reduzido {
+                padding: 9px 4%;
+            }
+
+            header.reduzido .logo {
+                font-size: 21px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 6px 7px;
+                font-size: 11px;
+            }
+
+            header.reduzido nav {
+                gap: 5px;
             }
 
             .inicio {
@@ -1096,6 +1164,26 @@
                 height: 46px;
                 right: 17px;
                 bottom: 17px;
+            }
+
+            header.reduzido .logo {
+                font-size: 19px;
+            }
+
+            header.reduzido .botao-idioma,
+            header.reduzido .botao-contraste {
+                padding: 6px;
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -1191,7 +1279,7 @@
                         Uma das primeiras pessoas a criar um algoritmo para uma máquina.
                     </p>
 
-                    <button onclick="abrirDetalhes('Ada Lovelace')" data-i18n="saibaMais">
+                    <button type="button" onclick="abrirDetalhes('Ada Lovelace')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
                 </div>
@@ -1210,7 +1298,7 @@
                         Cientista da computação que contribuiu para o desenvolvimento de linguagens.
                     </p>
 
-                    <button onclick="abrirDetalhes('Grace Hopper')" data-i18n="saibaMais">
+                    <button type="button" onclick="abrirDetalhes('Grace Hopper')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
                 </div>
@@ -1229,7 +1317,7 @@
                         Matemática que participou de cálculos importantes para missões espaciais.
                     </p>
 
-                    <button onclick="abrirDetalhes('Katherine Johnson')" data-i18n="saibaMais">
+                    <button type="button" onclick="abrirDetalhes('Katherine Johnson')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
                 </div>
@@ -1248,7 +1336,7 @@
                         Desenvolveu softwares utilizados nas missões Apollo.
                     </p>
 
-                    <button onclick="abrirDetalhes('Margaret Hamilton')" data-i18n="saibaMais">
+                    <button type="button" onclick="abrirDetalhes('Margaret Hamilton')" data-i18n="saibaMais">
                         Saiba mais →
                     </button>
                 </div>
@@ -1291,7 +1379,7 @@
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/earth-1303628_1280.png" alt="Planeta Terra" loading="lazy">
+                    <img src="img/unnamed.png" alt="Mulheres na ciência e tecnologia" loading="lazy">
                 </div>
 
                 <div class="categoria-conteudo">
@@ -1406,9 +1494,10 @@
                 Teste seus conhecimentos sobre as mulheres na história da computação.
             </p>
 
-            <button class="botao" onclick="quiz()" data-i18n="quizBotao">
+            <!-- LINK DIRETO PARA O QUIZ -->
+            <a href="./quiz.html" class="botao" data-i18n="quizBotao">
                 Começar quiz
-            </button>
+            </a>
         </div>
 
     </section>
@@ -1485,7 +1574,6 @@
     <!-- JAVASCRIPT -->
 
     <script>
-
         const traducoes = {
             navInicio: "Home",
             navMulheres: "Women",
@@ -1557,13 +1645,11 @@
         /* ALTERNAR IDIOMA */
 
         function alternarIdioma() {
-
             const elementos = document.querySelectorAll("[data-i18n]");
 
             idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
 
             elementos.forEach(elemento => {
-
                 const chave = elemento.getAttribute("data-i18n");
 
                 if (!elemento.hasAttribute("data-original")) {
@@ -1577,7 +1663,6 @@
                 } else {
                     elemento.textContent = elemento.getAttribute("data-original");
                 }
-
             });
 
             document.documentElement.lang = idiomaAtual === "en" ? "en" : "pt-BR";
@@ -1592,7 +1677,6 @@
         /* ALTO CONTRASTE */
 
         function atualizarTextoContraste() {
-
             const botao = document.getElementById("contraste-btn");
 
             if (idiomaAtual === "en") {
@@ -1607,13 +1691,9 @@
         }
 
         function alternarContraste() {
-
             contrasteAtivo = !contrasteAtivo;
 
-            document.body.classList.toggle(
-                "alto-contraste",
-                contrasteAtivo
-            );
+            document.body.classList.toggle("alto-contraste", contrasteAtivo);
 
             document.getElementById("contraste-btn").setAttribute(
                 "aria-pressed",
@@ -1626,12 +1706,10 @@
         /* FILTRAR CARTÕES */
 
         function filtrar(periodo, botaoSelecionado) {
-
             const cartoes = document.querySelectorAll(".card");
             const botoes = document.querySelectorAll(".filtros button");
 
             cartoes.forEach(card => {
-
                 const corresponde =
                     periodo === "todos" || card.dataset.periodo === periodo;
 
@@ -1650,7 +1728,6 @@
         /* INFORMAÇÕES COMPLETAS */
 
         const informacoesMulheres = {
-
             "Ada Lovelace": {
                 data: "1815 – 1852",
                 biografia: {
@@ -1751,7 +1828,6 @@
         /* ATUALIZAR IDIOMA DA JANELA */
 
         function atualizarIdiomaModal() {
-
             const modal = document.getElementById("modal");
             const nome = modal.dataset.nome;
 
@@ -1807,7 +1883,6 @@
         /* ABRIR JANELA DE DETALHES */
 
         function abrirDetalhes(nome) {
-
             const informacao = informacoesMulheres[nome];
 
             if (!informacao) return;
@@ -1817,7 +1892,6 @@
             const cartoes = document.querySelectorAll(".card, .categoria");
 
             cartoes.forEach(cartao => {
-
                 const botao = cartao.querySelector("button");
 
                 if (
@@ -1836,7 +1910,15 @@
 
             modal.dataset.nome = nome;
 
-            document.getElementById("modal-foto").src = fotoSelecionada;
+            const fotoModal = document.getElementById("modal-foto");
+
+            if (fotoSelecionada) {
+                fotoModal.src = fotoSelecionada;
+                fotoModal.style.visibility = "visible";
+            } else {
+                fotoModal.removeAttribute("src");
+                fotoModal.style.visibility = "hidden";
+            }
 
             document.getElementById("modal-data").textContent =
                 informacao.data || "";
@@ -1857,7 +1939,6 @@
         /* FECHAR JANELA */
 
         function fecharDetalhes() {
-
             const modal = document.getElementById("modal");
 
             if (!modal.classList.contains("ativo")) return;
@@ -1871,40 +1952,46 @@
         /* FECHAR AO CLICAR FORA DA JANELA */
 
         document.getElementById("modal").addEventListener("click", function(event) {
-
             if (event.target === this) {
                 fecharDetalhes();
             }
-
         });
 
         /* FECHAR COM ESC */
 
         document.addEventListener("keydown", function(event) {
-
             if (event.key === "Escape") {
                 fecharDetalhes();
             }
-
         });
 
-        /* QUIZ */
+        /* CABEÇALHO MINIMALISTA AO ROLAR A PÁGINA */
 
-        function quiz() {
+        const cabecalho = document.getElementById("cabecalho");
 
-            alert(
-                idiomaAtual === "en"
-                    ? "The quiz will be available soon!"
-                    : "O quiz estará disponível em breve!"
-            );
+        let cabecalhoReduzido = false;
+
+        function atualizarCabecalho() {
+            const posicaoAtual = window.scrollY;
+
+            if (!cabecalhoReduzido && posicaoAtual > 180) {
+                cabecalhoReduzido = true;
+                cabecalho.classList.add("reduzido");
+            } else if (cabecalhoReduzido && posicaoAtual < 60) {
+                cabecalhoReduzido = false;
+                cabecalho.classList.remove("reduzido");
+            }
         }
+
+        window.addEventListener("scroll", atualizarCabecalho, {
+            passive: true
+        });
 
         /* BOTÃO VOLTAR AO TOPO */
 
         const botaoTopo = document.getElementById("voltar-topo");
 
         function atualizarBotaoTopo() {
-
             if (window.scrollY > 300) {
                 botaoTopo.classList.add("visivel");
             } else {
@@ -1917,7 +2004,6 @@
         });
 
         function voltarAoTopo() {
-
             window.scrollTo({
                 top: 0,
                 behavior: "smooth"
@@ -1926,8 +2012,8 @@
 
         /* ESTADO INICIAL */
 
+        atualizarCabecalho();
         atualizarBotaoTopo();
-
     </script>
 
 </body>
