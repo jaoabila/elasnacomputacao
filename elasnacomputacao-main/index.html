@@ -189,7 +189,7 @@
             transform: translateY(-2px);
         }
 
-        /* SEÇÕES GERAIS */
+        /* SEÇÕES */
 
         .secao {
             padding: 85px 9%;
@@ -239,9 +239,15 @@
         }
 
         .filtros button:hover {
-            background: var(--roxo);
-            color: white;
+            background: var(--roxo-claro);
             border-color: var(--roxo);
+        }
+
+        .filtros button.ativo {
+            background: var(--roxo);
+            border-color: var(--roxo);
+            color: white;
+            box-shadow: 0 4px 12px rgba(80,45,107,0.2);
         }
 
         .cards {
@@ -264,6 +270,10 @@
         .card:hover {
             transform: translateY(-6px);
             box-shadow: 0 15px 32px rgba(58,34,77,0.14);
+        }
+
+        .card[hidden] {
+            display: none;
         }
 
         .card-imagem {
@@ -313,8 +323,6 @@
             font-size: 15px;
             line-height: 1.75;
         }
-
-        /* BOTÕES CENTRALIZADOS */
 
         .card button,
         .categoria button {
@@ -532,26 +540,80 @@
         /* RODAPÉ */
 
         footer {
-            min-height: 175px;
-            padding: 35px 8%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 9px;
+            padding: 48px 8% 25px;
             background: #302638;
             color: #f8f5fa;
-            text-align: center;
         }
 
-        footer h2 {
-            font-size: 25px;
+        .rodape-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .rodape-marca h2 {
+            margin-bottom: 10px;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .rodape-marca h2 span {
+            color: #d9b9f2;
+        }
+
+        .rodape-marca p {
+            max-width: 430px;
+            color: #ded5e5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .rodape-links h3,
+        .rodape-creditos h3 {
+            margin-bottom: 13px;
+            color: white;
+            font-size: 16px;
             font-weight: 900;
         }
 
-        footer p {
+        .rodape-links nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+        }
+
+        .rodape-links a {
             color: #ded5e5;
+            text-decoration: none;
             font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .rodape-links a:hover {
+            color: #e8d3ff;
+            text-decoration: underline;
+        }
+
+        .rodape-base {
+            max-width: 1150px;
+            margin: 35px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.17);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .rodape-base p {
+            color: #cfc4d8;
+            font-size: 13px;
         }
 
         /* JANELA DE DETALHES */
@@ -801,6 +863,12 @@
             border: 2px solid white;
         }
 
+        body.alto-contraste .filtros button.ativo {
+            background: white;
+            color: black;
+            border: 3px solid yellow;
+        }
+
         body.alto-contraste .card button,
         body.alto-contraste .categoria button {
             color: yellow;
@@ -821,6 +889,18 @@
         body.alto-contraste .modal-fechar {
             background: yellow;
             color: black;
+        }
+
+        body.alto-contraste .rodape-marca p,
+        body.alto-contraste .rodape-base p,
+        body.alto-contraste .rodape-links a {
+            color: white;
+        }
+
+        body.alto-contraste .rodape-links h3,
+        body.alto-contraste .rodape-creditos h3,
+        body.alto-contraste .rodape-marca h2 {
+            color: yellow;
         }
 
         /* TABLETS */
@@ -913,6 +993,11 @@
                 font-size: 29px;
                 padding-right: 28px;
             }
+
+            .rodape-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
         }
 
         @media (max-width: 540px) {
@@ -996,6 +1081,16 @@
                 font-size: 16px;
             }
 
+            .rodape-container {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .rodape-base {
+                flex-direction: column;
+                text-align: center;
+            }
+
             #voltar-topo {
                 width: 46px;
                 height: 46px;
@@ -1013,11 +1108,11 @@
     <header id="cabecalho">
         <div class="logo">TechDelas</div>
 
-        <nav>
+        <nav aria-label="Navegação principal">
             <a href="#inicio" data-i18n="navInicio">Início</a>
             <a href="#mulheres" data-i18n="navMulheres">Mulheres</a>
-            <a href="#timeline">Timeline</a>
-            <a href="#quiz">Quiz</a>
+            <a href="#timeline" data-i18n="navTimeline">Linha do tempo</a>
+            <a href="#quiz" data-i18n="navQuiz">Quiz</a>
 
             <button id="idioma-btn" class="botao-idioma" onclick="alternarIdioma()" type="button">
                 English
@@ -1067,17 +1162,25 @@
             Conheça algumas mulheres que fizeram parte da história da computação.
         </p>
 
-        <div class="filtros">
-            <button onclick="filtrar('todos')" data-i18n="filtroTodas">Todas</button>
-            <button onclick="filtrar('1800')">1800</button>
-            <button onclick="filtrar('1900')">1900</button>
+        <div class="filtros" aria-label="Filtros por século">
+            <button type="button" class="ativo" onclick="filtrar('todos', this)" data-i18n="filtroTodas" aria-pressed="true">
+                Todas
+            </button>
+
+            <button type="button" onclick="filtrar('xix', this)" data-i18n="filtroXIX" aria-pressed="false">
+                Século XIX
+            </button>
+
+            <button type="button" onclick="filtrar('xx', this)" data-i18n="filtroXX" aria-pressed="false">
+                Século XX
+            </button>
         </div>
 
         <div class="cards">
 
-            <div class="card" data-periodo="1800">
+            <div class="card" data-periodo="xix">
                 <div class="card-imagem">
-                    <img src="img/GettyImages-1186084941.webp" alt="Retrato de Ada Lovelace">
+                    <img src="img/GettyImages-1186084941.webp" alt="Retrato de Ada Lovelace" loading="lazy">
                 </div>
 
                 <div class="card-conteudo">
@@ -1094,9 +1197,9 @@
                 </div>
             </div>
 
-            <div class="card" data-periodo="1900">
+            <div class="card" data-periodo="xx">
                 <div class="card-imagem">
-                    <img src="img/grace-hopper-hopper-militarypportrait.webp" alt="Fotografia de Grace Hopper">
+                    <img src="img/grace-hopper-hopper-militarypportrait.webp" alt="Fotografia de Grace Hopper" loading="lazy">
                 </div>
 
                 <div class="card-conteudo">
@@ -1113,9 +1216,9 @@
                 </div>
             </div>
 
-            <div class="card" data-periodo="1900">
+            <div class="card" data-periodo="xx">
                 <div class="card-imagem">
-                    <img src="img/katherine-johnson-02-73e4741bc59c4697a7e9e9ecf27a84c5.jpg" alt="Fotografia de Katherine Johnson">
+                    <img src="img/katherine-johnson-02-73e4741bc59c4697a7e9e9ecf27a84c5.jpg" alt="Fotografia de Katherine Johnson" loading="lazy">
                 </div>
 
                 <div class="card-conteudo">
@@ -1132,9 +1235,9 @@
                 </div>
             </div>
 
-            <div class="card" data-periodo="1900">
+            <div class="card" data-periodo="xx">
                 <div class="card-imagem">
-                    <img src="img/OIP.webp" alt="Fotografia de Margaret Hamilton">
+                    <img src="img/OIP.webp" alt="Fotografia de Margaret Hamilton" loading="lazy">
                 </div>
 
                 <div class="card-conteudo">
@@ -1170,7 +1273,7 @@
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/bandeira-oficial-do-brasil-em-nylon-tam-135x193cm-D_NQ_NP_468411-MLB20572278052_022016-F.jpg" alt="Bandeira do Brasil">
+                    <img src="img/bandeira-oficial-do-brasil-em-nylon-tam-135x193cm-D_NQ_NP_468411-MLB20572278052_022016-F.jpg" alt="Bandeira do Brasil" loading="lazy">
                 </div>
 
                 <div class="categoria-conteudo">
@@ -1188,7 +1291,7 @@
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/earth-1303628_1280.png" alt="Planeta Terra">
+                    <img src="img/earth-1303628_1280.png" alt="Planeta Terra" loading="lazy">
                 </div>
 
                 <div class="categoria-conteudo">
@@ -1206,7 +1309,7 @@
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/mulher-negra-trabalhando-no-laptop-mulher-desenvolvedora-de-ti-codigo-de-programacao-autonomo-trabalho-remoto_254685-2325.avif" alt="Mulher trabalhando com programação">
+                    <img src="img/mulher-negra-trabalhando-no-laptop-mulher-desenvolvedora-de-ti-codigo-de-programacao-autonomo-trabalho-remoto_254685-2325.avif" alt="Mulher trabalhando com programação" loading="lazy">
                 </div>
 
                 <div class="categoria-conteudo">
@@ -1224,7 +1327,7 @@
 
             <div class="categoria">
                 <div class="categoria-imagem">
-                    <img src="img/C2SO5S4FZ5F3NE3RDFALQOB76Y.jpg" alt="Inteligência artificial">
+                    <img src="img/C2SO5S4FZ5F3NE3RDFALQOB76Y.jpg" alt="Inteligência artificial" loading="lazy">
                 </div>
 
                 <div class="categoria-conteudo">
@@ -1252,40 +1355,40 @@
         </h2>
 
         <p class="descricao-secao" data-i18n="timelineDescricao">
-            Alguns momentos importantes da história da computação.
+            Conheça alguns marcos da participação feminina na história da computação.
         </p>
 
         <div class="timeline">
 
             <div class="evento">
                 <strong>1843</strong>
-                <h3>Ada Lovelace</h3>
+                <h3 data-i18n="eventoAdaTitulo">Ada Lovelace</h3>
                 <p data-i18n="eventoAda">
-                    Publicação de um algoritmo para a Máquina Analítica.
+                    Ada publica suas anotações sobre a Máquina Analítica, incluindo um algoritmo para calcular números de Bernoulli, considerado um marco na história da programação.
                 </p>
             </div>
 
             <div class="evento">
-                <strong>1940</strong>
-                <h3>ENIAC</h3>
+                <strong>1945–1946</strong>
+                <h3 data-i18n="eventoEniacTitulo">Programadoras do ENIAC</h3>
                 <p data-i18n="eventoEniac">
-                    Mulheres participaram da programação do computador ENIAC.
+                    Um grupo de mulheres participou da programação do ENIAC, um dos primeiros computadores eletrônicos de uso geral.
                 </p>
             </div>
 
             <div class="evento">
-                <strong>1960</strong>
-                <h3>Margaret Hamilton</h3>
+                <strong>1969</strong>
+                <h3 data-i18n="eventoMargaretTitulo">Margaret Hamilton</h3>
                 <p data-i18n="eventoMargaret">
-                    Participação no desenvolvimento de software para o programa Apollo.
+                    O software de orientação desenvolvido pela equipe liderada por Margaret Hamilton teve papel importante nas missões Apollo, incluindo a Apollo 11.
                 </p>
             </div>
 
             <div class="evento">
-                <strong data-i18n="hoje">Hoje</strong>
+                <strong data-i18n="hoje">Século XXI</strong>
                 <h3 data-i18n="mulheresHojeTitulo">Mulheres na tecnologia</h3>
                 <p data-i18n="mulheresHojeDescricao">
-                    Mulheres continuam atuando na ciência e na tecnologia.
+                    Mulheres seguem contribuindo para áreas como inteligência artificial, segurança digital, engenharia, programação e pesquisa científica.
                 </p>
             </div>
 
@@ -1339,15 +1442,38 @@
     <!-- RODAPÉ -->
 
     <footer>
-        <h2>TechDelas</h2>
+        <div class="rodape-container">
 
-        <p data-i18n="rodapeProjeto">
-            Um projeto sobre mulheres na história da computação - 2026
-        </p>
+            <div class="rodape-marca">
+                <h2>TechDelas</h2>
 
-        <p>
-            Desenvolvido por João Abila, Melissa e Guilherme Henrique.
-        </p>
+                <p data-i18n="rodapeDescricao">
+                    Um projeto dedicado a apresentar a participação das mulheres na história da computação e no desenvolvimento da tecnologia.
+                </p>
+            </div>
+
+            <div class="rodape-links">
+                <h3 data-i18n="rodapeNavegacao">Navegue pelo site</h3>
+
+                <nav aria-label="Links do rodapé">
+                    <a href="#inicio" data-i18n="navInicio">Início</a>
+                    <a href="#mulheres" data-i18n="navMulheres">Mulheres</a>
+                    <a href="#timeline" data-i18n="navTimeline">Linha do tempo</a>
+                    <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+                </nav>
+            </div>
+
+        </div>
+
+        <div class="rodape-base">
+            <p data-i18n="rodapeProjeto">
+                Projeto desenvolvido em 2026.
+            </p>
+
+            <p data-i18n="rodapeAutores">
+                Desenvolvido por João Abila, Melissa e Guilherme Henrique.
+            </p>
+        </div>
     </footer>
 
     <!-- BOTÃO VOLTAR AO TOPO -->
@@ -1363,6 +1489,8 @@
         const traducoes = {
             navInicio: "Home",
             navMulheres: "Women",
+            navTimeline: "Timeline",
+            navQuiz: "Quiz",
 
             inicioTitulo: "Women who changed the",
             inicioDestaque: "Computing",
@@ -1370,14 +1498,18 @@
             inicioBotao: "Click here to meet them",
 
             mulheresTitulo: "Pioneers in Computing",
-            mulheresDescricao: "Meet some of the women who were part of the history of computing.",
+            mulheresDescricao: "Meet some of the women who helped shape the history of computing.",
+
             filtroTodas: "All",
+            filtroXIX: "19th Century",
+            filtroXX: "20th Century",
+
             saibaMais: "Learn more",
 
             adaDescricao: "One of the first people to create an algorithm for a machine.",
             graceDescricao: "Computer scientist who contributed to the development of programming languages.",
             katherineDescricao: "Mathematician who contributed to important calculations for space missions.",
-            margaretDescricao: "She developed software used in the Apollo missions.",
+            margaretDescricao: "She led the development of software used in the Apollo missions.",
 
             categoriasTitulo: "Women in Technology",
             categoriasDescricao: "Discover different fields where women contribute to technology.",
@@ -1395,20 +1527,28 @@
             iaDescricao: "Women researchers working in artificial intelligence.",
 
             timelineTitulo: "Timeline",
-            timelineDescricao: "Some important moments in the history of computing.",
+            timelineDescricao: "Discover some milestones in women's participation in the history of computing.",
 
-            eventoAda: "Publication of an algorithm for the Analytical Engine.",
-            eventoEniac: "Women participated in programming the ENIAC computer.",
-            eventoMargaret: "Contribution to software development for the Apollo program.",
+            eventoAdaTitulo: "Ada Lovelace",
+            eventoAda: "Ada published her notes on the Analytical Engine, including an algorithm for calculating Bernoulli numbers, considered a milestone in the history of programming.",
 
-            hoje: "Today",
+            eventoEniacTitulo: "ENIAC Programmers",
+            eventoEniac: "A group of women took part in programming ENIAC, one of the first general-purpose electronic computers.",
+
+            eventoMargaretTitulo: "Margaret Hamilton",
+            eventoMargaret: "The guidance software developed by Margaret Hamilton's team played an important role in the Apollo missions, including Apollo 11.",
+
+            hoje: "21st Century",
             mulheresHojeTitulo: "Women in Technology",
-            mulheresHojeDescricao: "Women continue to work in science and technology.",
+            mulheresHojeDescricao: "Women continue to contribute to fields such as artificial intelligence, digital security, engineering, programming, and scientific research.",
 
             quizDescricao: "Test your knowledge about women in the history of computing.",
             quizBotao: "Start Quiz",
 
-            rodapeProjeto: "A project about women in the history of computing - 2026"
+            rodapeDescricao: "A project dedicated to recognizing and presenting women's participation in the history of computing and the development of technology.",
+            rodapeNavegacao: "Explore the website",
+            rodapeProjeto: "Project developed in 2026.",
+            rodapeAutores: "Developed by João Abila, Melissa, and Guilherme Henrique."
         };
 
         let idiomaAtual = "pt";
@@ -1431,7 +1571,9 @@
                 }
 
                 if (idiomaAtual === "en") {
-                    elemento.textContent = traducoes[chave] || elemento.textContent;
+                    if (traducoes[chave]) {
+                        elemento.textContent = traducoes[chave];
+                    }
                 } else {
                     elemento.textContent = elemento.getAttribute("data-original");
                 }
@@ -1483,16 +1625,26 @@
 
         /* FILTRAR CARTÕES */
 
-        function filtrar(periodo) {
+        function filtrar(periodo, botaoSelecionado) {
 
-            document.querySelectorAll(".card").forEach(card => {
+            const cartoes = document.querySelectorAll(".card");
+            const botoes = document.querySelectorAll(".filtros button");
 
-                card.style.display =
-                    periodo === "todos" || card.dataset.periodo === periodo
-                        ? "flex"
-                        : "none";
+            cartoes.forEach(card => {
 
+                const corresponde =
+                    periodo === "todos" || card.dataset.periodo === periodo;
+
+                card.hidden = !corresponde;
             });
+
+            botoes.forEach(botao => {
+                botao.classList.remove("ativo");
+                botao.setAttribute("aria-pressed", "false");
+            });
+
+            botaoSelecionado.classList.add("ativo");
+            botaoSelecionado.setAttribute("aria-pressed", "true");
         }
 
         /* INFORMAÇÕES COMPLETAS */
@@ -1707,6 +1859,8 @@
         function fecharDetalhes() {
 
             const modal = document.getElementById("modal");
+
+            if (!modal.classList.contains("ativo")) return;
 
             modal.classList.remove("ativo");
             modal.setAttribute("aria-hidden", "true");
