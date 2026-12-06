@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,6 +8,7 @@
     <title>Quiz | TechDelas</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -20,71 +22,132 @@
             font-family: 'Nunito Sans', sans-serif;
             background: #faf8fc;
             color: #302a35;
+            transition: background 0.3s, color 0.3s;
         }
+
+        /* CABEÇALHO */
 
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
+            width: 100%;
             background: linear-gradient(110deg, #4c286d, #79539a, #9270b0);
-            border-bottom: 4px solid #d9c6e8;
-            padding: 25px 7%;
-            transition: padding 0.3s, box-shadow 0.3s;
+            padding: 18px 7% 17px;
+            box-shadow: 0 3px 12px #00000010;
+            transition: padding 0.35s ease, box-shadow 0.35s ease;
         }
 
         .cabecalho {
             max-width: 1100px;
             margin: auto;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            transition: 0.3s;
+            gap: 25px;
+            transition: gap 0.35s ease;
         }
 
         .logo {
-            color: white;
             font-size: 39px;
             font-weight: 900;
-            text-decoration: none;
-            letter-spacing: -1px;
-            transition: 0.3s;
-        }
-
-        .logo span {
-            color: #e8d3ff;
-        }
-
-        .voltar {
+            letter-spacing: -1.8px;
+            text-align: center;
             color: white;
-            font-size: 16px;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            transition: font-size 0.35s ease, letter-spacing 0.35s ease;
+        }
+
+        /* NAVEGAÇÃO E BOTÕES */
+
+        .navegacao {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .navegacao a {
+            color: white;
+            font-size: 15px;
             font-weight: 800;
             text-decoration: none;
-            padding: 10px 19px;
+            transition: opacity 0.2s;
+        }
+
+        .navegacao a:hover {
+            opacity: 0.75;
+        }
+
+        .navegacao .voltar {
+            padding: 11px 16px;
             border: 1px solid #ffffff80;
             border-radius: 10px;
-            transition: 0.2s;
+            transition: background 0.2s;
         }
 
-        .voltar:hover {
+        .navegacao .voltar:hover {
             background: #ffffff20;
+            opacity: 1;
         }
 
-        /* Cabeçalho minimalista ao descer */
+        .acessibilidade {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .acessibilidade button {
+            padding: 11px 16px;
+            border: 1px solid #ffffff90;
+            border-radius: 10px;
+            background: #ffffff20;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .acessibilidade button:hover {
+            background: #ffffff40;
+        }
+
+        /* CABEÇALHO COMPACTO */
 
         header.compacto {
-            padding: 10px 7%;
-            box-shadow: 0 3px 12px #00000020;
-            border-bottom-width: 2px;
+            padding: 7px 7%;
+            box-shadow: 0 3px 12px #00000025;
+        }
+
+        header.compacto .cabecalho {
+            gap: 4px;
         }
 
         header.compacto .logo {
-            font-size: 27px;
+            font-size: 29px;
         }
 
-        header.compacto .voltar {
-            font-size: 14px;
-            padding: 7px 13px;
+        header.compacto .navegacao {
+            gap: 12px;
         }
+
+        header.compacto .navegacao a {
+            font-size: 14px;
+        }
+
+        header.compacto .navegacao .voltar {
+            padding: 5px 12px;
+        }
+
+        header.compacto .acessibilidade button {
+            padding: 5px 12px;
+            font-size: 13px;
+        }
+
+        /* CONTEÚDO */
 
         .container {
             max-width: 790px;
@@ -116,6 +179,8 @@
             color: #746b7c;
             font-size: 17px;
         }
+
+        /* QUIZ */
 
         .quiz {
             background: white;
@@ -178,6 +243,7 @@
             border: 1px solid #ded9e3;
             border-radius: 12px;
             background: white;
+            color: #302a35;
             font-family: inherit;
             font-size: 17px;
             text-align: left;
@@ -199,17 +265,16 @@
 
         .correta {
             background: #e5f5e9;
-            border-color: #4a9b60;
+            border-color: #287b40;
         }
 
         .errada {
             background: #fce9e9;
-            border-color: #d65b5b;
+            border-color: #b52e2e;
         }
 
         .alternativa:disabled {
             cursor: default;
-            color: #302a35;
         }
 
         #feedback {
@@ -217,29 +282,7 @@
             font-weight: 700;
         }
 
-        #proximo {
-            display: none;
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: #704795;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            font-family: inherit;
-            font-size: 16px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        #resultado {
-            display: none;
-            text-align: center;
-        }
-
-        #resultado h2 {
-            color: #4c286d;
-        }
-
+        #proximo,
         #resultado button {
             margin-top: 20px;
             padding: 12px 25px;
@@ -253,57 +296,243 @@
             cursor: pointer;
         }
 
-        /* Botão voltar ao topo */
+        #proximo {
+            display: none;
+        }
+
+        #proximo:hover,
+        #resultado button:hover {
+            background: #4c286d;
+        }
+
+        #resultado {
+            display: none;
+            text-align: center;
+        }
+
+        #resultado h2 {
+            color: #4c286d;
+        }
+
+        /* BOTÃO VOLTAR AO TOPO */
 
         #voltarTopo {
-            display: none;
             position: fixed;
             bottom: 25px;
             right: 25px;
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border: none;
             border-radius: 50%;
             background: #704795;
             color: white;
-            font-size: 25px;
+            font-size: 27px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 3px 12px #00000025;
-            z-index: 999;
-            transition: 0.2s;
+            box-shadow: 0 3px 12px #00000030;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease,
+                        visibility 0.25s ease,
+                        background 0.2s,
+                        transform 0.2s;
+        }
+
+        #voltarTopo.visivel {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
         }
 
         #voltarTopo:hover {
             background: #4c286d;
-            transform: translateY(-3px);
+            transform: translateY(-4px);
         }
 
+        /* MODO DE ALTO CONTRASTE */
+
+        body.alto-contraste {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        body.alto-contraste header {
+            background: #000000;
+            border-bottom: 3px solid #ffff00;
+        }
+
+        body.alto-contraste .logo,
+        body.alto-contraste .navegacao a {
+            color: #ffff00;
+        }
+
+        body.alto-contraste .navegacao .voltar,
+        body.alto-contraste .acessibilidade button {
+            color: #ffff00;
+            border: 2px solid #ffff00;
+            background: #000000;
+        }
+
+        body.alto-contraste .container {
+            color: #ffffff;
+        }
+
+        body.alto-contraste .identificacao,
+        body.alto-contraste h1,
+        body.alto-contraste .categoria,
+        body.alto-contraste .topo,
+        body.alto-contraste #resultado h2 {
+            color: #ffff00;
+        }
+
+        body.alto-contraste .descricao {
+            color: #ffffff;
+        }
+
+        body.alto-contraste .quiz {
+            background: #000000;
+            border: 2px solid #ffffff;
+            box-shadow: none;
+        }
+
+        body.alto-contraste .pontos,
+        body.alto-contraste .letra {
+            background: #000000;
+            color: #ffff00;
+            border: 1px solid #ffff00;
+        }
+
+        body.alto-contraste .progresso {
+            background: #444444;
+            border: 1px solid #ffffff;
+        }
+
+        body.alto-contraste .barra {
+            background: #ffff00;
+        }
+
+        body.alto-contraste .alternativa {
+            background: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+
+        body.alto-contraste .alternativa:hover:not(:disabled) {
+            background: #333333;
+            border-color: #ffff00;
+        }
+
+        body.alto-contraste .correta {
+            background: #003d16;
+            border: 2px solid #00ff66;
+            color: #ffffff;
+        }
+
+        body.alto-contraste .errada {
+            background: #570000;
+            border: 2px solid #ff5555;
+            color: #ffffff;
+        }
+
+        body.alto-contraste #feedback {
+            color: #ffff00;
+        }
+
+        body.alto-contraste #proximo,
+        body.alto-contraste #resultado button,
+        body.alto-contraste #voltarTopo {
+            background: #ffff00;
+            color: #000000;
+            border: 2px solid #ffffff;
+        }
+
+        body.alto-contraste #proximo:hover,
+        body.alto-contraste #resultado button:hover,
+        body.alto-contraste #voltarTopo:hover {
+            background: #ffffff;
+        }
+
+        /* FOCO DE TECLADO */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #ffbf00;
+            outline-offset: 4px;
+        }
+
+        /* RESPONSIVIDADE */
+
         @media (max-width: 600px) {
+
             header {
-                padding: 20px 5%;
+                padding: 17px 5%;
+            }
+
+            .cabecalho {
+                gap: 18px;
             }
 
             .logo {
-                font-size: 30px;
+                font-size: 36px;
             }
 
-            .voltar {
-                font-size: 14px;
-                padding: 8px 12px;
+            .navegacao {
+                gap: 10px;
+            }
+
+            .navegacao a {
+                font-size: 13px;
+            }
+
+            .navegacao .voltar {
+                padding: 8px 11px;
+            }
+
+            .acessibilidade {
+                gap: 7px;
+            }
+
+            .acessibilidade button {
+                font-size: 12px;
+                padding: 8px 10px;
             }
 
             header.compacto {
-                padding: 9px 5%;
+                padding: 7px 5%;
+            }
+
+            header.compacto .cabecalho {
+                gap: 4px;
             }
 
             header.compacto .logo {
-                font-size: 24px;
+                font-size: 25px;
             }
 
-            header.compacto .voltar {
-                font-size: 12px;
-                padding: 6px 10px;
+            header.compacto .navegacao {
+                gap: 7px;
+            }
+
+            header.compacto .navegacao a {
+                font-size: 11px;
+            }
+
+            header.compacto .navegacao .voltar {
+                padding: 5px 8px;
+            }
+
+            header.compacto .acessibilidade {
+                gap: 5px;
+            }
+
+            header.compacto .acessibilidade button {
+                font-size: 11px;
+                padding: 5px 8px;
             }
 
             .container {
@@ -332,37 +561,98 @@
             }
 
             #voltarTopo {
-                width: 43px;
-                height: 43px;
+                width: 45px;
+                height: 45px;
                 right: 18px;
                 bottom: 18px;
             }
         }
+
+        @media (max-width: 380px) {
+
+            .navegacao {
+                gap: 8px;
+            }
+
+            .navegacao a {
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .acessibilidade button {
+                font-size: 11px;
+                padding: 7px 8px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
     <header id="cabecalho">
+
         <div class="cabecalho">
-            <a href="./index.html" class="logo">Tech<span>Delas</span></a>
-            <a href="./index.html" class="voltar">← Voltar ao site</a>
+
+           <div class="logo">
+    TechDelas
+</div>
+
+            <nav class="navegacao">
+
+                <a href="./index.html" class="voltar" id="linkVoltar">
+                    Voltar ao site
+                </a>
+
+                <div class="acessibilidade">
+
+                    <button id="contraste" onclick="alternarContraste()">
+                        Alto contraste
+                    </button>
+
+                    <button id="idioma" onclick="alternarIdioma()">
+                        English
+                    </button>
+
+                </div>
+
+            </nav>
+
         </div>
+
     </header>
 
     <main class="container">
 
         <div class="introducao">
-            <p class="identificacao">QUIZ TECHDELAS</p>
-            <h1>Vamos começar?</h1>
-            <p class="descricao">Leia cada pergunta e escolha a alternativa correta.</p>
+
+            <p class="identificacao" id="identificacao">
+                QUIZ TECHDELAS
+            </p>
+
+            <h1 id="titulo">
+                Vamos começar?
+            </h1>
+
+            <p class="descricao" id="descricao">
+                Leia cada pergunta e escolha a alternativa correta.
+            </p>
+
         </div>
 
         <section class="quiz" id="quiz">
 
             <div class="topo">
+
                 <span id="numero">Pergunta 1 de 10</span>
-                <span class="pontos" id="pontos">0 pontos</span>
+
+                <span class="pontos" id="pontos">
+                    0 pontos
+                </span>
+
             </div>
 
             <div class="progresso">
@@ -370,204 +660,751 @@
             </div>
 
             <p class="categoria" id="categoria"></p>
+
             <h2 id="pergunta"></h2>
 
             <div id="alternativas"></div>
 
-            <p id="feedback"></p>
+            <p id="feedback" aria-live="polite"></p>
 
-            <button id="proximo" onclick="proximaPergunta()">Próxima pergunta</button>
+            <button id="proximo" onclick="proximaPergunta()">
+                Próxima pergunta
+            </button>
 
         </section>
 
-        <section class="quiz" id="resultado">
-            <h2>Quiz finalizado!</h2>
+        <section class="quiz" id="resultado" aria-live="polite">
+
+            <h2 id="tituloResultado">
+                Quiz finalizado!
+            </h2>
+
             <p id="pontuacaoFinal"></p>
-            <button onclick="reiniciar()">Tentar novamente</button>
+
+            <button onclick="reiniciar()" id="botaoReiniciar">
+                Tentar novamente
+            </button>
+
         </section>
 
     </main>
 
-    <button id="voltarTopo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Voltar ao topo">↑</button>
+    <button id="voltarTopo"
+        onclick="voltarParaTopo()"
+        aria-label="Voltar ao topo"
+        title="Voltar ao topo">
+
+        ↑
+
+    </button>
 
     <script>
+
+        /* PERGUNTAS EM PORTUGUÊS E INGLÊS */
+
         const perguntas = [
+
             {
                 categoria: "INÍCIO DA COMPUTAÇÃO",
+                categoriaEN: "BEGINNING OF COMPUTING",
+
                 pergunta: "Quem é considerada a primeira programadora da história?",
-                alternativas: ["Grace Hopper", "Ada Lovelace", "Margaret Hamilton", "Katherine Johnson"],
+                perguntaEN: "Who is considered the first computer programmer in history?",
+
+                alternativas: [
+                    "Grace Hopper",
+                    "Ada Lovelace",
+                    "Margaret Hamilton",
+                    "Katherine Johnson"
+                ],
+
+                alternativasEN: [
+                    "Grace Hopper",
+                    "Ada Lovelace",
+                    "Margaret Hamilton",
+                    "Katherine Johnson"
+                ],
+
                 correta: 1
             },
+
             {
                 categoria: "PROGRAMAÇÃO",
+                categoriaEN: "PROGRAMMING",
+
                 pergunta: "Qual mulher desenvolveu o primeiro compilador de computadores?",
-                alternativas: ["Grace Hopper", "Hedy Lamarr", "Radia Perlman", "Carol Shaw"],
+                perguntaEN: "Which woman developed the first computer compiler?",
+
+                alternativas: [
+                    "Grace Hopper",
+                    "Hedy Lamarr",
+                    "Radia Perlman",
+                    "Carol Shaw"
+                ],
+
+                alternativasEN: [
+                    "Grace Hopper",
+                    "Hedy Lamarr",
+                    "Radia Perlman",
+                    "Carol Shaw"
+                ],
+
                 correta: 0
             },
+
             {
                 categoria: "TECNOLOGIA",
+                categoriaEN: "TECHNOLOGY",
+
                 pergunta: "Qual dessas mulheres contribuiu para o desenvolvimento de um sistema de comunicação por salto de frequência?",
-                alternativas: ["Mary Jackson", "Ada Lovelace", "Hedy Lamarr", "Frances Allen"],
+                perguntaEN: "Which of these women contributed to the development of a frequency-hopping communication system?",
+
+                alternativas: [
+                    "Mary Jackson",
+                    "Ada Lovelace",
+                    "Hedy Lamarr",
+                    "Frances Allen"
+                ],
+
+                alternativasEN: [
+                    "Mary Jackson",
+                    "Ada Lovelace",
+                    "Hedy Lamarr",
+                    "Frances Allen"
+                ],
+
                 correta: 2
             },
+
             {
                 categoria: "CIÊNCIA E TECNOLOGIA",
+                categoriaEN: "SCIENCE AND TECHNOLOGY",
+
                 pergunta: "Quem realizou cálculos importantes para as missões espaciais da NASA?",
-                alternativas: ["Carol Shaw", "Katherine Johnson", "Grace Hopper", "Radia Perlman"],
+                perguntaEN: "Who performed important calculations for NASA space missions?",
+
+                alternativas: [
+                    "Carol Shaw",
+                    "Katherine Johnson",
+                    "Grace Hopper",
+                    "Radia Perlman"
+                ],
+
+                alternativasEN: [
+                    "Carol Shaw",
+                    "Katherine Johnson",
+                    "Grace Hopper",
+                    "Radia Perlman"
+                ],
+
                 correta: 1
             },
+
             {
                 categoria: "PROGRAMAÇÃO",
+                categoriaEN: "PROGRAMMING",
+
                 pergunta: "Quem liderou a equipe responsável pelo software de voo da missão Apollo 11?",
-                alternativas: ["Margaret Hamilton", "Hedy Lamarr", "Mary Jackson", "Ada Lovelace"],
+                perguntaEN: "Who led the team responsible for the Apollo 11 mission flight software?",
+
+                alternativas: [
+                    "Margaret Hamilton",
+                    "Hedy Lamarr",
+                    "Mary Jackson",
+                    "Ada Lovelace"
+                ],
+
+                alternativasEN: [
+                    "Margaret Hamilton",
+                    "Hedy Lamarr",
+                    "Mary Jackson",
+                    "Ada Lovelace"
+                ],
+
                 correta: 0
             },
+
             {
                 categoria: "REDES DE COMPUTADORES",
+                categoriaEN: "COMPUTER NETWORKS",
+
                 pergunta: "Qual mulher criou o protocolo Spanning Tree, importante para o funcionamento de redes?",
-                alternativas: ["Frances Allen", "Radia Perlman", "Carol Shaw", "Katherine Johnson"],
+                perguntaEN: "Which woman created the Spanning Tree Protocol, essential for computer networks?",
+
+                alternativas: [
+                    "Frances Allen",
+                    "Radia Perlman",
+                    "Carol Shaw",
+                    "Katherine Johnson"
+                ],
+
+                alternativasEN: [
+                    "Frances Allen",
+                    "Radia Perlman",
+                    "Carol Shaw",
+                    "Katherine Johnson"
+                ],
+
                 correta: 1
             },
+
             {
                 categoria: "JOGOS DIGITAIS",
+                categoriaEN: "VIDEO GAMES",
+
                 pergunta: "Quem foi uma das primeiras mulheres a trabalhar profissionalmente com desenvolvimento de jogos eletrônicos?",
-                alternativas: ["Mary Jackson", "Grace Hopper", "Carol Shaw", "Hedy Lamarr"],
+                perguntaEN: "Who was one of the first women to work professionally in video game development?",
+
+                alternativas: [
+                    "Mary Jackson",
+                    "Grace Hopper",
+                    "Carol Shaw",
+                    "Hedy Lamarr"
+                ],
+
+                alternativasEN: [
+                    "Mary Jackson",
+                    "Grace Hopper",
+                    "Carol Shaw",
+                    "Hedy Lamarr"
+                ],
+
                 correta: 2
             },
+
             {
                 categoria: "ENGENHARIA",
+                categoriaEN: "ENGINEERING",
+
                 pergunta: "Quem foi uma das primeiras engenheiras negras a trabalhar na NASA?",
-                alternativas: ["Mary Jackson", "Margaret Hamilton", "Ada Lovelace", "Frances Allen"],
+                perguntaEN: "Who was one of the first Black female engineers to work at NASA?",
+
+                alternativas: [
+                    "Mary Jackson",
+                    "Margaret Hamilton",
+                    "Ada Lovelace",
+                    "Frances Allen"
+                ],
+
+                alternativasEN: [
+                    "Mary Jackson",
+                    "Margaret Hamilton",
+                    "Ada Lovelace",
+                    "Frances Allen"
+                ],
+
                 correta: 0
             },
+
             {
                 categoria: "CIÊNCIA DA COMPUTAÇÃO",
+                categoriaEN: "COMPUTER SCIENCE",
+
                 pergunta: "Qual pesquisadora foi a primeira mulher a receber o Prêmio Turing?",
-                alternativas: ["Radia Perlman", "Frances Allen", "Carol Shaw", "Grace Hopper"],
+                perguntaEN: "Which researcher was the first woman to receive the Turing Award?",
+
+                alternativas: [
+                    "Radia Perlman",
+                    "Frances Allen",
+                    "Carol Shaw",
+                    "Grace Hopper"
+                ],
+
+                alternativasEN: [
+                    "Radia Perlman",
+                    "Frances Allen",
+                    "Carol Shaw",
+                    "Grace Hopper"
+                ],
+
                 correta: 1
             },
+
             {
                 categoria: "TECNOLOGIA NO BRASIL",
+                categoriaEN: "TECHNOLOGY IN BRAZIL",
+
                 pergunta: "Qual cientista brasileira se tornou a primeira mulher negra do Brasil a obter doutorado em Física?",
-                alternativas: ["Nise da Silveira", "Sônia Guimarães", "Bertha Lutz", "Enedina Alves Marques"],
+                perguntaEN: "Which Brazilian scientist became the first Black woman in Brazil to earn a PhD in Physics?",
+
+                alternativas: [
+                    "Nise da Silveira",
+                    "Sônia Guimarães",
+                    "Bertha Lutz",
+                    "Enedina Alves Marques"
+                ],
+
+                alternativasEN: [
+                    "Nise da Silveira",
+                    "Sônia Guimarães",
+                    "Bertha Lutz",
+                    "Enedina Alves Marques"
+                ],
+
                 correta: 1
             }
+
         ];
+
+        /* TEXTOS DA INTERFACE */
+
+        const textos = {
+
+            pt: {
+                voltar: "Voltar ao site",
+                contraste: "Alto contraste",
+                contrasteAtivo: "Desativar contraste",
+                idioma: "English",
+
+                identificacao: "QUIZ TECHDELAS",
+                titulo: "Vamos começar?",
+                descricao: "Leia cada pergunta e escolha a alternativa correta.",
+
+                pergunta: "Pergunta",
+                pontos: "pontos",
+
+                proximo: "Próxima pergunta",
+
+                acertou: "Muito bem! Você acertou.",
+                errou: "Resposta incorreta. A resposta certa é",
+
+                finalizado: "Quiz finalizado!",
+                resultado: "Você acertou",
+                de: "de",
+                perguntas: "perguntas e fez",
+                tentar: "Tentar novamente",
+
+                voltarTopo: "Voltar ao topo"
+            },
+
+            en: {
+                voltar: "Back to website",
+                contraste: "High contrast",
+                contrasteAtivo: "Disable contrast",
+                idioma: "Português",
+
+                identificacao: "TECHDELAS QUIZ",
+                titulo: "Let's get started!",
+                descricao: "Read each question and choose the correct answer.",
+
+                pergunta: "Question",
+                pontos: "points",
+
+                proximo: "Next question",
+
+                acertou: "Well done! You got it right.",
+                errou: "Incorrect answer. The correct answer is",
+
+                finalizado: "Quiz completed!",
+                resultado: "You got",
+                de: "out of",
+                perguntas: "questions correct and earned",
+                tentar: "Try again",
+
+                voltarTopo: "Back to top"
+            }
+
+        };
+
+        /* VARIÁVEIS */
 
         let atual = 0;
         let pontos = 0;
         let respondeu = false;
+        let ultimaEscolha = null;
+        let idiomaAtual = "pt";
+
+        /* TRADUÇÃO */
+
+        function alternarIdioma() {
+
+            idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
+
+            const t = textos[idiomaAtual];
+
+            document.documentElement.lang =
+                idiomaAtual === "pt" ? "pt-BR" : "en";
+
+            document.getElementById("linkVoltar").textContent =
+                t.voltar;
+
+            document.getElementById("idioma").textContent =
+                t.idioma;
+
+            document.getElementById("identificacao").textContent =
+                t.identificacao;
+
+            document.getElementById("titulo").textContent =
+                t.titulo;
+
+            document.getElementById("descricao").textContent =
+                t.descricao;
+
+            document.getElementById("proximo").textContent =
+                t.proximo;
+
+            document.getElementById("tituloResultado").textContent =
+                t.finalizado;
+
+            document.getElementById("botaoReiniciar").textContent =
+                t.tentar;
+
+            document.getElementById("voltarTopo").title =
+                t.voltarTopo;
+
+            document.getElementById("voltarTopo").setAttribute(
+                "aria-label",
+                t.voltarTopo
+            );
+
+            const contrasteAtivo =
+                document.body.classList.contains("alto-contraste");
+
+            document.getElementById("contraste").textContent =
+                contrasteAtivo ? t.contrasteAtivo : t.contraste;
+
+            const resultadoVisivel =
+                document.getElementById("resultado").style.display === "block";
+
+            if (resultadoVisivel) {
+                mostrarResultado();
+            } else {
+                mostrarPergunta();
+
+                if (respondeu && ultimaEscolha !== null) {
+                    restaurarResposta();
+                }
+            }
+
+        }
+
+        /* ALTO CONTRASTE */
+
+        function alternarContraste() {
+
+            document.body.classList.toggle("alto-contraste");
+
+            const t = textos[idiomaAtual];
+
+            const ativo =
+                document.body.classList.contains("alto-contraste");
+
+            document.getElementById("contraste").textContent =
+                ativo ? t.contrasteAtivo : t.contraste;
+
+        }
+
+        /* MOSTRAR PERGUNTA */
 
         function mostrarPergunta() {
+
             respondeu = false;
+            ultimaEscolha = null;
 
             const p = perguntas[atual];
+            const t = textos[idiomaAtual];
 
             document.getElementById("numero").textContent =
-                `Pergunta ${atual + 1} de ${perguntas.length}`;
+                `${t.pergunta} ${atual + 1} ${idiomaAtual === "pt" ? "de" : "of"} ${perguntas.length}`;
 
             document.getElementById("pontos").textContent =
-                `${pontos * 10} pontos`;
+                `${pontos * 10} ${t.pontos}`;
 
             document.getElementById("barra").style.width =
                 `${(atual / perguntas.length) * 100}%`;
 
-            document.getElementById("categoria").textContent = p.categoria;
-            document.getElementById("pergunta").textContent = p.pergunta;
+            document.getElementById("categoria").textContent =
+                idiomaAtual === "pt" ? p.categoria : p.categoriaEN;
+
+            document.getElementById("pergunta").textContent =
+                idiomaAtual === "pt" ? p.pergunta : p.perguntaEN;
+
             document.getElementById("feedback").textContent = "";
+
             document.getElementById("proximo").style.display = "none";
 
-            const alternativas = document.getElementById("alternativas");
+            const alternativas =
+                document.getElementById("alternativas");
+
             alternativas.innerHTML = "";
 
-            p.alternativas.forEach((texto, i) => {
+            const opcoes =
+                idiomaAtual === "pt" ? p.alternativas : p.alternativasEN;
+
+            opcoes.forEach((texto, i) => {
+
                 const botao = document.createElement("button");
+
                 botao.className = "alternativa";
 
-                botao.innerHTML = `
-                    <span class="letra">${String.fromCharCode(65 + i)}</span>
-                    ${texto}
-                `;
+                const letra = document.createElement("span");
+
+                letra.className = "letra";
+
+                letra.textContent =
+                    String.fromCharCode(65 + i);
+
+                botao.appendChild(letra);
+
+                botao.appendChild(
+                    document.createTextNode(texto)
+                );
 
                 botao.onclick = () => responder(i, botao);
+
                 alternativas.appendChild(botao);
+
             });
+
         }
 
+        /* RESTAURAR RESPOSTA APÓS TROCAR IDIOMA */
+
+        function restaurarResposta() {
+
+            const p = perguntas[atual];
+            const t = textos[idiomaAtual];
+
+            const botoes =
+                document.querySelectorAll(".alternativa");
+
+            botoes.forEach((b, i) => {
+
+                b.disabled = true;
+
+                if (i === p.correta) {
+                    b.classList.add("correta");
+                }
+
+                if (i === ultimaEscolha && i !== p.correta) {
+                    b.classList.add("errada");
+                }
+
+            });
+
+            if (ultimaEscolha === p.correta) {
+
+                document.getElementById("feedback").textContent =
+                    t.acertou;
+
+            } else {
+
+                const resposta =
+                    idiomaAtual === "pt"
+                        ? p.alternativas[p.correta]
+                        : p.alternativasEN[p.correta];
+
+                document.getElementById("feedback").textContent =
+                    `${t.errou} ${resposta}.`;
+
+            }
+
+            document.getElementById("pontos").textContent =
+                `${pontos * 10} ${t.pontos}`;
+
+            document.getElementById("proximo").style.display =
+                "block";
+
+        }
+
+        /* RESPONDER */
+
         function responder(escolha, botao) {
+
             if (respondeu) return;
 
             respondeu = true;
+            ultimaEscolha = escolha;
 
             const correta = perguntas[atual].correta;
-            const botoes = document.querySelectorAll(".alternativa");
+
+            const botoes =
+                document.querySelectorAll(".alternativa");
 
             botoes.forEach((b, i) => {
+
                 b.disabled = true;
 
                 if (i === correta) {
                     b.classList.add("correta");
                 }
+
             });
 
+            const t = textos[idiomaAtual];
+
             if (escolha === correta) {
+
                 pontos++;
-                document.getElementById("feedback").textContent = "Muito bem! Você acertou.";
-            } else {
-                botao.classList.add("errada");
+
                 document.getElementById("feedback").textContent =
-                    `Resposta incorreta. A resposta certa é ${perguntas[atual].alternativas[correta]}.`;
+                    t.acertou;
+
+            } else {
+
+                botao.classList.add("errada");
+
+                const resposta =
+                    idiomaAtual === "pt"
+                        ? perguntas[atual].alternativas[correta]
+                        : perguntas[atual].alternativasEN[correta];
+
+                document.getElementById("feedback").textContent =
+                    `${t.errou} ${resposta}.`;
+
             }
 
-            document.getElementById("pontos").textContent = `${pontos * 10} pontos`;
-            document.getElementById("proximo").style.display = "block";
+            document.getElementById("pontos").textContent =
+                `${pontos * 10} ${t.pontos}`;
+
+            document.getElementById("proximo").style.display =
+                "block";
+
         }
 
+        /* PRÓXIMA PERGUNTA */
+
         function proximaPergunta() {
+
+            if (!respondeu) return;
+
             atual++;
 
             if (atual < perguntas.length) {
+
                 mostrarPergunta();
+
             } else {
+
                 finalizar();
+
             }
+
+        }
+
+        /* RESULTADO */
+
+        function mostrarResultado() {
+
+            const t = textos[idiomaAtual];
+
+            document.getElementById("pontuacaoFinal").textContent =
+                `${t.resultado} ${pontos} ${t.de} ${perguntas.length} ${t.perguntas} ${pontos * 10} ${t.pontos}!`;
+
         }
 
         function finalizar() {
-            document.getElementById("quiz").style.display = "none";
-            document.getElementById("resultado").style.display = "block";
 
-            document.getElementById("pontuacaoFinal").textContent =
-                `Você acertou ${pontos} de ${perguntas.length} perguntas e fez ${pontos * 10} pontos!`;
+            document.getElementById("quiz").style.display =
+                "none";
+
+            document.getElementById("resultado").style.display =
+                "block";
+
+            document.getElementById("barra").style.width =
+                "100%";
+
+            mostrarResultado();
+
         }
+
+        /* REINICIAR */
 
         function reiniciar() {
+
             atual = 0;
             pontos = 0;
+            respondeu = false;
+            ultimaEscolha = null;
 
-            document.getElementById("quiz").style.display = "block";
-            document.getElementById("resultado").style.display = "none";
+            document.getElementById("quiz").style.display =
+                "block";
+
+            document.getElementById("resultado").style.display =
+                "none";
 
             mostrarPergunta();
+
         }
 
-        // Cabeçalho compacto e botão de voltar ao topo
+        /* VOLTAR AO TOPO */
+
+        function voltarParaTopo() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        /* CABEÇALHO COMPACTO E BOTÃO */
+
+        const cabecalho =
+            document.getElementById("cabecalho");
+
+        const voltarTopo =
+            document.getElementById("voltarTopo");
+
+        let modoCompacto = false;
+        let aguardandoAtualizacao = false;
+
+        function atualizarElementosDaPagina() {
+
+            const posicao = window.scrollY;
+
+            if (!modoCompacto && posicao > 180) {
+
+                modoCompacto = true;
+
+                cabecalho.classList.add("compacto");
+
+            }
+
+            if (modoCompacto && posicao < 60) {
+
+                modoCompacto = false;
+
+                cabecalho.classList.remove("compacto");
+
+            }
+
+            if (posicao > 120) {
+
+                voltarTopo.classList.add("visivel");
+
+            } else {
+
+                voltarTopo.classList.remove("visivel");
+
+            }
+
+            aguardandoAtualizacao = false;
+
+        }
 
         window.addEventListener("scroll", function () {
-            const cabecalho = document.getElementById("cabecalho");
-            const voltarTopo = document.getElementById("voltarTopo");
 
-            if (window.scrollY > 80) {
-                cabecalho.classList.add("compacto");
-                voltarTopo.style.display = "block";
-            } else {
-                cabecalho.classList.remove("compacto");
-                voltarTopo.style.display = "none";
+            if (!aguardandoAtualizacao) {
+
+                window.requestAnimationFrame(
+                    atualizarElementosDaPagina
+                );
+
+                aguardandoAtualizacao = true;
+
             }
-        });
+
+        }, { passive: true });
+
+        /* INICIALIZAÇÃO */
+
+        atualizarElementosDaPagina();
 
         mostrarPergunta();
+
     </script>
 
 </body>
 </html>
+```
